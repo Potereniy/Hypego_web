@@ -4,6 +4,7 @@ import DrawerNotifications from "../components/DrawerNotifications";
 import ClansTab from "../components/ClansTab";
 import InstallTab from "../components/InstallTab";
 import ForumTab from "../components/ForumTab";
+import SupportLinks from "../components/SupportLinks";
 import CurrencyIcon from "../components/CurrencyIcon";
 import {useEffect,useRef,useState} from 'react';
 import { upload as uploadBlob } from '@vercel/blob/client';
@@ -722,7 +723,7 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
   </article>
 </section>}
 
-{tab==='news'&&<News user={user} canPublish={isPermanentOwner||roles.some(r=>['owner','curator','tech_admin'].includes(r.id))} onNotice={setNotice}/>}{tab==='forum'&&<ForumTab/>}{tab==='clans'&&<ClansTab/>}{tab==='install'&&<InstallTab/>}{tab==='rules'&&<Rules/>}{tab==='support'&&user&&<SupportCenter user={user} onNotice={setNotice}/>}{tab==='groups'&&<Punishments user={user} roles={roles} onNotice={setNotice}/>}{tab==='players'&&<Players/>}{tab==='trainee'&&<TraineeApplications user={user} roles={roles} onNotice={setNotice}/ >}{tab==='admin'&&user&&canAccessAdmin&&<><PrivilegeManager onNotice={setNotice}/>{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<Admin roles={roles} isPermanentOwner={isPermanentOwner} onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>r.id==='curator'))&&<RulesEditor onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<ProductEditor onNotice={setNotice}/>}</>}
+{tab==='news'&&<News user={user} canPublish={isPermanentOwner||roles.some(r=>['owner','curator','tech_admin'].includes(r.id))} onNotice={setNotice}/>}{tab==='forum'&&<ForumTab/>}{tab==='clans'&&<ClansTab/>}{tab==='install'&&<InstallTab/>}{tab==='rules'&&<Rules/>}{tab==='support'&&<SupportLinks/>}{tab==='groups'&&<Punishments user={user} roles={roles} onNotice={setNotice}/>}{tab==='players'&&<Players/>}{tab==='trainee'&&<TraineeApplications user={user} roles={roles} onNotice={setNotice}/ >}{tab==='admin'&&user&&canAccessAdmin&&<><PrivilegeManager onNotice={setNotice}/>{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<Admin roles={roles} isPermanentOwner={isPermanentOwner} onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>r.id==='curator'))&&<RulesEditor onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<ProductEditor onNotice={setNotice}/>}</>}
 {purchaseProduct&&<div className="purchaseLayer">
   <button type="button" className="purchaseScrim" aria-label="Закрыть панель покупки" onClick={()=>setPurchaseProduct(null)}></button>
   <section className="purchaseDrawer" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">

@@ -61,3 +61,16 @@ html[data-theme=light] .top nav button,html[data-theme=light] .outline{color:#33
 .issueGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}.issueForm{display:grid;gap:10px;align-content:start}
 .issueDesc{border-left:3px solid var(--accent);background:var(--panel2);padding:16px;align-self:start;position:sticky;top:80px}.issueDesc h4{margin:6px 0;color:var(--accent)}
 @media(max-width:800px){.issueGrid{grid-template-columns:1fr}.issueDesc{position:static}}
+/* Техподдержка: выбор канала, динамические кнопки */
+.supportChoice{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.choiceCard{position:relative;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:22px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.choiceCard:hover{transform:translateY(-4px);box-shadow:0 10px 0 -4px var(--accent)}
+.choiceIcon{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 10px;background:var(--accent);color:#0a0a0a;font-weight:900;font-size:18px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));transition:transform .25s}
+.choiceCard:hover .choiceIcon{transform:rotate(-8deg) scale(1.08)}
+.choiceCard h3{margin:14px 0 6px}.choiceCard p{color:var(--muted);line-height:1.5}
+.choiceBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dynBtn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;color:var(--accent);border:2px solid var(--accent);font-weight:900;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;overflow:hidden;z-index:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:color .25s,transform .08s}
+.dynBtn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .3s ease;z-index:-1}
+.dynBtn:hover{color:#0a0a0a}.dynBtn:hover::before{transform:none}.dynBtn:active{transform:translate(2px,2px)}
+.dynBtn i{font-style:normal;transition:transform .25s}.dynBtn:hover i{transform:translateX(6px)}
+.dynGhost{background:none;color:var(--muted);border-bottom:1px dashed var(--muted);padding:6px 2px;transition:color .2s}.dynGhost:hover{color:var(--accent);border-color:var(--accent)}
