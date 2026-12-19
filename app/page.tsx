@@ -312,7 +312,6 @@ async function removeFriend(id:string){
   } catch(e:any){setNotice(e.message);}
 }
 useEffect(()=>{if(user&&tab==='friends')loadFriends()},[user,tab]);
-useEffect(()=>{if(user&&drawerOpen)loadFriends()},[user,drawerOpen]);
 
 const isStaff=roles.some(r=>['owner','deputy','management','curator','tech_admin'].includes(r.id));
 const isPermanentOwner=Boolean(user?.is_project_owner)||String(user?.username||'').toLowerCase()==='kristu4ok';
@@ -320,6 +319,7 @@ const canAccessAdmin=isPermanentOwner||roles.some(r=>['owner','deputy','manageme
 const canAccessAudit=isPermanentOwner||roles.some(r=>['owner','deputy','management','curator','tech_admin','support','moderator'].includes(r.id));
 const canAccessStaffShop=Boolean(user?.is_project_owner)||roles.some(r=>['trainee','moderator','support','tech_admin','curator','management','deputy','owner'].includes(r.id));
 const [drawerOpen,setDrawerOpen]=useState(false);
+useEffect(()=>{if(user&&drawerOpen)loadFriends()},[user,drawerOpen]);
 const [friendsOpen,setFriendsOpen]=useState(false);
 const [friendData,setFriendData]=useState<any>({friends:[],incoming:[],outgoing:[]});
 const [friendQuery,setFriendQuery]=useState('');
