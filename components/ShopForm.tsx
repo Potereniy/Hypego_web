@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState} from 'react';
 type Props={products:any[];store:string;username:string;priceLabel:(p:any)=>string;isCase:(p:any)=>boolean;onNotice:(s:string)=>void};
 export default function ShopForm({products,store,username,priceLabel,isCase,onNotice}:Props){
  const [kind,setKind]=useState('privilege'),[id,setId]=useState(''),[nick,setNick]=useState(username||''),[qty,setQty]=useState('1'),[busy,setBusy]=useState(false);
- const list=useMemo(()=>products.filter(p=>{const c=isCase(p);return kind==='case'?c:kind==='service'?(p.category==='service'&&!c):(!c&&p.category!=='service')}),[products,kind]);
+ const list=useMemo(()=>products.filter(p=>{const c=isCase(p);return kind==='case'?c:kind==='service'?(!c&&['service','economy','consumable'].includes(p.category)):(!c&&!['service','economy','consumable'].includes(p.category))}),[products,kind]);
  useEffect(()=>{if(!list.some(p=>p.id===id))setId(list[0]?.id||'')},[list,id]);
  useEffect(()=>{setQty('1')},[id]);
  const p=list.find(x=>x.id===id),box=p?isCase(p):false;
