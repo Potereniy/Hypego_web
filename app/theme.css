@@ -1,0 +1,50 @@
+/* HypeGo — чёрно-оранжево-белая тема (тёмная по умолчанию) */
+:root{--bg:#0a0a0a;--bg2:#0e0e0e;--panel:#141414;--panel2:#1a1a1a;--line:#2b2b2b;--muted:#9a948c;--text:#fff;--accent:#ff6a00;--accent2:#ffb347}
+html[data-theme=light]{--bg:#f6f1ea;--bg2:#fff;--panel:#fff;--panel2:#fbf7f1;--line:#e2d6c6;--muted:#6f655a;--text:#161616}
+body{background:var(--bg);color:var(--text);transition:background .25s,color .25s}
+html[data-theme=light] .top,html[data-theme=light] .hero{border-color:var(--line)}
+html[data-theme=light] .top nav button,html[data-theme=light] .outline{color:#333;border-color:var(--line)}
+/* Кнопки: жёсткие грани со срезанным углом, без градиентов и свечения */
+.primary,.outline,.top nav button,.switch button{border-radius:0;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));text-transform:uppercase;letter-spacing:.8px;font-weight:800;transition:transform .08s,background .15s,color .15s}
+.primary{background:var(--accent);color:#0a0a0a;box-shadow:none;border:0}
+.primary:hover{background:#fff;color:#0a0a0a;filter:none;transform:translate(-1px,-1px)}
+.primary:active,.outline:active{transform:translate(2px,2px)}
+.outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.outline:hover{background:var(--accent);color:#0a0a0a}
+.top nav button:hover{background:var(--accent);color:#0a0a0a}
+.feature,.product,.panel,.rule,.player{border-radius:0;border-left:3px solid var(--accent)}
+.brandMark{border-radius:0;background:var(--accent);color:#0a0a0a}
+.curIcon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.3em}
+/* Тема-переключатель и ИИ-помощник */
+.themeBtn{position:fixed;left:16px;bottom:16px;z-index:60;width:44px;height:44px;background:var(--accent);color:#0a0a0a;font-size:20px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.aiFab{position:fixed;right:18px;bottom:18px;z-index:60;height:54px;padding:0 20px;background:var(--accent);color:#0a0a0a;font-weight:900;letter-spacing:1px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.aiBox{position:fixed;right:18px;bottom:84px;z-index:60;width:min(370px,calc(100vw - 28px));height:min(500px,70vh);display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--accent);color:var(--text)}
+.aiHead{padding:12px 14px;background:var(--accent);color:#0a0a0a;font-weight:900;letter-spacing:1px;display:flex;justify-content:space-between}
+.aiLog{flex:1;overflow:auto;padding:12px;display:grid;gap:8px;align-content:start}
+.aiMsg{padding:9px 11px;font-size:13px;line-height:1.5;max-width:88%;white-space:pre-wrap}
+.aiMsg.u{justify-self:end;background:var(--accent);color:#0a0a0a}.aiMsg.b{background:var(--panel2);border:1px solid var(--line)}
+.aiForm{display:flex;border-top:1px solid var(--line)}.aiForm input{flex:1;background:var(--bg2);border:0;color:var(--text);padding:13px;outline:none}
+.aiForm button{background:var(--accent);color:#0a0a0a;padding:0 16px;font-weight:900}
+/* Аккордеон «Сообщения» и чат как в Telegram */
+.acc2{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);margin-bottom:16px}
+.acc2Head{width:100%;display:flex;justify-content:space-between;padding:14px 18px;background:none;color:var(--text);font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.acc2Body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.acc2.open .acc2Body{grid-template-rows:1fr}.acc2Body>div{overflow:hidden}
+.dmWrap{display:grid;grid-template-columns:230px 1fr;height:420px;border-top:1px solid var(--line)}
+.dmList{overflow:auto;border-right:1px solid var(--line)}.dmChat{display:flex;gap:10px;align-items:center;width:100%;padding:11px 14px;background:none;color:var(--text);text-align:left;border-bottom:1px solid var(--line)}
+.dmChat i{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#0a0a0a;font-style:normal;font-weight:900;border-radius:50%}.dmChat.on,.dmChat:hover{background:var(--panel2);box-shadow:inset 3px 0 var(--accent)}
+.dmThread{display:flex;flex-direction:column;min-width:0}.dmHead{padding:12px 16px;font-weight:800;border-bottom:1px solid var(--line)}.dmLog{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px}
+.dmMsg{max-width:75%;padding:8px 12px;line-height:1.45;word-break:break-word}.dmMsg small{display:block;opacity:.6;font-size:10px;text-align:right}
+.dmMsg.out{align-self:flex-end;background:var(--accent);color:#0a0a0a}.dmMsg.in{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+.dmForm{display:flex;border-top:1px solid var(--line)}.dmForm input{flex:1;background:var(--bg2);border:0;color:var(--text);padding:13px;outline:none}
+@media(max-width:700px){.dmWrap{grid-template-columns:1fr;height:auto}.dmList{max-height:150px;border-right:0}.dmThread{height:340px}}
+/* Уведомления в меню */
+.notifCount{background:var(--accent);color:#0a0a0a;padding:1px 7px;margin-left:6px;font-size:11px}
+.notifItem{display:block!important;text-align:left;border-left:3px solid var(--accent)!important}.notifItem.bad{border-left-color:#ff3d00!important;background:#ff3d0014!important}
+.notifItem b{display:block;font-size:12px}.notifItem span{display:block;font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notifClear{margin:6px 14px;background:none;color:var(--accent);font-size:12px;text-decoration:underline}
+/* Тикеты: список слева, диалог справа */
+.supportLayout{display:grid;grid-template-columns:320px 1fr;gap:16px}@media(max-width:800px){.supportLayout{grid-template-columns:1fr}}
+.supportTicketList{display:grid;gap:8px;margin-top:12px;max-height:520px;overflow:auto}
+.supportTicket{display:grid;gap:3px;text-align:left;padding:12px 14px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--line);transition:.15s}
+.supportTicket:hover{border-left-color:var(--accent)}.supportTicket.active{border-left-color:var(--accent);background:#ff6a0018}
+.supportTicket span,.supportTicket small{font-size:12px;color:var(--muted)}.supportUnread{color:#0a0a0a!important;background:var(--accent);padding:1px 8px;justify-self:start;font-weight:800}
