@@ -5,8 +5,6 @@ import ClansTab from "../components/ClansTab";
 import InstallTab from "../components/InstallTab";
 import ForumTab from "../components/ForumTab";
 import CurrencyIcon from "../components/CurrencyIcon";
-import RconNavLink from './RconNavLink';
-import RconDrawerEntry from './RconDrawerEntry';
 import {useEffect,useRef,useState} from 'react';
 import { upload as uploadBlob } from '@vercel/blob/client';
 import ProfileMusicSettings from "./player/[username]/ProfileMusicSettings";
@@ -313,6 +311,7 @@ async function removeFriend(id:string){
   } catch(e:any){setNotice(e.message);}
 }
 useEffect(()=>{if(user&&tab==='friends')loadFriends()},[user,tab]);
+useEffect(()=>{if(user&&drawerOpen)loadFriends()},[user,drawerOpen]);
 
 const isStaff=roles.some(r=>['owner','deputy','management','curator','tech_admin'].includes(r.id));
 const isPermanentOwner=Boolean(user?.is_project_owner)||String(user?.username||'').toLowerCase()==='kristu4ok';
@@ -320,6 +319,7 @@ const canAccessAdmin=isPermanentOwner||roles.some(r=>['owner','deputy','manageme
 const canAccessAudit=isPermanentOwner||roles.some(r=>['owner','deputy','management','curator','tech_admin','support','moderator'].includes(r.id));
 const canAccessStaffShop=Boolean(user?.is_project_owner)||roles.some(r=>['trainee','moderator','support','tech_admin','curator','management','deputy','owner'].includes(r.id));
 const [drawerOpen,setDrawerOpen]=useState(false);
+const [friendsOpen,setFriendsOpen]=useState(false);
 const [friendData,setFriendData]=useState<any>({friends:[],incoming:[],outgoing:[]});
 const [friendQuery,setFriendQuery]=useState('');
 const [friendResults,setFriendResults]=useState<any[]>([]);
@@ -361,10 +361,10 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
   <span className="brandWord">
     <span className="brandHype">HYPE</span><span className="brandGo">GO</span>
   </span>
-</a><nav className="siteNav"><RconNavLink /><button type="button" onClick={()=>{setTab('home');setOpenNav('')}}>Главная</button><div className="navGroup"><button type="button" className="navGroupTrigger" aria-expanded={openNav==='help'} onClick={()=>setOpenNav(openNav==='help'?'':'help')}>Справка⌄</button>{openNav==='help'&&<div className="navDropdown"><button type="button" onClick={()=>{setTab('news');setOpenNav('')}}>Новости</button><button type="button" onClick={()=>{setTab('rules');setOpenNav('')}}>Правила</button><button type="button" onClick={()=>{setTab('forum');setOpenNav('')}}>Форум</button><button type="button" onClick={()=>{setTab('clans');setOpenNav('')}}>Кланы</button><button type="button" onClick={()=>{setTab('install');setOpenNav('')}}>Установка Minecraft</button><button type="button" onClick={()=>{setTab('trainee');setOpenNav('')}}>Стажировка</button>{user&&<button type="button" onClick={()=>{setTab('support');setOpenNav('')}}>Техподдержка</button>}</div>}</div><div className="navGroup"><button type="button" className="navGroupTrigger" aria-expanded={openNav==='shop'} onClick={()=>setOpenNav(openNav==='shop'?'':'shop')}>Магазин⌄</button>{openNav==='shop'&&<div className="navDropdown"><button type="button" onClick={()=>{setTab('shop');setStore('main');setOpenNav('')}}>Основной магазин</button>{canAccessStaffShop&&<button type="button" onClick={()=>{setTab('shop');setStore('staff');setOpenNav('')}}>Магазин персонала</button>}</div>}</div><div className="navGroup"><button type="button" className="navGroupTrigger" aria-expanded={openNav==='community'} onClick={()=>setOpenNav(openNav==='community'?'':'community')}>Сообщество⌄</button>{openNav==='community'&&<div className="navDropdown"><button type="button" onClick={()=>{setTab('players');setOpenNav('')}}>Игроки</button><button type="button" onClick={()=>{setTab('groups');setOpenNav('')}}>Наказания</button>{user&&<button type="button" onClick={()=>{setTab('friends');setOpenNav('')}}>Друзья</button>}</div>}</div>{canAccessAdmin&&<button type="button" onClick={()=>{setTab('admin');setOpenNav('')}}>Управление</button>}{canAccessAudit&&<button type="button" onClick={()=>{setTab('audit');setOpenNav('')}}>Журнал аудита</button>}</nav><div className="right">{user?<><div className="headerBalance"><small>БАЛАНС</small><strong>{(Number(user.donation_balance_rub_kopecks||0)/100).toFixed(2)} ₽</strong></div><div className="headerBalance headerHpBalance"><small>HYPE POINTS</small><strong>{Number(user.hp_balance||0).toLocaleString("ru-RU")} HP</strong></div><button type="button" className="accountTrigger" onClick={()=>setDrawerOpen(true)} aria-label="Открыть меню профиля"><AvatarVisual className="accountAvatar" frame={user.avatar_frame||"none"} src={user.avatar_url} fallback={(user.username||"H").slice(0,1).toUpperCase()} /><span className="accountIdentity"><strong style={{color:user.nickname_color}}>{user.username}</strong><small>Мой аккаунт</small></span><span className="accountChevron">☰</span></button></>:<button className="primary" onClick={()=>setTab('auth')}>Войти</button>}</div></header>
+</a><nav className="siteNav"><button type="button" onClick={()=>{setTab('home');setOpenNav('')}}>Главная</button><div className="navGroup"><button type="button" className="navGroupTrigger" aria-expanded={openNav==='help'} onClick={()=>setOpenNav(openNav==='help'?'':'help')}>Справка⌄</button>{openNav==='help'&&<div className="navDropdown"><button type="button" onClick={()=>{setTab('news');setOpenNav('')}}>Новости</button><button type="button" onClick={()=>{setTab('rules');setOpenNav('')}}>Правила</button><button type="button" onClick={()=>{setTab('install');setOpenNav('')}}>Установка Minecraft</button><button type="button" onClick={()=>{setTab('trainee');setOpenNav('')}}>Стажировка</button>{user&&<button type="button" onClick={()=>{setTab('support');setOpenNav('')}}>Техподдержка</button>}</div>}</div><div className="navGroup"><button type="button" className="navGroupTrigger" aria-expanded={openNav==='shop'} onClick={()=>setOpenNav(openNav==='shop'?'':'shop')}>Магазин⌄</button>{openNav==='shop'&&<div className="navDropdown"><button type="button" onClick={()=>{setTab('shop');setStore('main');setOpenNav('')}}>Основной магазин</button>{canAccessStaffShop&&<button type="button" onClick={()=>{setTab('shop');setStore('staff');setOpenNav('')}}>Магазин персонала</button>}</div>}</div><div className="navGroup"><button type="button" className="navGroupTrigger" aria-expanded={openNav==='community'} onClick={()=>setOpenNav(openNav==='community'?'':'community')}>Сообщество⌄</button>{openNav==='community'&&<div className="navDropdown"><button type="button" onClick={()=>{setTab('forum');setOpenNav('')}}>Форум</button><button type="button" onClick={()=>{setTab('clans');setOpenNav('')}}>Кланы</button><button type="button" onClick={()=>{setTab('players');setOpenNav('')}}>Игроки</button><button type="button" onClick={()=>{setTab('groups');setOpenNav('')}}>Наказания</button></div>}</div>{canAccessAdmin&&<button type="button" onClick={()=>{setTab('admin');setOpenNav('')}}>Управление</button>}</nav><div className="right">{user?<><div className="headerBalance"><small>БАЛАНС</small><strong>{(Number(user.donation_balance_rub_kopecks||0)/100).toFixed(2)} ₽</strong></div><div className="headerBalance headerHpBalance"><small>HYPE POINTS</small><strong>{Number(user.hp_balance||0).toLocaleString("ru-RU")} HP</strong></div><button type="button" className="accountTrigger" onClick={()=>setDrawerOpen(true)} aria-label="Открыть меню профиля"><AvatarVisual className="accountAvatar" frame={user.avatar_frame||"none"} src={user.avatar_url} fallback={(user.username||"H").slice(0,1).toUpperCase()} /><span className="accountIdentity"><strong style={{color:user.nickname_color}}>{user.username}</strong><small>Мой аккаунт</small></span><span className="accountChevron">☰</span></button></>:<button className="primary" onClick={()=>setTab('auth')}>Войти</button>}</div></header>
 {drawerOpen&&user&&<div className="drawerLayer"><button type="button" className="drawerScrim" aria-label="Закрыть меню" onClick={()=>setDrawerOpen(false)}></button><aside className="profileDrawer" aria-label="Меню аккаунта"><div className="drawerTop"><span className="eyebrow">HYPEGO / ACCOUNT</span><button type="button" className="drawerClose" onClick={()=>setDrawerOpen(false)}>×</button></div><div className="drawerUser"><AvatarVisual className="drawerAvatar" frame={user.avatar_frame||"none"} src={user.avatar_url} fallback={(user.username||"H").slice(0,1).toUpperCase()} /><div><strong style={{color:user.nickname_color}}>{user.display_name||user.username}</strong><small>@{user.username}</small></div></div><div className="drawerBalance"><small>ТВОЙ БАЛАНС</small><strong>{(Number(user.donation_balance_rub_kopecks||0)/100).toFixed(2)} <span>₽</span></strong><button type="button" className="outline" onClick={()=>{setTab('billing');setDrawerOpen(false)}}>＋ Пополнить баланс</button></div><DrawerNotifications go={(t:string)=>{setTab(t);setDrawerOpen(false)}}/><div className="drawerLinks"><span className="drawerLabel">АККАУНТ</span><button type="button" onClick={()=>{setTab('profile');setDrawerOpen(false)}}>◈ <span>Профиль и настройки</span><b>›</b></button><button type="button" onClick={()=>{setTab('players');setDrawerOpen(false)}}>♙ <span>Игроки</span><b>›</b></button>
-<button type="button" onClick={()=>{setTab('friends');setDrawerOpen(false)}}>♧ <span>Друзья</span><b>›</b></button>
-<button type="button" onClick={()=>{setChatMode(true);setSelectedChat(null);setDrawerOpen(true);loadFriends()}}>✉ <span>Сообщения</span><b>›</b></button><RconDrawerEntry />
+<button type="button" aria-expanded={friendsOpen} onClick={()=>{const o=!friendsOpen;setFriendsOpen(o);if(o)loadFriends()}}>♧ <span>Друзья{friendData.incoming.length>0&&<i className="drawerBadge">{friendData.incoming.length}</i>}</span><b>{friendsOpen?'⌄':'›'}</b></button><div className={'drawerAcc '+(friendsOpen?'open':'')}><div><div className="drawerAccIn"><span className="drawerSub">Друзья ({friendData.friends.length})</span>{friendData.friends.map((f:any)=><button type="button" key={f.id} onClick={()=>openDirectChat(f)}>● <span>{f.display_name||f.username}</span></button>)}{!friendData.friends.length&&<small className="muted">Пока никого</small>}<span className="drawerSub">Заявки ({friendData.incoming.length})</span>{friendData.incoming.map((r:any)=><div className="drawerReq" key={r.id}><span>{r.display_name||r.username}</span><button type="button" onClick={()=>respondFriend(r.id,'accept')}>✓</button><button type="button" onClick={()=>respondFriend(r.id,'reject')}>✕</button></div>)}<span className="drawerSub">Сообщения</span><button type="button" onClick={()=>{setChatMode(true);setSelectedChat(null);setDrawerOpen(true);loadFriends()}}>✉ <span>Открыть чаты</span><b>›</b></button><button type="button" onClick={()=>{setTab('friends');setDrawerOpen(false)}}>⌕ <span>Поиск игроков</span><b>›</b></button></div></div></div>
+
 <button type="button" onClick={()=>{setTab('trainee');setDrawerOpen(false)}}>✧ <span>Стажировка</span><b>›</b></button><button type="button" onClick={()=>{setTab('shop');setStore('main');setDrawerOpen(false)}}>◇ <span>Магазин</span><b>›</b></button><button type="button" onClick={()=>{setTab('rules');setDrawerOpen(false)}}>≡ <span>Правила и справка</span><b>›</b></button>{canAccessAdmin&&<><span className="drawerLabel">ПЕРСОНАЛ</span><button type="button" onClick={()=>{setTab('admin');setDrawerOpen(false)}}>⌘ <span>Панель управления</span><b>›</b></button></>}<span className="drawerLabel">СЕАНС</span><button type="button" className="drawerLogout" onClick={()=>{setDrawerOpen(false);logout()}}>↪ <span>Выйти из аккаунта</span></button></div>{chatMode&&<section className="drawerChat">
 <div className="profileCardHeading">
 <div><div className="eyebrow">HYPEGO MESSAGES</div><h3>{selectedChat?'Переписка':'Твои диалоги'}</h3></div>
@@ -722,7 +722,7 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
   </article>
 </section>}
 
-{tab==='news'&&<News user={user} canPublish={isPermanentOwner||roles.some(r=>['owner','curator','tech_admin'].includes(r.id))} onNotice={setNotice}/>}{tab==='forum'&&<ForumTab/>}{tab==='clans'&&<ClansTab/>}{tab==='install'&&<InstallTab/>}{tab==='rules'&&<Rules/>}{tab==='support'&&user&&<SupportCenter user={user} onNotice={setNotice}/>}{tab==='groups'&&<Punishments user={user} roles={roles} onNotice={setNotice}/>}{tab==='players'&&<Players/>}{tab==='trainee'&&<TraineeApplications user={user} roles={roles} onNotice={setNotice}/ >}{tab==='audit'&&user&&canAccessAudit&&<AuditLog onNotice={setNotice}/ >}{tab==='admin'&&user&&canAccessAdmin&&<><PrivilegeManager onNotice={setNotice}/>{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<Admin roles={roles} isPermanentOwner={isPermanentOwner} onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>r.id==='curator'))&&<RulesEditor onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<ProductEditor onNotice={setNotice}/>}</>}
+{tab==='news'&&<News user={user} canPublish={isPermanentOwner||roles.some(r=>['owner','curator','tech_admin'].includes(r.id))} onNotice={setNotice}/>}{tab==='forum'&&<ForumTab/>}{tab==='clans'&&<ClansTab/>}{tab==='install'&&<InstallTab/>}{tab==='rules'&&<Rules/>}{tab==='support'&&user&&<SupportCenter user={user} onNotice={setNotice}/>}{tab==='groups'&&<Punishments user={user} roles={roles} onNotice={setNotice}/>}{tab==='players'&&<Players/>}{tab==='trainee'&&<TraineeApplications user={user} roles={roles} onNotice={setNotice}/ >}{tab==='admin'&&user&&canAccessAdmin&&<><PrivilegeManager onNotice={setNotice}/>{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<Admin roles={roles} isPermanentOwner={isPermanentOwner} onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>r.id==='curator'))&&<RulesEditor onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<ProductEditor onNotice={setNotice}/>}</>}
 {purchaseProduct&&<div className="purchaseLayer">
   <button type="button" className="purchaseScrim" aria-label="Закрыть панель покупки" onClick={()=>setPurchaseProduct(null)}></button>
   <section className="purchaseDrawer" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
@@ -1791,9 +1791,7 @@ const [quantity,setQuantity]=useState('1');
 const [items,setItems]=useState<any[]>([]);
 const [busy,setBusy]=useState(false);
 
-const filteredProducts=catalog.filter((p:any)=>
-  kind==='case'?Boolean(p.is_case):!p.is_case
-);
+const filteredProducts=catalog.filter((p:any)=>kind==='case'?Boolean(p.is_case):kind==='service'?(p.category==='service'&&!p.is_case):(!p.is_case&&p.category!=='service'));
 const selectedProduct=filteredProducts.find((p:any)=>p.id===productId);
 
 async function searchUsers(){
@@ -1873,9 +1871,23 @@ async function issue(){
 }
 
 return <div className="panel form">
-  <h3>Выдача привилегий и кейсов</h3>
-  <p className="muted">Выбери игрока, товар и количество. Выдача сохраняется сразу, без заявок.</p>
-
+  <h3>Выдача привилегий, кейсов и услуг</h3>
+  <div className="issueGrid"><div className="issueForm">
+  <label>Тип
+    <select value={kind} onChange={e=>setKind(e.target.value)}>
+      <option value="privilege">Привилегии</option><option value="case">Кейсы</option><option value="service">Услуги</option>
+    </select>
+  </label>
+  <label>{kind==='case'?'Кейс':kind==='service'?'Услуга':'Привилегия'}
+    <select value={productId} onChange={e=>setProductId(e.target.value)} required>
+      {filteredProducts.length===0&&<option value="">Нет доступных товаров</option>}
+      {filteredProducts.map((p:any)=><option value={p.id} key={p.id}>{p.name}{p.store==='staff'?' · Магазин персонала':''}</option>)}
+    </select>
+  </label>
+  <label>Количество
+    <input type="text" inputMode="numeric" pattern="[0-9]*" value={quantity} onChange={e=>setQuantity(e.target.value)} placeholder="1" required/>
+  </label>
+  <span className="muted">Ник игрока</span>
   <div className="searchLine">
     <input value={q} onChange={e=>setQ(e.target.value)}
       onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();searchUsers()}}}
@@ -1890,42 +1902,15 @@ return <div className="panel form">
       <small>{(u.roles||[]).map((r:any)=>r.title).join(', ')||'Игрок'}</small>
     </button>)}
   </div>
-
-  <label>Выбранный игрок
-    <input value={users.find((u:any)=>u.id===target)?.username||''}
-      readOnly placeholder="Найди и выбери игрока"/>
-  </label>
-
-  <label>Категория
-    <select value={kind} onChange={e=>setKind(e.target.value)}>
-      <option value="privilege">Привилегии</option>
-      <option value="case">Кейсы</option>
-    </select>
-  </label>
-
-  <label>Товар
-    <select value={productId} onChange={e=>setProductId(e.target.value)} required>
-      {filteredProducts.length===0&&<option value="">Нет доступных товаров</option>}
-      {filteredProducts.map((p:any)=><option value={p.id} key={p.id}>
-        {p.name}{p.store==='staff'?' · Магазин персонала':''}
-      </option>)}
-    </select>
-  </label>
-
-  {selectedProduct&&<p className="muted">{selectedProduct.description||'Товар из каталога Hypego'}</p>}
-
-  <label>Количество
-    <input type="text" inputMode="numeric" pattern="[0-9]*"
-      value={quantity} onChange={e=>setQuantity(e.target.value)}
-      placeholder="1" required/>
-  </label>
-
-  <button className="primary" type="button"
-    disabled={busy||!target||!productId||!quantity}
-    onClick={issue}>
-    {busy?'Выдаём…':'Выдать'}
-  </button>
-
+  <p className="muted">Выбран: <b>{users.find((u:any)=>u.id===target)?.username||'—'}</b></p>
+  <button className="primary" type="button" disabled={busy||!target||!productId||!quantity} onClick={issue}>{busy?'Выдаём…':'Выдать'}</button>
+  </div>
+  <aside className="issueDesc">
+    <small className="muted">ОПИСАНИЕ</small>
+    <h4>{selectedProduct?.name||'Выберите товар'}</h4>
+    <p>{selectedProduct?(selectedProduct.description||'Описание не добавлено.'):'Здесь появится описание выбранной привилегии, кейса или услуги.'}</p>
+    {selectedProduct&&<small className="muted">{selectedProduct.store==='staff'?'Магазин персонала':'Основной магазин'}</small>}
+  </aside></div>
   <hr/>
   <div className="rowBetween">
     <h3>История выдач</h3>

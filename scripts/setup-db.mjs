@@ -8,6 +8,7 @@ const sql=neon(url);
 function split(t){const out=[];let cur='',dollar=false;for(let i=0;i<t.length;i++){if(t.startsWith('$$',i)){dollar=!dollar;cur+='$$';i++;continue}if(t[i]===';'&&!dollar){if(cur.trim())out.push(cur.trim());cur=''}else cur+=t[i]}if(cur.trim())out.push(cur.trim());return out}
 const root=new URL('..',import.meta.url).pathname;
 const tasks=[['SQL','schema.sql']];
+for(const f of (await readdir(root+'db/migrations')).filter(f=>f.endsWith('.sql')).sort())tasks.push(['SQL','db/migrations/'+f]);
 for(const m of ['email-auth','news','privilege-controls','privilege-quantity','support-tickets','direct-messages','profile-effects','profile-music','punishment-evidence','trainee-applications','trainee-comments','rcon','global-chat','global-chat-moderation','audit-permissions','chsp']){try{await readFile(root+`scripts/migrate-${m}.mjs`);tasks.push(['JS',`scripts/migrate-${m}.mjs`])}catch{}}
 for(const f of (await readdir(root)).filter(f=>/^migration-.*\.sql$/.test(f)).sort())tasks.push(['SQL',f]);
 for(const f of (await readdir(root+'migrations')).filter(f=>f.endsWith('.sql')).sort())tasks.push(['SQL','migrations/'+f]);

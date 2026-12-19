@@ -1143,7 +1143,7 @@ if(key==='admin/privilege-products'&&method==='GET'){
     OR lower(slug) LIKE '%кейс%' OR lower(slug) LIKE '%case%') AS is_case
   FROM products
   WHERE active=TRUE AND (
-   category IN ('rank','privilege')
+   category IN ('rank','privilege','service')
    OR lower(name) LIKE '%кейс%' OR lower(name) LIKE '%case%'
    OR lower(slug) LIKE '%кейс%' OR lower(slug) LIKE '%case%'
   )
@@ -1214,7 +1214,7 @@ if(key==='admin/privileges'&&method==='POST'){
  const isCase=Boolean(product.is_case);
  const validCategory=await db`
   SELECT id FROM products WHERE id=${productId} AND active=TRUE AND (
-   category IN ('rank','privilege')
+   category IN ('rank','privilege','service')
    OR lower(name) LIKE '%кейс%' OR lower(name) LIKE '%case%'
    OR lower(slug) LIKE '%кейс%' OR lower(slug) LIKE '%case%'
   ) LIMIT 1`;
