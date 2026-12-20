@@ -6,6 +6,7 @@ import InstallTab from "../components/InstallTab";
 import ForumTab from "../components/ForumTab";
 import SupportLinks from "../components/SupportLinks";
 import ShopForm from "../components/ShopForm";
+import FrameArt from "../components/FrameArt";
 import CurrencyIcon from "../components/CurrencyIcon";
 import {useEffect,useRef,useState} from 'react';
 import { upload as uploadBlob } from '@vercel/blob/client';
@@ -58,44 +59,12 @@ function AvatarVisual({
   src?: string | null;
   fallback?: string;
 }) {
-  const transientMasks = [
-    'anime_demon_king',
-    'anime_kitsune',
-    'anime_cyber_ronin',
-    'mlbb_abyss',
-    'mlbb_shadow_assassin',
-    'crysis_nanosuit',
-    'metro_ranger',
-    'stalker_monolith',
-    'minecraft_warden',
-    'cs2_tactical',
-    'cs2_ace'
-  ];
-
-  const hasTransientEffect = transientMasks.includes(frame);
-
   return (
     <div className={`avatar-visual avatar-frame-${frame} ${className}`}>
       <div className="avatar-base">
         {src ? <img src={src} alt="Аватар" /> : fallback}
       </div>
-
-      <div
-        className="avatar-permanent-decoration"
-        aria-hidden="true"
-      />
-
-      <div
-        className="avatar-ambient-effect"
-        aria-hidden="true"
-      />
-
-      {hasTransientEffect && (
-        <div
-          className={`avatar-transient-effect avatar-transient-${frame}`}
-          aria-hidden="true"
-        />
-      )}
+      <FrameArt frame={frame} />
     </div>
   );
 }
