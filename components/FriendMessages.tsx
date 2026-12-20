@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-export default function FriendMessages({friends}:{friends:any[]}){
- const [open,setOpen]=useState(false),[sel,setSel]=useState<any>(null),[msgs,setMsgs]=useState<any[]>([]),[text,setText]=useState(''),[err,setErr]=useState('');
+export default function FriendMessages({friends,defaultOpen=false}:{friends:any[];defaultOpen?:boolean}){
+ const [open,setOpen]=useState(defaultOpen),[sel,setSel]=useState<any>(null),[msgs,setMsgs]=useState<any[]>([]),[text,setText]=useState(''),[err,setErr]=useState('');
  const end=useRef<HTMLDivElement>(null);
  const load=async(f=sel)=>{if(!f)return;try{const r=await fetch('/api/messages?user_id='+f.id);const j=await r.json();if(r.ok)setMsgs(j.messages||[]);else setErr(j.error||'')}catch{}};
  useEffect(()=>{if(!open||!sel)return;load();const t=setInterval(load,8000);return()=>clearInterval(t)},[open,sel?.id]);

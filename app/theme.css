@@ -83,3 +83,11 @@ html[data-theme=light] .top nav button,html[data-theme=light] .outline{color:#33
 .issueForm input:focus,.issueForm select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ff6a0033}
 .issueForm .primary{width:100%;min-height:54px;font-size:15px}
 .issueDesc{padding:20px}.issueDesc h4{font-size:20px}
+
+/* Кнопки внутри выдвижного меню (друзья, заявки) */
+.drawerAccIn button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 6px;padding:11px 13px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0;font:700 12px system-ui,sans-serif;letter-spacing:.4px;text-align:left;cursor:pointer;transition:background .15s,color .15s,transform .08s}
+.drawerAccIn button:hover{background:var(--accent);color:#0a0a0a}.drawerAccIn button:active{transform:translate(1px,1px)}
+.drawerAccIn button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawerAccIn button b{font-size:10px;font-weight:800;opacity:.9}
+.drawerReq button{width:auto;margin:0 0 0 6px;padding:6px 10px}
+.appSt.approved{color:#3c3}.appSt.rejected{color:#ff5a3c}.drawerAccIn button:hover .appSt{color:#0a0a0a}

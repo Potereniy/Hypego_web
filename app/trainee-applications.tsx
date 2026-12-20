@@ -6,6 +6,7 @@ type Props = {
   user: { id: string; username: string } | null;
   roles: any[];
   onNotice: (message: string) => void;
+  mode?: 'all' | 'mine';
 };
 
 async function request(url: string, init?: RequestInit) {
@@ -27,7 +28,7 @@ const statusText: Record<string, string> = {
   rejected: 'Отклонён',
 };
 
-export default function TraineeApplications({ user, roles, onNotice }: Props) {
+export default function TraineeApplications({ user, roles, onNotice, mode = 'all' }: Props) {
   const curator = roles.some(r => r.id === 'curator');
 
   const [publicList, setPublicList] = useState<any[]>([]);
@@ -132,6 +133,13 @@ export default function TraineeApplications({ user, roles, onNotice }: Props) {
       cancelled = true;
     };
   }, [selectedApplication?.id, user?.id, canAccessSelectedChat]);
+
+  useEffect(() => {
+    const id = typeof window !== 'undefined' ? localStorage.getItem('hg_open_app') : null;
+    if (!id) return;
+    const a = mine.find((x: any) => String(x.id) === id);
+    if (a) { setSelectedApplication(a); localStorage.removeItem('hg_open_app'); }
+  }, [mine]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -242,12 +250,12 @@ export default function TraineeApplications({ user, roles, onNotice }: Props) {
   return (
     <section className="section">
       <div className="eyebrow">HYPEGO NETWORK</div>
-      <h2>Стажировка <em>в команде</em></h2>
+      {mode === 'mine' ? <h2>Мои <em>заявки</em></h2> : <h2>Стажировка <em>в команде</em></h2>}
       <p className="muted">
-        Подай заявку на вступление в команду проекта. Решение принимает куратор.
+        {mode === 'mine' ? 'Твои заявки на стажировку. Открой заявку, чтобы посмотреть переписку и решение.' : 'Подай заявку на вступление в команду проекта. Решение принимает куратор.'}
       </p>
 
-      {user && !mine.some(a => a.status === 'pending') && (
+      {mode !== 'mine' && user && !mine.some(a => a.status === 'pending') && (
         <div className="traineeSubmitBar">
           <button
             type="button"
@@ -263,50 +271,12 @@ export default function TraineeApplications({ user, roles, onNotice }: Props) {
         <p className="notice">Войди в аккаунт, чтобы подать заявку и общаться с куратором.</p>
       )}
 
-      {user && (
-        <div className="panel traineePublicPanel">
-          <div className="traineePublicHeader">
-            <div>
-              <h3>Мои заявки</h3>
-              <p className="muted">Открой заявку, чтобы посмотреть переписку и решение.</p>
-            </div>
-          </div>
-
-          {mine.length === 0 ? (
-            <p className="muted">У тебя пока нет заявок.</p>
-          ) : (
-            <div className="traineeApplicationList">
-              {mine.map(a => (
-                <button
-                  type="button"
-                  className="traineeApplicationRow"
-                  key={a.id}
-                  onClick={() => setSelectedApplication(a)}
-                >
-                  <div className="traineeApplicationAvatar">
-                    <span>{(a.minecraft_username || '?').charAt(0).toUpperCase()}</span>
-                  </div>
-                  <div className="traineeApplicationIdentity">
-                    <strong>{a.minecraft_username}</strong>
-                    <small>Твоя заявка · открыть переписку</small>
-                  </div>
-                  <div className={'traineeApplicationStatus status-' + a.status}>
-                    {statusText[a.status] || a.status}
-                  </div>
-                  <div className="traineeApplicationArrow">›</div>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
       <div className="panel traineePublicPanel">
         <div className="traineePublicHeader">
           <div>
-            <h3>Заявки на стажировку</h3>
+            <h3>{mode === 'mine' ? 'Список моих заявок' : 'Заявки на стажировку'}</h3>
             <p className="muted">
-              Публичные примеры заявок других игроков.
+              {mode === 'mine' ? 'Только твои заявки и их статусы.' : 'Публичные примеры заявок других игроков.'}
             </p>
           </div>
         </div>
@@ -332,7 +302,7 @@ export default function TraineeApplications({ user, roles, onNotice }: Props) {
         {loading ? (
           <p>Загрузка…</p>
         ) : (() => {
-          const filtered = publicList.filter(a =>
+          const filtered = (mode === 'mine' ? mine : publicList).filter(a =>
             publicFilter === 'all' || a.status === publicFilter
           );
 
