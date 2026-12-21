@@ -36,3 +36,6 @@
 @keyframes faCloak{0%,100%{opacity:.25}50%{opacity:.9}}
 @keyframes faGlitch{0%,92%,100%{transform:none}94%{transform:translate(1.4px,-1px)}96%{transform:translate(-1.6px,1px)}98%{transform:translate(1px,1px)}}
 @media (prefers-reduced-motion:reduce){.frame-art *,.frame-art{animation:none!important}}
+
+/* место вокруг аватара в предпросмотре профиля */
+.profilePreview{padding:30px 34px!important;gap:24px!important;overflow:visible}
