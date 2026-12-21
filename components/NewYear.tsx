@@ -5,15 +5,13 @@ export default function NewYear(){
  useEffect(()=>{let ok=true;const load=()=>fetch('/api/settings').then(r=>r.json()).then(j=>{if(ok)setOn(!!j.newyear)}).catch(()=>{});load();window.addEventListener('hg-settings',load);return()=>{ok=false;window.removeEventListener('hg-settings',load)}},[]);
  useEffect(()=>{document.documentElement.classList.toggle('ny-on',on);const c=cv.current;if(!on||!c)return;
   const x=c.getContext('2d');if(!x)return;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let w=0,h=0,raf=0;
-  const fl=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.3+Math.random()*.9,d:Math.random()*6}));
+  const fl=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),r:.9+Math.random()*1.8,s:.3+Math.random()*.9,d:Math.random()*6}));
   const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight};rs();addEventListener('resize',rs);
   const draw=(t:number)=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,150,190,.8)';x.shadowBlur=4;
-   for(const f of fl){if(!still&&!document.hidden){f.y+=f.s*.9/h*60;f.x+=Math.sin(t/1400+f.d)*.0006;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
+   for(const f of fl){if(!still&&!document.hidden){f.y+=f.s*.00038;f.x+=Math.sin(t/2600+f.d)*.0002;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
     x.beginPath();x.arc(f.x*w,f.y*h,f.r,0,7);x.fill()}
    raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw);
   return()=>{cancelAnimationFrame(raf);removeEventListener('resize',rs)}},[on]);
  if(!on)return null;
  return <><canvas ref={cv} className="nySnow" aria-hidden="true"/>
-  <svg className="nyGarland" width="100%" height="46" aria-hidden="true"><defs><pattern id="nyp" width="256" height="46" patternUnits="userSpaceOnUse"><path d="M0 6Q32 30 64 6Q96 30 128 6Q160 30 192 6Q224 30 256 6" stroke="#3a2f27" strokeWidth="1.6" fill="none"/>
-   {[['#ff3b3b',32],['#ffd23a',96],['#34d399',160],['#60a5fa',224]].map(([c,px])=><g key={String(px)}><rect x={Number(px)-2} y="19" width="4" height="5" fill="#3a2f27"/><ellipse cx={px} cy="29" rx="4.6" ry="6" fill={String(c)}/></g>)}</pattern></defs>
-   <rect className="nyTwinkle" width="100%" height="46" fill="url(#nyp)"/></svg></>}
+  <svg className="nyGarland" width="100%" height="22" aria-hidden="true"><defs><pattern id="nyp" width="140" height="22" patternUnits="userSpaceOnUse"><path d="M0 4Q35 11 70 4Q105 11 140 4" stroke="#1f5a34" strokeWidth="3.2" fill="none"/><path d="M8 5l-4 9M18 7l-3 9M30 8l-1 9M44 8l2 9M56 6l3 9M70 4l-1 9M82 6l-3 9M94 8l-1 9M108 8l2 9M120 7l3 9M132 5l4 9" stroke="#2f8a50" strokeWidth="2.2" strokeLinecap="round"/><path d="M0 4Q35 11 70 4Q105 11 140 4" stroke="#3aa862" strokeWidth="1" fill="none" opacity=".7"/>{[['#ff3b3b',22,14],['#ffd23a',58,13],['#60a5fa',92,14],['#f472b6',126,14]].map(([c,px,py])=><circle key={String(px)} cx={px} cy={py} r="2.8" fill={String(c)}/>)}</pattern></defs><rect className="nyTwinkle" width="100%" height="22" fill="url(#nyp)"/></svg></>}

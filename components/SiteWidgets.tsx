@@ -15,6 +15,7 @@ export default function SiteWidgets(){
   catch{setLog([...next,{role:'assistant',content:'Нет связи. Попробуйте позже или создайте тикет.'}])}setBusy(false)}
  return <>
   <NewYear/><Onboarding/>
+  <button className="tourBtn" onClick={()=>window.dispatchEvent(new Event('hg-onboarding'))} title="Тур по сайту" aria-label="Тур по сайту">?</button>
   <button className="themeBtn" onClick={toggle} title="Сменить тему">{theme==='dark'?'☀':'☾'}</button>
   {open&&<div className="aiBox"><div className="aiHead"><span>ПОМОЩНИК HYPEGO</span><button type="button" onClick={()=>{window.dispatchEvent(new Event('hg-onboarding'));setOpen(false)}} style={{background:'none',color:'inherit',fontSize:12,textDecoration:'underline'}}>Тур по сайту</button><button onClick={()=>setOpen(false)} style={{background:'none',color:'inherit',fontSize:18}}>✕</button></div>
    <div className="aiLog">{log.map((m,i)=><div key={i} className={'aiMsg '+(m.role==='user'?'u':'b')}>{m.content}</div>)}{busy&&<div className="aiMsg b">…</div>}<div ref={end}/></div>

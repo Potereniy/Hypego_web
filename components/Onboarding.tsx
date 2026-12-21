@@ -8,7 +8,7 @@ const ST=[
  {i:'💬',t:'Общение и помощь',x:'Общий чат, форум, кланы и личные сообщения. Если что-то непонятно — нажми «Помощь» внизу справа.'}];
 export default function Onboarding(){
  const [open,setOpen]=useState(false),[k,setK]=useState(0);
- useEffect(()=>{let t:any;try{if(!localStorage.getItem('hg_onb'))t=setTimeout(()=>setOpen(true),900)}catch{}const h=()=>{setK(0);setOpen(true)};addEventListener('hg-onboarding',h);return()=>{clearTimeout(t);removeEventListener('hg-onboarding',h)}},[]);
+ useEffect(()=>{let t:any;try{if(!localStorage.getItem('hg_onb')||/[?&]tour=1/.test(location.search))t=setTimeout(()=>setOpen(true),500)}catch{}const h=()=>{setK(0);setOpen(true)};addEventListener('hg-onboarding',h);return()=>{clearTimeout(t);removeEventListener('hg-onboarding',h)}},[]);
  const close=()=>{try{localStorage.setItem('hg_onb','1')}catch{}setOpen(false)};
  if(!open)return null;const s=ST[k],last=k===ST.length-1;
  return <div className="onbWrap" role="dialog" aria-modal="true"><div className="onbDim" onClick={close}/>
