@@ -1,0 +1,181 @@
+/* Светлая тема: автоматически осветлённые версии тёмных цветов из style.css */
+html[data-theme=light] .top nav button,html[data-theme=light] .outline{color:#22242c!important}
+html[data-theme=light] .floatTag{background:rgba(224,226,232,0.85)!important}
+html[data-theme=light] .floatTag span{color:#15171e!important}
+html[data-theme=light] .serverAddress button{color:#21242d!important}
+html[data-theme=light] .subtle{color:#21242d!important}
+html[data-theme=light] .form label{color:#21242a!important}
+html[data-theme=light] .profileBanner{background:linear-gradient(100deg,#c8cad6,#dcdee5)!important}
+html[data-theme=light] .profileBadges span{background:rgba(236,237,241,0.72)!important}
+html[data-theme=light] .playerFilterMenu button{color:#21242a!important}
+html[data-theme=light] .playerListRow:hover,html[data-theme=light] .playerListRow:focus{background:linear-gradient(145deg,#d4d7df,#dfe1e7)!important}
+html[data-theme=light] .playerListRole>span{color:#22242c!important}
+html[data-theme=light] .drawerScrim{background:rgba(242,243,248,0.85)!important}
+html[data-theme=light] .drawerLinks>button{color:#131620!important}
+html[data-theme=light] .chspBadge{background:rgba(197,157,157,0.20)!important}
+html[data-theme=light] .serverStatusCard{background:linear-gradient(135deg, rgba(234,232,230,0.97), rgba(240,240,241,0.98))!important}
+html[data-theme=light] .serverStatusIdentity span,html[data-theme=light] .serverStatusMetrics span{color:#383841!important}
+html[data-theme=light] .serverStatusBottom p{color:#383841!important}
+html[data-theme=light] .profileBannerModern{background-color:#d9dae2!important}
+html[data-theme=light] .profileBannerModern:after{color:rgba(23,23,23,0.02)!important}
+html[data-theme=light] .profileEditButton{background:rgba(232,233,239,0.73)!important}
+html[data-theme=light] .profileContentGrid>.panel,html[data-theme=light] .profileSettingsCard{background:linear-gradient(145deg,#d9dbe2,#e3e4ea)!important}
+html[data-theme=light] .profileBio{color:#252830!important}
+html[data-theme=light] .publicProfileBanner{background-color:#dadbe3!important}
+html[data-theme=light] .publicProfileAvatar{background:linear-gradient(135deg,#ff6a00,#cccad6)!important}
+html[data-theme=light] .publicProfileBadges span{background:rgba(236,237,241,0.50)!important;color:#1b1a24!important}
+html[data-theme=light] .publicProfileWatermark{color:rgba(23,23,23,0.02)!important}
+html[data-theme=light] .publicProfileCard{background:linear-gradient(145deg,#d9dbe2,#e3e4ea)!important}
+html[data-theme=light] .publicProfileBio{color:#25272e!important}
+html[data-theme=light] .publicProfileLoginHint p{color:#25272e!important}
+html[data-theme=light] .publicProfilePostAvatar{background:#ccc9d4!important}
+html[data-theme=light] .publicProfilePostContent>p{color:#1f2127!important}
+html[data-theme=light] /* HYPEGO PROFILE MUSIC PLAYER */
+.profileMusic{background:radial-gradient(ellipse at 5% 0%,#ff6a0022,transparent 42%),linear-gradient(145deg,#d8d9e0,#e4e6eb)!important}
+html[data-theme=light] .profileMusicCount{color:#232035!important}
+html[data-theme=light] .profileMusicDetails>p{color:#34343d!important}
+html[data-theme=light] .profileMusicTimeline span{color:#37373f!important}
+html[data-theme=light] .profileMusicVolume{color:#37373f!important}
+html[data-theme=light] .profileMusicTrackText small{color:#37373f!important}
+html[data-theme=light] .profileMusicEmbed{background:#ecedf1!important}
+html[data-theme=light] /* HYPEGO MUSIC PLAYER — обновлённый интерфейс */
+.profileMusic{background:radial-gradient(ellipse at 15% 10%, #ff6a0026, transparent 45%),
+    linear-gradient(145deg, #d8d9e0, #ebecf0 80%)!important}
+html[data-theme=light] .profileMusicYouTubeText small{color:#37373f!important}
+html[data-theme=light] /* HYPEGO: навигация внутри профиля */
+.profileTabs{background:linear-gradient(135deg, var(--panel), #e4e6eb)!important}
+html[data-theme=light] .profileTabs button{color:#33353d!important}
+html[data-theme=light] .brandGo{color:#171717!important}
+html[data-theme=light] /* HEADER */
+.top{background:rgba(246,246,246,0.91)!important}
+html[data-theme=light] .top nav button:hover,html[data-theme=light] .outline:hover{color:#171717!important}
+html[data-theme=light] /* SERVER ADDRESS */
+.serverAddress{background:rgba(245,245,245,0.91)!important}
+html[data-theme=light] /* STATS */
+.stats{background:#f5f5f5!important}
+html[data-theme=light] .stats div{border-right-color:#d4d4d4!important}
+html[data-theme=light] /* SECTION HEADINGS */
+.section h2,html[data-theme=light] .panel h2{color:#171717!important}
+html[data-theme=light] /* CARDS */
+.feature,html[data-theme=light] .product,html[data-theme=light] .panel,html[data-theme=light] .rule,html[data-theme=light] .player{background:linear-gradient(145deg, #ebebeb, #f4f4f4)!important;border-color:#d4d4d4!important}
+html[data-theme=light] .siteNav .navDropdown{background:#eeeff1!important}
+html[data-theme=light] .profileTabs button.selected{color:#171717!important}
+html[data-theme=light] .purchaseScrim{background:rgba(240,240,245,0.68)!important}
+html[data-theme=light] .purchaseDrawer{background:var(--panel,#e3e3e8)!important}
+html[data-theme=light] .globalChatPanel{background:linear-gradient(145deg,var(--panel),#e6e8ec)!important}
+html[data-theme=light] .globalChatMessageContent>p{color:#17181f!important}
+html[data-theme=light] .globalChatForm{background:rgba(233,235,240,0.40)!important}
+html[data-theme=light] .socialLinks a:hover{color:#171717!important}
+html[data-theme=light] /* Музыкальный плеер профиля */
+.profileMusic{background:radial-gradient(ellipse at 15% 10%,#ff7a001c,transparent 45%),
+    linear-gradient(145deg,#e7e6e5,#ebebed)!important;color:#1a1814!important}
+html[data-theme=light] .profileMusicDetails>p,html[data-theme=light] .profileMusicTimeline span,html[data-theme=light] .profileMusicVolume,html[data-theme=light] .profileMusicTrackText small{color:#444341!important}
+html[data-theme=light] .profileMusicControls button{color:#1b1915!important}
+html[data-theme=light] .profileMusicTrack{color:#1a1916!important}
+html[data-theme=light] /* HYPEGO: PROFILE WALL + RULES — DARK ORANGE THEME */
+
+/* Стена профиля */
+.profileWallForm{background:linear-gradient(145deg, #e8e7e5, #e9eaec)!important}
+html[data-theme=light] .profileWallForm textarea{border:1px solid #d0cecc!important;background:#edeef0!important;color:#1a1814!important}
+html[data-theme=light] .profileWallPosts{background:linear-gradient(145deg, #eaeae9, #eaebec)!important}
+html[data-theme=light] .profileWallPostAvatar,html[data-theme=light] .publicProfilePostAvatar{background:linear-gradient(145deg, #e3d9d1, #eceae8)!important}
+html[data-theme=light] .profileWallPostContent{color:#201e1a!important}
+html[data-theme=light] .profileWallPostContent p{color:#262421!important}
+html[data-theme=light] .publicProfileEmptyWall strong{color:#1b1813!important}
+html[data-theme=light] /* Карточки правил */
+.rule{background:radial-gradient(ellipse at 0% 0%, #ff7a000d, transparent 58%),
+linear-gradient(145deg, #e6e6e4, #e9eaeb)!important}
+html[data-theme=light] .rule:hover{background:radial-gradient(ellipse at 0% 0%, #ff7a0018, transparent 58%),
+linear-gradient(145deg, #e5e4e2, #e9eaeb)!important}
+html[data-theme=light] .rule p{color:#413f3b!important}
+html[data-theme=light] /* Публичная стена профиля */
+.publicProfileWall{background:radial-gradient(ellipse at 0 0, #ff7a000d, transparent 55%),
+    linear-gradient(145deg, #e8e8e6, #ebebed)!important}
+html[data-theme=light] .publicProfileWall .publicProfileSectionTitle h2{color:#1b1813!important}
+html[data-theme=light] .publicProfilePostForm{background:linear-gradient(145deg, #e7e6e4, #e9eaeb)!important}
+html[data-theme=light] .publicProfilePostForm textarea{border:1px solid #cdcbc8!important;background:#edeef0!important;color:#1a1814!important}
+html[data-theme=light] .publicProfilePosts{background:linear-gradient(145deg, #e9e9e8, #eaebec)!important}
+html[data-theme=light] .publicProfilePostAvatar{background:linear-gradient(145deg, #e3d9d1, #eceae8)!important}
+html[data-theme=light] .publicProfilePostContent{color:#201e1a!important}
+html[data-theme=light] .publicProfilePostContent p{color:#262421!important}
+html[data-theme=light] .publicProfilePostHeader{color:#1b1813!important}
+html[data-theme=light] /* Публичный раздел правил — переопределяем фиолетовый inline-цвет */
+.rule{background:radial-gradient(ellipse at 0 0, #ff7a000d, transparent 58%),
+    linear-gradient(145deg, #e6e6e4, #e9eaeb)!important}
+html[data-theme=light] .rule > button{color:#1b1813!important}
+html[data-theme=light] .rule > button strong{color:#1b1813!important}
+html[data-theme=light] .rule > div[aria-hidden="false"] > div > div{color:#36332f!important}
+html[data-theme=light] /* Редактор правил в панели управления */
+.section:has(> h2 em) .panel.form{background:linear-gradient(145deg, #e8e8e6, #e9eaeb)!important}
+html[data-theme=light] .section:has(> h2 em) .panel.form label{color:#292622!important}
+html[data-theme=light] .section:has(> h2 em) .panel.form input,html[data-theme=light] .section:has(> h2 em) .panel.form textarea{border:1px solid #cdcbc8!important;background:#edeef0!important;color:#1a1814!important}
+html[data-theme=light] .profileBannerModern{background-color:#e9e9ea!important}
+html[data-theme=light] .profileContentGrid > .panel,html[data-theme=light] .profileSettingsCard{background:linear-gradient(145deg, #e5e5e5, #ececed)!important}
+html[data-theme=light] .profilePreview{background:#ebebeb!important}
+html[data-theme=light] .publicProfileBanner{background-color:#e9e9ea!important}
+html[data-theme=light] .publicProfileAvatar{background:linear-gradient(135deg, #ff8a00, #dfdddb)!important}
+html[data-theme=light] .globalChatMessageModeration button{background:#ebe9e7!important}
+html[data-theme=light] /* HYPEGO — moderation status bar */
+.globalChatModerationBar{background:linear-gradient(110deg, #ff790014, #e9e9ea 75%)!important}
+html[data-theme=light] .globalChatModerationBar button{background:#ebe9e7!important}
+html[data-theme=light] .traineeApplicationFilters button{border:1px solid #cecfd1!important;background:#e9e9ea!important;color:#3a3c3f!important}
+html[data-theme=light] .traineeApplicationRow{border:1px solid #d4d5d6!important;background:#e9e9ea!important}
+html[data-theme=light] .traineeApplicationRow:hover{background:linear-gradient(100deg, #ff790012, #e9e9ea 65%)!important}
+html[data-theme=light] .traineeApplicationAvatar{background:linear-gradient(145deg, #e9e3df, #e9e9ea)!important}
+html[data-theme=light] .traineeApplicationStatus{border:1px solid #c9cacc!important;background:#e1e2e3!important}
+html[data-theme=light] .traineeApplicationOverlay{background:rgba(251,251,251,0.67)!important}
+html[data-theme=light] .traineeApplicationModalStatus{border-top:1px solid #d4d5d6!important}
+html[data-theme=light] .traineeApplicationDetails > div{border:1px solid #d4d5d6!important;background:#ebebec!important}
+html[data-theme=light] .traineeApplicationDetails p{color:#252628!important}
+html[data-theme=light] .traineeChat{border-top:1px solid #cfd0d2!important}
+html[data-theme=light] .traineeChatMessages{border:1px solid #cfd0d2!important;background:#efeff0!important}
+html[data-theme=light] .traineeChatMessage{border:1px solid #c8c9cb!important;background:#e4e5e6!important}
+html[data-theme=light] .traineeChatMessage p{color:#1c1d1f!important}
+html[data-theme=light] .traineeDecisionActions{border-top:1px solid #cfd0d2!important}
+html[data-theme=light] .emojiGifUrlRow input{border:1px solid var(--line, #d0cecc)!important;background:#edeef0!important}
+html[data-theme=light] .emojiGifGrid{background:#e8e8eb!important}
+html[data-theme=light] .themed-mask{background:linear-gradient(155deg, #a7a5ab 0%, #dddde1 42%, #eeeef1 100%)!important}
+html[data-theme=light] /* Nano Suit — smooth high-tech visor */
+.themed-mask-crysis_nanosuit{background:linear-gradient(180deg, #c1c9ce, #e5ebef 65%, #d2dbdf)!important}
+html[data-theme=light] /* Metro Ranger — worn respirator */
+.themed-mask-metro_ranger{background:repeating-linear-gradient(90deg, transparent 0 7px, #a9a08a22 7px 9px),
+    linear-gradient(180deg, #bbb9b3, #e8e8e6 75%)!important}
+html[data-theme=light] .themed-mask-metro_ranger::after{background:repeating-linear-gradient(90deg, #ebebeb 0 3px, #aaa 3px 4px)!important}
+html[data-theme=light] /* Monolith — sealed facemask */
+.themed-mask-stalker_monolith{background:linear-gradient(135deg, #b5b4b9, #ededf0 55%, #d0cfd4)!important}
+html[data-theme=light] /* Warden — broad sculk faceplate */
+.themed-mask-minecraft_warden{background:linear-gradient(180deg, #b7ceca, #e3edee 65%, #f1f5f7)!important}
+html[data-theme=light] /* Tactical Elite — reinforced ballistic mask */
+.themed-mask-cs2_tactical{background:linear-gradient(180deg, #b6b4af, #dddedc 52%, #edeeed)!important}
+html[data-theme=light] /* Ace Operator — cyan-lit combat visor */
+.themed-mask-cs2_ace{background:linear-gradient(180deg, #bec7cd, #e6ebee 70%)!important}
+html[data-theme=light] /* HYPEGO ARMOR DEPTH V2 */
+
+/* Metallic depth and animated specular highlights */
+.themed-mask{background:linear-gradient(112deg,
+      transparent 0%,
+      #ffffff05 24%,
+      #ffffff55 30%,
+      transparent 38%),
+    linear-gradient(160deg,
+      #d9e0ed 0%,
+      #535b6d 12%,
+      #dddee2 34%,
+      #eff0f2 64%,
+      color-mix(in srgb, var(--mask-color) 40%, #eeeef1) 100%)!important}
+html[data-theme=light] .themed-mask-anime_cyber_ronin{background:repeating-linear-gradient(0deg, transparent 0 5px, #27eaff12 6px),
+    linear-gradient(150deg, #d7ffff, #bdc6cc 18%, #e9ebf0 60%, #c2dade)!important}
+html[data-theme=light] .themed-mask-mlbb_abyss{background:linear-gradient(135deg, #c7a5ff, #c7c0d1 22%, #f1eff4 65%, #5015a5)!important}
+html[data-theme=light] .themed-mask-mlbb_shadow_assassin{background:linear-gradient(120deg, #d8a9ff, #d0cad5 15%, #f1f0f4 55%, #c1a4cf)!important}
+html[data-theme=light] .themed-mask-crysis_nanosuit{background:repeating-linear-gradient(90deg, transparent 0 9px, #45ffb320 10px 12px),
+    linear-gradient(145deg, #d5fff0, #bac8c6 18%, #edf1f2 65%, #add0c7)!important}
+html[data-theme=light] .themed-mask-metro_ranger{background:linear-gradient(160deg, #d4c5a5, #b6b4af 20%, #e6e6e4 56%, #d1c5bf)!important}
+html[data-theme=light] .themed-mask-stalker_monolith{background:repeating-linear-gradient(0deg, transparent 0 7px, #d5ff4512 8px 9px),
+    linear-gradient(145deg, #d9e7b1, #babfb1 20%, #ebeee9 66%, #d1dbc3)!important}
+html[data-theme=light] .themed-mask-minecraft_warden{background:linear-gradient(135deg, #b5ffe8, #b2c9c8 18%, #e8f0f1 62%, #b9ddda)!important}
+html[data-theme=light] .themed-mask-cs2_tactical{background:repeating-linear-gradient(135deg, #ffffff0b 0 3px, transparent 3px 7px),
+    linear-gradient(145deg, #c5c8c9, #abaeb0 20%, #e1e3e5 65%, #c2c4c7)!important}
+html[data-theme=light] .themed-mask-cs2_ace{background:linear-gradient(135deg, #f0d7d7, #c7aeb1 18%, #f0eaec 60%, #cba0a5)!important}
+html[data-theme=light] body{background:#f6f1ea radial-gradient(ellipse at 50% -10%,#ffb34733,transparent 55%) fixed!important;color:#1c1612}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{color:#1c1612!important}
+html[data-theme=light] ::placeholder{color:#8a7d6f!important}

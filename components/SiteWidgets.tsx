@@ -1,5 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import NewYear from './NewYear';
+import Onboarding from './Onboarding';
 type M={role:'user'|'assistant';content:string};
 export default function SiteWidgets(){
  const [theme,setTheme]=useState('dark'),[open,setOpen]=useState(false),[busy,setBusy]=useState(false);
@@ -12,8 +14,9 @@ export default function SiteWidgets(){
   try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next.slice(-10)})});const j=await r.json();setLog([...next,{role:'assistant',content:j.reply||j.error||'Ошибка'}])}
   catch{setLog([...next,{role:'assistant',content:'Нет связи. Попробуйте позже или создайте тикет.'}])}setBusy(false)}
  return <>
+  <NewYear/><Onboarding/>
   <button className="themeBtn" onClick={toggle} title="Сменить тему">{theme==='dark'?'☀':'☾'}</button>
-  {open&&<div className="aiBox"><div className="aiHead"><span>ПОМОЩНИК HYPEGO</span><button onClick={()=>setOpen(false)} style={{background:'none',color:'inherit',fontSize:18}}>✕</button></div>
+  {open&&<div className="aiBox"><div className="aiHead"><span>ПОМОЩНИК HYPEGO</span><button type="button" onClick={()=>{window.dispatchEvent(new Event('hg-onboarding'));setOpen(false)}} style={{background:'none',color:'inherit',fontSize:12,textDecoration:'underline'}}>Тур по сайту</button><button onClick={()=>setOpen(false)} style={{background:'none',color:'inherit',fontSize:18}}>✕</button></div>
    <div className="aiLog">{log.map((m,i)=><div key={i} className={'aiMsg '+(m.role==='user'?'u':'b')}>{m.content}</div>)}{busy&&<div className="aiMsg b">…</div>}<div ref={end}/></div>
    <form className="aiForm" onSubmit={send}><input ref={inp} type="text" lang="ru" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" placeholder="Ваш вопрос…"/><button>➤</button></form></div>}
   <button className="aiFab" onClick={()=>setOpen(!open)}>{open?'ЗАКРЫТЬ':'ПОМОЩЬ'}</button></>}

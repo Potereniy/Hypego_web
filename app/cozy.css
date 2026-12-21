@@ -1,0 +1,32 @@
+/* «Ламповое» тёплое освещение */
+body{background-image:radial-gradient(ellipse 80% 45% at 50% -8%,#ff6a0026,transparent 70%),radial-gradient(ellipse 60% 40% at 100% 100%,#ffb34714,transparent 70%);background-attachment:fixed}
+.top{box-shadow:0 8px 40px -10px #ff6a002e}
+.brand,.logo{text-shadow:0 0 18px #ff6a0066,0 0 4px #ff6a0099;animation:lampFlick 6s ease-in-out infinite}
+.panel,.feature,.statusCard{box-shadow:0 12px 40px -18px #ff6a0033,inset 0 1px 0 #ffb34710;transition:box-shadow .3s,transform .3s}
+.panel:hover,.feature:hover{box-shadow:0 16px 50px -16px #ff6a004d,inset 0 1px 0 #ffb34722}
+.primary{box-shadow:0 6px 24px -8px #ff6a0099}
+@keyframes lampFlick{0%,100%{text-shadow:0 0 18px #ff6a0066,0 0 4px #ff6a0099}47%{text-shadow:0 0 22px #ff6a0088,0 0 6px #ffb347aa}50%{text-shadow:0 0 12px #ff6a0044,0 0 3px #ff6a0077}53%{text-shadow:0 0 24px #ff6a0099,0 0 6px #ffb347aa}}
+html[data-theme=light] .brand,html[data-theme=light] .logo{text-shadow:none;animation:none}
+html[data-theme=light] .panel,html[data-theme=light] .feature{box-shadow:0 10px 30px -18px #b4641e55}
+/* Онбординг: шторка снизу на телефоне, окно по центру на экране побольше */
+.onbWrap{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.onbDim{position:absolute;inset:0;background:#000b;backdrop-filter:blur(3px);animation:onbFade .3s both}
+.onbSheet{position:relative;width:min(460px,100%);background:var(--panel);color:var(--text);border:1px solid var(--accent);border-bottom:0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:onbUp .4s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 -12px 60px #ff6a0040;border-radius:22px 22px 0 0}
+@media(min-width:700px){.onbWrap{align-items:center}.onbSheet{border:1px solid var(--accent);border-radius:18px}}
+.onbSkip{position:absolute;right:16px;top:14px;background:none;color:var(--muted);font-size:13px;text-decoration:underline}
+.onbBody{text-align:center;padding:16px 4px 6px;animation:onbIn .4s both}.onbBody h3{margin:10px 0 8px;font-size:21px}.onbBody p{color:var(--muted);line-height:1.55;margin:0}
+.onbIcon{font-size:48px;filter:drop-shadow(0 0 16px #ffb347aa);animation:lampFlick 5s infinite}
+.onbDots{display:flex;gap:6px;justify-content:center;margin:18px 0}.onbDots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.3s}.onbDots i.on{width:24px;border-radius:6px;background:var(--accent)}
+.onbBtns{display:flex;gap:10px}.onbBtns button{flex:1;min-height:50px}
+@keyframes onbUp{from{transform:translateY(100%)}to{transform:none}}@keyframes onbFade{from{opacity:0}to{opacity:1}}@keyframes onbIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* Новый год */
+.nySnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.nyGarland{position:fixed;top:0;left:0;pointer-events:none;z-index:95}.nyTwinkle{animation:nyTw 1.6s ease-in-out infinite}
+@keyframes nyTw{0%,100%{opacity:1}50%{opacity:.5}}
+.ny-on .sectionHead{position:relative}
+.ny-on .sectionHead::after{content:"";position:absolute;right:0;top:-18px;width:120px;height:54px;transform-origin:50% 0;animation:nySwing 4s ease-in-out infinite;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='54' viewBox='0 0 120 54'%3E%3Cpath d='M0 2Q60 18 120 2' stroke='%23887766' fill='none'/%3E%3Cline x1='30' y1='9' x2='30' y2='19' stroke='%23998877'/%3E%3Ccircle cx='30' cy='27' r='8' fill='%23e11d48'/%3E%3Cline x1='60' y1='12' x2='60' y2='23' stroke='%23998877'/%3E%3Ccircle cx='60' cy='31' r='9' fill='%23ffc233'/%3E%3Cline x1='90' y1='9' x2='90' y2='19' stroke='%23998877'/%3E%3Ccircle cx='90' cy='27' r='8' fill='%232ecc71'/%3E%3C/svg%3E") no-repeat right top}
+@keyframes nySwing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.nySwitch{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 18px 0 8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:800}
+.nySwitch span{width:44px;height:24px;background:var(--line);position:relative;transition:.25s}.nySwitch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;transition:.25s}
+.nySwitch.on span{background:var(--accent)}.nySwitch.on span::after{left:23px}
+@media (prefers-reduced-motion:reduce){.brand,.logo,.onbIcon,.nyTwinkle,.ny-on .sectionHead::after{animation:none!important}}
