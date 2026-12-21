@@ -52,7 +52,85 @@ function part(s:string,c:string,c2:string):React.ReactNode{
  case 'cross':return <g key={s} className="fa-tick" stroke={c} strokeWidth="2" strokeLinecap="round">{[0,90,180,270].map(r=><path key={r} transform={T(r,2)} d="M0 0L0 -8"/>)}</g>;
  case 'nano':return <g key={s} className="fa-pulse" fill="none" stroke={c} strokeWidth="1.6">{n(6).map(i=><path key={i} transform={T(i*60,9)} d="M-4 2L0 -3L4 2L0 7Z"/>)}</g>;
  }return null}
+
+// ===== Иллюстрированные рамки: тело с «дыркой» под аватар (evenodd), поэтому аватар не закрывается =====
+const HOLE='M34 17H66Q83 17 83 34V66Q83 83 66 83H34Q17 83 17 66V34Q17 17 34 17Z';
+const RG=(o:number)=>{const a=17-o,b=83+o;return `M${a+16} ${a}H${b-16}Q${b} ${a} ${b} ${a+16}V${b-16}Q${b} ${b} ${b-16} ${b}H${a+16}Q${a} ${b} ${a} ${b-16}V${a+16}Q${a} ${a} ${a+16} ${a}Z`};
+const gd=(id:string,a:string,b:string)=><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a}/><stop offset="1" stopColor={b}/></linearGradient>;
+const mir=(el:React.ReactNode)=><><g>{el}</g><g transform="translate(100 0) scale(-1 1)">{el}</g></>;
+const body=(d:string,fill:string,st:string,w=1.1)=><path d={d+HOLE} fillRule="evenodd" fill={fill} stroke={st} strokeWidth={w}/>;
+const hexes=(c:string,k:number)=>n(k).map(i=><path key={i} transform={`translate(${14+(i%4)*24} ${i<4?9:91})`} d="M-5 0L-2.5 -4.3H2.5L5 0L2.5 4.3H-2.5Z" fill="none" stroke={c} strokeWidth="1.2"/>);
+const B:Record<string,()=>React.ReactNode>={
+ anime_shadow_hood:()=><><defs>{gd('hd','#2b1a5e','#6d4bd1')}</defs>
+  {body('M7 80Q0 38 28 17Q42 6 50 -9Q58 6 72 17Q100 38 93 80L88 91H12L7 80Z','url(#hd)','#c4b5fd')}
+  <path d="M50 -9Q42 32 20 74M50 -9Q58 32 80 74M50 -9V15M9 70Q16 84 30 90M91 70Q84 84 70 90" stroke="#150c33" strokeWidth="1.3" fill="none" opacity=".75"/>
+  <path className="fa-sway" d="M50 91L46 99L50 97L54 99Z" fill="#c4b5fd"/></>,
+ anime_demon_king:()=><><defs>{gd('dk','#7f1230','#2a0610')}{gd('hn','#ffe4e6','#e11d48')}</defs>
+  {body(RG(5),'url(#dk)','#ff4d6d')}
+  {mir(<><path d="M30 16Q12 14 6 -8Q26 -4 40 11Z" fill="url(#hn)" stroke="#9f1239" strokeWidth=".8"/><path d="M26 11Q16 8 11 -2" stroke="#9f1239" strokeWidth=".7" fill="none"/></>)}
+  {mir(<g className="fa-flick" style={{transformOrigin:'22px 14px'}}><path d="M16 14Q14 6 20 -1Q20 6 24 8Q26 4 25 0Q31 6 28 14Z" fill="#ff7a2e"/></g>)}
+  {mir(<circle cx="14" cy="86" r="2.6" fill="#ff4d6d"/>)}</>,
+ anime_kitsune:()=><><defs>{gd('kt','#ffb15e','#ff7a1a')}</defs>
+  {body(RG(5),'url(#kt)','#fff1e0')}
+  {mir(<g className="fa-ear" style={{transformOrigin:'28px 14px'}}><path d="M19 17L10 -8L42 11Z" fill="url(#kt)" stroke="#fff1e0" strokeWidth=".9"/><path d="M21 13L16 0L34 10Z" fill="#ffd1dc"/></g>)}
+  {mir(<g className="fa-sway"><path d="M12 78Q-8 70 -4 46Q4 60 14 62Z" fill="#ff8a3d" stroke="#fff1e0" strokeWidth=".8"/><path d="M-4 46Q-2 54 3 58Q-3 56 -4 46Z" fill="#fff"/></g>)}
+  <path d="M30 88Q50 96 70 88" stroke="#ef4444" strokeWidth="2" fill="none"/><circle cx="50" cy="94" r="2.6" fill="#ef4444"/></>,
+ anime_cyber_ronin:()=><><defs>{gd('cr','#121a2e','#05070d')}</defs>
+  {body(RG(4),'url(#cr)','#00f0ff')}
+  {mir(<path d="M48 13Q26 13 16 -7Q34 3 48 3Z" fill="#ff2bd6" stroke="#fff" strokeWidth=".6"/>)}
+  <path className="fa-pulse" d="M50 -6L55 3L50 12L45 3Z" fill="#00f0ff"/>
+  <path d="M74 101L101 74" stroke="#dbeafe" strokeWidth="2.4"/><path d="M70 105L77 98" stroke="#ff2bd6" strokeWidth="5" strokeLinecap="round"/><path d="M80 94L84 98" stroke="#00f0ff" strokeWidth="3"/></>,
+ mlbb_celestial:()=><><defs>{gd('cw','#fff6c8','#f2a900')}</defs>
+  {body(RG(3),'url(#cw)','#fff')}
+  {mir(<g className="fa-flapL" style={{transformOrigin:'17px 58px'}}>{n(5).map(i=><path key={i} d={`M17 ${60-i*5}Q${-6-i*3} ${52-i*9} ${-2+i*4} ${26-i*7}Q${14+i*2} ${40-i*6} 17 ${52-i*5}Z`} fill="url(#cw)" stroke="#b97800" strokeWidth=".5"/>)}</g>)}
+  <ellipse className="fa-pulse" cx="50" cy="5" rx="16" ry="4" fill="none" stroke="#fff3b0" strokeWidth="2"/></>,
+ mlbb_dragon:()=><><defs>{gd('dg','#ffd36a','#b91c1c')}</defs>
+  {body(RG(5),'url(#dg)','#fff0b3')}
+  {mir(<path d="M26 14Q8 12 0 -8Q22 -6 38 10Z" fill="#7f1d1d" stroke="#fbbf24" strokeWidth=".9"/>)}
+  {n(7).map(i=><path key={i} d={`M${24+i*8.7} 12L${27+i*8.7} 3L${30+i*8.7} 12Z`} fill="#fbbf24"/>)}
+  {mir(<path d="M12 40L2 46L12 52L4 60L14 62" stroke="#fbbf24" strokeWidth="1.6" fill="none"/>)}</>,
+ mlbb_abyss:()=><><defs>{gd('ab','#4c1d95','#0b0420')}</defs>
+  {body(RG(4),'url(#ab)','#a78bfa')}
+  {mir(<g className="fa-sway"><path d="M14 80Q-8 84 -2 62Q6 74 12 66Q4 52 -4 44" stroke="#7c3aed" strokeWidth="3.6" strokeLinecap="round" fill="none"/><circle cx="-1" cy="64" r="1.3" fill="#e9d5ff"/><circle cx="3" cy="72" r="1.2" fill="#e9d5ff"/></g>)}
+  {mir(<circle className="fa-pulse" cx="22" cy="10" r="2.4" fill="#f0abfc"/>)}</>,
+ mlbb_shadow_assassin:()=><><defs>{gd('sa','#3a4254','#0f1218')}</defs>
+  <path d="M26 104L74 74M74 104L26 74" stroke="#cbd5e1" strokeWidth="2.2"/><path d="M22 107L30 101M78 107L70 101" stroke="#ef4444" strokeWidth="4" strokeLinecap="round"/>
+  {body('M9 80Q2 40 28 18Q44 6 50 -6Q56 6 72 18Q98 40 91 80L86 91H14L9 80Z','url(#sa)','#94a3b8')}
+  <path d="M50 -6Q43 30 24 72M50 -6Q57 30 76 72" stroke="#080a0f" strokeWidth="1.3" fill="none"/></>,
+ crysis_nanosuit:()=><><defs>{gd('ns','#16303a','#071016')}</defs>{body(RG(6),'url(#ns)','#22d3ee',1.4)}<g className="fa-pulse">{hexes('#22d3ee',8)}</g>
+  {mir(<path d="M13 30V50M11 36V56" stroke="#67e8f9" strokeWidth="1.4"/>)}</>,
+ crysis_armor:()=><><defs>{gd('ca','#8a97a8','#3b4452')}</defs>{body(RG(7),'url(#ca)','#cbd5e1',1.4)}
+  {[[12,12],[88,12],[12,88],[88,88]].map(([x,y],i)=><g key={i}><rect x={x-6} y={y-6} width="12" height="12" fill="#2b323d" stroke="#22d3ee" strokeWidth="1"/><circle cx={x} cy={y} r="1.8" fill="#22d3ee"/></g>)}
+  {n(6).map(i=><circle key={i} cx={30+i*8} cy="9" r="1.2" fill="#e2e8f0"/>)}</>,
+ metro_ranger:()=><><defs>{gd('mr','#a8541a','#4a2308')}</defs>{body(RG(5),'url(#mr)','#ffb347')}
+  {n(8).map(i=><circle key={i} cx={22+i*8} cy="9.5" r="1.3" fill="#ffd9a0"/>)}
+  <g className="fa-wear"><circle cx="85" cy="86" r="10" fill="#1a1c20" stroke="#ff9d2e" strokeWidth="1.6"/><circle cx="81" cy="84" r="2.6" fill="#ff9d2e"/><circle cx="89" cy="84" r="2.6" fill="#ff9d2e"/><circle cx="85" cy="92" r="3.6" fill="none" stroke="#ff9d2e" strokeWidth="1.4"/><path d="M76 90Q70 98 60 96" stroke="#ff9d2e" strokeWidth="1.6" fill="none"/></g></>,
+ stalker_zone:()=><><defs>{gd('sz','#51611f','#1d2508')}</defs>{body(RG(5),'url(#sz)','#c6e377')}
+  <g className="fa-spin" style={{transformOrigin:'86px 86px'}}><circle cx="86" cy="86" r="10" fill="#15190a" stroke="#d9f99d" strokeWidth="1.2"/>{[0,120,240].map(a=><path key={a} transform={`rotate(${a} 86 86)`} d="M86 86L82 77.6A9 9 0 0 1 90 77.6Z" fill="#d9f99d"/>)}<circle cx="86" cy="86" r="2" fill="#d9f99d"/></g>
+  {n(4).map(i=><circle key={i} className="fa-bob" style={{animationDelay:i*.5+'s'}} cx={8+i*3} cy={30+i*14} r={2+(i%2)} fill="#bef264" opacity=".8"/>)}</>,
+ stalker_exoskeleton:()=><><defs>{gd('se','#b9bcc2','#5c616a')}<pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#f59e0b"/><rect x="4" width="4" height="8" fill="#1f2328"/></pattern></defs>
+  {body(RG(6),'url(#se)','#e5e7eb',1.3)}<path d={RG(6)+RG(2.5)} fillRule="evenodd" fill="url(#hz)" opacity=".9"/>
+  {mir(<path d="M10 28H3V44H10M10 56H3V72H10" fill="none" stroke="#f59e0b" strokeWidth="2"/>)}</>,
+ minecraft_netherite:()=><><defs>{gd('nt','#4a423e','#1c1816')}</defs>
+  {n(28).map(i=>{const t=i<8?[10+i*10,9]:i<16?[10+(i-8)*10,91]:i<22?[9,22+(i-16)*10]:[91,22+(i-22)*10];return <rect key={i} x={t[0]-5} y={t[1]-5} width="10" height="10" fill={i%3?'#4a423e':'#2a2522'} stroke="#15110f" strokeWidth=".8"/>})}
+  {[[20,9],[50,91],[9,52],[91,32],[70,9],[30,91]].map(([x,y],i)=><rect key={i} className="fa-pulse" x={x-2.5} y={y-2.5} width="5" height="5" fill="#ff7a1a"/>)}</>,
+ minecraft_wither:()=><><defs>{gd('wt','#3a3a40','#101012')}</defs>{body(RG(5),'url(#wt)','#d4d4d8')}
+  {[[50,-1,9],[24,3,6],[76,3,6]].map(([x,y,r],i)=><g key={i} className="fa-bob" style={{animationDelay:i*.4+'s'}}><rect x={x-r} y={y-r*.8} width={r*2} height={r*1.6} fill="#e4e4e7" stroke="#52525b" strokeWidth=".8"/><rect x={x-r*.7} y={y-r*.25} width={r*.5} height={r*.5} fill="#111"/><rect x={x+r*.2} y={y-r*.25} width={r*.5} height={r*.5} fill="#111"/><rect x={x-r*.4} y={y+r*.45} width={r*.8} height={r*.3} fill="#111"/></g>)}</>,
+ minecraft_warden:()=><><defs>{gd('wd','#0c3a44','#04141a')}</defs>{body(RG(5),'url(#wd)','#22d3c5')}
+  {mir(<g className="fa-ear" style={{transformOrigin:'20px 16px'}}><path d="M22 16L8 4L10 -8L28 6Z" fill="#0e5560" stroke="#22d3c5" strokeWidth=".9"/><path d="M12 -2L24 6" stroke="#67e8f9" strokeWidth=".8"/></g>)}
+  {n(5).map(i=><circle key={i} className="fa-pulse" style={{animationDelay:i*.3+'s'}} cx={20+i*15} cy="9" r="1.8" fill="#67e8f9"/>)}</>,
+ minecraft_ender:()=><><defs>{gd('en','#3b0764','#12031f')}</defs>{body(RG(4),'url(#en)','#d946ef')}
+  {mir(<g className="fa-flapL" style={{transformOrigin:'17px 50px'}}><path d="M17 56Q-6 48 -4 14Q10 20 18 34Q8 26 6 40Q14 46 17 46Z" fill="#2b0a4a" stroke="#d946ef" strokeWidth=".9"/><path d="M0 18Q8 30 16 40M-2 30Q6 40 14 46" stroke="#d946ef" strokeWidth=".7" fill="none"/></g>)}
+  {mir(<g className="fa-pulse"><rect x="17" y="6" width="6" height="3" fill="#f0abfc"/></g>)}</>,
+ cs2_tactical:()=><><defs>{gd('ct','#5a6b4a','#2a3320')}</defs>{body('M9 46Q8 8 50 7Q92 8 91 46L88 91H12Z','url(#ct)','#f5c542')}
+  <path d="M30 6Q50 -4 70 6" stroke="#1d2314" strokeWidth="3" fill="none"/>
+  <g className="fa-wearTop"><rect x="34" y="-10" width="32" height="9" rx="2" fill="#20241a" stroke="#f5c542" strokeWidth=".9"/><circle cx="42" cy="-6" r="3.4" fill="#34d399"/><circle cx="58" cy="-6" r="3.4" fill="#34d399"/></g></>,
+ cs2_ace:()=><><defs>{gd('ac','#fff1a8','#d4a000')}</defs>{body(RG(4),'url(#ac)','#fff8d0')}
+  {mir(<g>{n(5).map(i=><path key={i} d={`M${16-i*2} ${88-i*14}Q${2-i*2} ${84-i*14} ${4-i*2} ${76-i*14}Q${14-i*2} ${80-i*14} ${16-i*2} ${88-i*14}Z`} fill="#c28f00"/>)}</g>)}
+  <path className="fa-bob" d="M38 12L40 0L45 6L50 -6L55 6L60 0L62 12Z" fill="#ffd700" stroke="#fff8d0" strokeWidth=".8"/></>
+};
 export default function FrameArt({frame}:{frame:string}){
  if(!frame||frame==='none')return null;
+ if(B[frame])return <svg className="frame-art" viewBox="0 0 100 100" aria-hidden="true">{B[frame]()}</svg>;
  const f=F[frame]||{c:'#ff6a00',p:['ring:solid']};
  return <svg className={'frame-art '+(f.x||'')} viewBox="0 0 100 100" aria-hidden="true">{f.p.map(s=>part(s,f.c,f.c2||f.c))}</svg>}
