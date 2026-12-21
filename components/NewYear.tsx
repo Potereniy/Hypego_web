@@ -4,11 +4,11 @@ export default function NewYear(){
  const [on,setOn]=useState(false),cv=useRef<HTMLCanvasElement>(null);
  useEffect(()=>{let ok=true;const load=()=>fetch('/api/settings').then(r=>r.json()).then(j=>{if(ok)setOn(!!j.newyear)}).catch(()=>{});load();window.addEventListener('hg-settings',load);return()=>{ok=false;window.removeEventListener('hg-settings',load)}},[]);
  useEffect(()=>{document.documentElement.classList.toggle('ny-on',on);const c=cv.current;if(!on||!c)return;
-  const x=c.getContext('2d');if(!x)return;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let w=0,h=0,raf=0;
+  const x=c.getContext('2d');if(!x)return;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let w=0,h=0,raf=0,pt=0;
   const fl=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),r:.9+Math.random()*1.8,s:.3+Math.random()*.9,d:Math.random()*6}));
   const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight};rs();addEventListener('resize',rs);
-  const draw=(t:number)=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,150,190,.8)';x.shadowBlur=4;
-   for(const f of fl){if(!still&&!document.hidden){f.y+=f.s*.00038;f.x+=Math.sin(t/2600+f.d)*.0002;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
+  const draw=(t:number)=>{const k=pt?Math.min((t-pt)/16.7,3):1;pt=t;x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(120,150,190,.8)';x.shadowBlur=4;
+   for(const f of fl){if(!still&&!document.hidden){f.y+=f.s*.00058*k;f.x+=Math.sin(t/2300+f.d)*.00022*k;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
     x.beginPath();x.arc(f.x*w,f.y*h,f.r,0,7);x.fill()}
    raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw);
   return()=>{cancelAnimationFrame(raf);removeEventListener('resize',rs)}},[on]);

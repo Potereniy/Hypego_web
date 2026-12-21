@@ -80,3 +80,7 @@ html[data-theme=light] .hero h1,html[data-theme=light] .hero p,html[data-theme=l
 html[data-theme=light] .hero .outline{color:#ffd9a8!important;border-color:#ffd9a8!important}
 html[data-theme=light] .hero .primary{color:#0a0a0a!important}
 html[data-theme=light] .heroDots button{background:#ffffff66!important}html[data-theme=light] .heroDots button.on{background:#ff6a00!important}
+/* сцены баннеров: маскот-стикер внутри SVG-сцены */
+.heroScene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heroScene .heroMasc{filter:drop-shadow(0 12px 18px #000a);animation:mascotBob 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.heroScene .heroMasc{animation:none}}
