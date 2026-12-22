@@ -77,3 +77,8 @@ footer{box-sizing:border-box;max-width:1440px;margin-left:auto!important;margin-
 .clanStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
 .clanStats div{padding:14px;border-radius:16px;border:1px solid var(--lamp-line);background:#ff6a000d}.clanStats b{display:block;font-size:26px;color:#ffb347}.clanStats span{font-size:12px;opacity:.7}
 .rankTag{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#ff6a0026;color:#ffb347;border:1px solid #ff6a0066}.rankTag.leader{background:#ffd23a26;color:#ffd23a;border-color:#ffd23a77}
+
+/* ===== v4: страница не должна быть уже экрана ===== */
+html{width:100%;max-width:100%;background:#0b0706}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+main,.top,.hero,.pageAnim{box-sizing:border-box;max-width:100%}
