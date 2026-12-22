@@ -57,3 +57,23 @@ html{overflow-x:clip}
  .heroSticker{height:210px!important;width:210px!important;left:50%!important;right:auto!important;margin-left:-105px!important;bottom:8px!important}
  .heroSlide h1{font-size:clamp(28px,8vw,44px)}
 }
+
+/* ===== v3: шапка и баннер на всю ширину по-человечески, маскот без надписей ===== */
+main{max-width:none!important;padding:0!important}
+.top{border-radius:0!important;width:100%!important;margin:0!important;box-sizing:border-box;padding-left:max(16px,calc((100% - 1372px)/2))!important;padding-right:max(16px,calc((100% - 1372px)/2))!important}
+.hero{width:100%!important;max-width:none!important;margin:0!important;border-radius:0 0 28px 28px!important}
+.pageAnim>*:not(.hero){box-sizing:border-box;width:100%;max-width:1440px;margin-left:auto!important;margin-right:auto!important;padding-left:34px!important;padding-right:34px!important}
+footer{box-sizing:border-box;max-width:1440px;margin-left:auto!important;margin-right:auto!important;padding-left:34px!important;padding-right:34px!important}
+@media(min-width:851px){.heroContent{padding-left:max(34px,calc((100% - 1372px)/2))!important;padding-right:34px!important}}
+@media(max-width:850px){.pageAnim>*:not(.hero){padding-left:16px!important;padding-right:16px!important}footer{padding-left:16px!important;padding-right:16px!important}}
+/* без нижних надписей на стикерах: прячем нижнюю полосу с текстом */
+.heroSticker{--sh:340px;height:var(--sh)!important;width:var(--sh)!important;bottom:calc(var(--sh)*-.12)!important;clip-path:inset(0 0 14% 0)!important}
+@media(max-width:850px){.heroSticker{--sh:230px;left:50%!important;right:auto!important;margin-left:calc(var(--sh)/-2)!important}}
+/* смена слайдов без наложения текста */
+.heroSlide{transition:opacity .18s,transform .18s,visibility 0s .18s!important}
+.heroSlide.on{transition:opacity .45s .22s,transform .45s .22s,visibility 0s!important}
+/* кланы */
+.clanBadge{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ff9a2e,#ff6a00);color:#1a0d04;font-weight:900;font-size:20px}
+.clanStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.clanStats div{padding:14px;border-radius:16px;border:1px solid var(--lamp-line);background:#ff6a000d}.clanStats b{display:block;font-size:26px;color:#ffb347}.clanStats span{font-size:12px;opacity:.7}
+.rankTag{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#ff6a0026;color:#ffb347;border:1px solid #ff6a0066}.rankTag.leader{background:#ffd23a26;color:#ffd23a;border-color:#ffd23a77}
