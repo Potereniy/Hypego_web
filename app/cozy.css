@@ -90,3 +90,24 @@ html[data-theme=light] .heroDots button{background:#ffffff66!important}html[data
 .heroBg.on .heroSticker{opacity:1;transform:none}
 @media(max-width:850px){.heroSticker{height:min(36%,240px);right:3%;bottom:12px}}
 @media (prefers-reduced-motion:reduce){.heroSticker{transition:opacity .3s}}
+
+/* ===== Баннер: маскот не наезжает на текст, не «сползает» на телефоне ===== */
+html{overflow-x:clip}
+.heroBg:not(.on) .heroSticker{visibility:hidden}
+.heroSlide h1,.heroSlide p,.heroSlide .eyebrow{text-shadow:0 2px 14px #000c}
+@media(min-width:851px){
+ .heroContent{max-width:min(720px,54%)}
+ .heroSticker{height:min(82%,460px);right:4%;bottom:8px}
+}
+@media(max-width:850px){
+ .hero{min-height:0!important;width:100vw;margin-left:calc(50% - 50vw);background-position:62% center}
+ .heroContent{min-height:0!important;max-width:100%!important;padding:84px 16px 310px!important;justify-content:flex-start}
+ .heroSticker{height:280px!important;width:280px;left:50%!important;right:auto!important;margin-left:-140px;bottom:10px!important}
+}
+/* ===== Полные рамки вместо обрезанных (без левых «полосок» и срезанных углов у контуров) ===== */
+.panel,.feature,.product,.rule,.player,.choiceCard,.acc2,.supportTicket,.issueDesc,.notifItem,.nyAdmin{border:1px solid var(--line)!important}
+.supportTicket.active,.panel:hover,.feature:hover,.choiceCard:hover{border-color:var(--accent)!important}
+.issueForm input,.issueForm select{border:1px solid var(--line)!important}
+.issueForm input:focus,.issueForm select:focus{border-color:var(--accent)!important}
+.outline,.dynBtn,.tourBtn,.heroCtl>button,.top nav button,.nySwitch,.dynGhost{clip-path:none!important;border-radius:8px!important}
+.tourBtn{border-radius:50%!important}
