@@ -1,0 +1,40 @@
+/* ===== «Ламповый» дизайн: тёплый тёмный фон, узор из иконок, мягкие скруглённые карточки, оранжевые кнопки-таблетки ===== */
+:root{--lamp-line:#3a2616;--lamp-card:#1b120c;--lamp-card2:#140d09}
+body{background:
+  radial-gradient(900px 620px at 100% 0%,#ff6a0030,transparent 62%),
+  radial-gradient(800px 600px at 0% 100%,#ffb34720,transparent 60%),
+  linear-gradient(180deg,#160e09,#0b0706)!important;background-attachment:fixed!important}
+/* узор из иконок Minecraft (кирка, сердце, меч, звезда, кристалл, крипер) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23ffd9a8' stroke-opacity='.07' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 46Q52 22 84 42M56 32L40 92'/%3E%3Cpath d='M150 54C134 32 108 52 128 72L150 94L172 72C192 52 166 32 150 54Z'/%3E%3Cpath d='M38 186L92 132M84 124L100 140M30 194L42 206'/%3E%3Cpath d='M182 150l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z'/%3E%3Cpath d='M128 196l20-16 20 16-20 30z'/%3E%3Crect x='186' y='20' width='34' height='34' rx='4'/%3E%3Cpath d='M195 31h6M207 31h6M200 40h14v8h-14z'/%3E%3C/svg%3E");background-size:240px 240px}
+/* шапка */
+.top{background:#120b07d9!important;backdrop-filter:blur(12px);border-bottom:1px solid var(--lamp-line)!important;box-shadow:0 10px 40px -18px #ff6a0040!important}
+.top nav button,.top nav a{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;border:1px solid transparent!important;background:transparent!important}
+.top nav button:hover,.top nav button.on,.top nav a:hover{background:#ff6a0026!important;border-color:#ff6a0066!important;color:#ffd9a8!important;transform:none!important;box-shadow:none!important}
+/* карточки */
+.panel,.feature,.product,.rule,.player,.statusCard,.choiceCard,.acc2,.acc,.card,.serverAddress,.chatBox,.globalChat,.navDropdown,.drawer,.issueDesc,.supportTicket{border-radius:18px!important;background:linear-gradient(180deg,var(--lamp-card),var(--lamp-card2))!important;border:1px solid var(--lamp-line)!important;box-shadow:0 14px 34px -18px #000,inset 0 1px 0 #ffffff0d!important}
+.panel:hover,.feature:hover,.product:hover,.choiceCard:hover{border-color:#ff6a0099!important;box-shadow:0 18px 40px -16px #ff6a0055,inset 0 1px 0 #ffffff12!important}
+/* кнопки: мягкие таблетки без срезанных углов */
+.primary,.themeBtn,.aiFab,.tourBtn,.outline,.dynBtn,.nySwitch,.heroCtl>button,.dynGhost{clip-path:none!important;border-radius:999px!important}
+.primary,.aiFab,.themeBtn{background:linear-gradient(135deg,#ff9a2e,#ff6a00)!important;color:#1a0d04!important;text-transform:none!important;letter-spacing:.2px!important;font-weight:800!important;border:0!important;box-shadow:0 10px 26px -10px #ff6a00cc,inset 0 1px 0 #ffffff55!important}
+.primary:hover,.aiFab:hover{filter:brightness(1.08);transform:translateY(-2px)!important}
+.outline{background:#ff6a0012!important;border:1px solid #ff6a0099!important;color:#ffb347!important;text-transform:none!important;letter-spacing:.2px!important}
+.outline:hover{background:#ff6a00!important;color:#1a0d04!important}
+.tourBtn{background:#1b120c!important;border:1.5px solid #ff6a00!important}
+/* поля */
+input,select,textarea{border-radius:14px!important;background:#120b07!important;border:1px solid var(--lamp-line)!important;color:#fff3e6}
+input:focus,select:focus,textarea:focus{border-color:#ff6a00!important;box-shadow:0 0 0 3px #ff6a0030!important;outline:none}
+/* баннер: аккуратная карточка, читаемый текст */
+.hero{width:100%!important;margin-left:0!important;border-radius:26px!important;overflow:hidden!important;border:1px solid var(--lamp-line)!important;box-shadow:0 24px 60px -24px #ff6a0055!important}
+.heroBgs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0604d9 0%,#0a060499 42%,transparent 78%)}
+@media(max-width:850px){.heroBgs::after{background:linear-gradient(180deg,#0a0604b3 0%,#0a060466 55%,transparent 100%)}.hero{border-radius:22px!important}}
+.heroDots button{border-radius:999px!important}
+/* заголовки и акценты */
+.sectionHead h2,.heroSlide h1{text-shadow:0 2px 24px #ff6a0033}
+/* светлая тема: тёплый крем с теми же скруглениями */
+html[data-theme=light] body{background:radial-gradient(900px 620px at 100% 0%,#ffb34744,transparent 62%),linear-gradient(180deg,#fbf3e8,#f3e6d4)!important}
+html[data-theme=light] body::before{opacity:.9;filter:invert(.25) sepia(1) saturate(2)}
+html[data-theme=light] .top{background:#fff8eee6!important;border-bottom-color:#ecd9bf!important}
+html[data-theme=light] .panel,html[data-theme=light] .feature,html[data-theme=light] .product,html[data-theme=light] .statusCard,html[data-theme=light] .card,html[data-theme=light] .acc2,html[data-theme=light] .choiceCard,html[data-theme=light] .navDropdown,html[data-theme=light] .drawer,html[data-theme=light] .serverAddress{background:linear-gradient(180deg,#fffdf8,#fbf1e2)!important;border-color:#ecd9bf!important;box-shadow:0 12px 30px -18px #b4641e66!important;color:#2a1c10}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fffdf8!important;border-color:#ecd9bf!important;color:#2a1c10!important}
+html[data-theme=light] .top nav button{color:#4a3320!important}
+html[data-theme=light] .outline{color:#c2510a!important}
