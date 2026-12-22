@@ -1,0 +1,20 @@
+'use client';
+import {useEffect,useState} from 'react';
+const dt=(s:string)=>new Date(s).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+export default function ForumTab(){
+ const [v,setV]=useState<{t:'home'|'sec'|'topic';k?:string}>({t:'home'}),[d,setD]=useState<any>(null),[err,setErr]=useState(''),[title,setTitle]=useState(''),[text,setText]=useState('');
+ const load=async(x=v)=>{setErr('');const u=x.t==='sec'?'?section='+x.k:x.t==='topic'?'?topic='+x.k:'';try{const r=await fetch('/api/forum'+u);const j=await r.json();if(r.ok)setD(j);else{setD(null);setErr(j.error||'Ошибка')}}catch{setErr('Нет связи')}};
+ useEffect(()=>{setD(null);load(v)},[v.t,v.k]);
+ const act=async(body:any,after?:()=>void)=>{setErr('');const r=await fetch('/api/forum',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok){setErr(j.error||'Ошибка');return}setTitle('');setText('');after?after():load()};
+ const crumbs=<div style={{marginBottom:14,display:'flex',gap:8,flexWrap:'wrap'}}>{v.t!=='home'&&<button className="outline" onClick={()=>setV({t:'home'})}>← Все разделы</button>}{v.t==='topic'&&d&&<button className="outline" onClick={()=>setV({t:'sec',k:d.topic.section_slug})} hidden>.</button>}</div>;
+ return <section className="section"><div className="sectionHead"><div><div className="eyebrow">HYPEGO / FORUM</div><h2>Форум <em>проекта</em></h2></div></div>{crumbs}
+  {err&&<p style={{color:'#ff6a00'}}>{err}</p>}{!d&&!err&&<p className="muted">Загрузка…</p>}
+  {d&&v.t==='home'&&<div className="featureGrid">{d.sections.map((s:any)=><article className="feature" key={s.slug} style={{cursor:'pointer'}} onClick={()=>setV({t:'sec',k:s.slug})}><h3>{s.title}</h3><p>{s.descr}</p><small>Тем: {s.topics}</small></article>)}</div>}
+  {d&&v.t==='sec'&&<><h3>{d.section.title}</h3>
+   {d.authed?<article className="panel form"><label>Новая тема<input value={title} maxLength={120} onChange={e=>setTitle(e.target.value)} placeholder="Заголовок"/></label><label><textarea rows={4} maxLength={5000} value={text} onChange={e=>setText(e.target.value)} placeholder="Текст темы"/></label><button className="primary" onClick={()=>act({action:'topic',section:v.k,title,body:text})}>Создать тему</button></article>:<p className="muted">Войдите, чтобы создавать темы.</p>}
+   <div className="supportTicketList" style={{maxHeight:'none',marginTop:14}}>{d.topics.map((t:any)=><button type="button" key={t.id} className="supportTicket" onClick={()=>setV({t:'topic',k:t.id})}><strong>{t.pinned?'📌 ':''}{t.locked?'🔒 ':''}{t.title}</strong><span>{t.author} · ответов: {Math.max(0,t.posts-1)} · {dt(t.last_post_at)}</span></button>)}{!d.topics.length&&<p className="muted">Тем пока нет.</p>}</div></>}
+  {d&&v.t==='topic'&&<><h3>{d.topic.pinned?'📌 ':''}{d.topic.locked?'🔒 ':''}{d.topic.title}</h3>
+   {d.staff&&<div style={{display:'flex',gap:8,margin:'8px 0'}}><button className="outline" onClick={()=>act({action:'pin',topic_id:v.k})}>Закрепить</button><button className="outline" onClick={()=>act({action:'lock',topic_id:v.k})}>Закрыть/открыть</button><button className="outline" onClick={()=>confirm('Удалить тему?')&&act({action:'delete_topic',topic_id:v.k},()=>setV({t:'home'}))}>Удалить</button></div>}
+   {d.posts.map((p:any)=><article className="panel" key={p.id} style={{marginBottom:10}}><b>{p.author}</b> <small className="muted">{dt(p.created_at)}</small><p style={{whiteSpace:'pre-wrap',wordBreak:'break-word'}}>{p.body}</p>{(p.author_id===d.me||d.staff)&&<button className="outline" onClick={()=>act({action:'delete_post',post_id:p.id})}>Удалить</button>}</article>)}
+   {d.authed&&(!d.topic.locked||d.staff)?<article className="panel form"><textarea rows={3} maxLength={5000} value={text} onChange={e=>setText(e.target.value)} placeholder="Ваш ответ"/><button className="primary" onClick={()=>act({action:'post',topic_id:v.k,body:text})}>Ответить</button></article>:<p className="muted">{d.topic.locked?'Тема закрыта.':'Войдите, чтобы отвечать.'}</p>}</>}
+ </section>}

@@ -1,0 +1,92 @@
+/* «Ламповое» тёплое освещение */
+body{background-image:radial-gradient(ellipse 80% 45% at 50% -8%,#ff6a0026,transparent 70%),radial-gradient(ellipse 60% 40% at 100% 100%,#ffb34714,transparent 70%);background-attachment:fixed}
+.top{box-shadow:0 8px 40px -10px #ff6a002e}
+.brand,.logo{text-shadow:0 0 18px #ff6a0066,0 0 4px #ff6a0099;animation:lampFlick 6s ease-in-out infinite}
+.panel,.feature,.statusCard{box-shadow:0 12px 40px -18px #ff6a0033,inset 0 1px 0 #ffb34710;transition:box-shadow .3s,transform .3s}
+.panel:hover,.feature:hover{box-shadow:0 16px 50px -16px #ff6a004d,inset 0 1px 0 #ffb34722}
+.primary{box-shadow:0 6px 24px -8px #ff6a0099}
+@keyframes lampFlick{0%,100%{text-shadow:0 0 18px #ff6a0066,0 0 4px #ff6a0099}47%{text-shadow:0 0 22px #ff6a0088,0 0 6px #ffb347aa}50%{text-shadow:0 0 12px #ff6a0044,0 0 3px #ff6a0077}53%{text-shadow:0 0 24px #ff6a0099,0 0 6px #ffb347aa}}
+html[data-theme=light] .brand,html[data-theme=light] .logo{text-shadow:none;animation:none}
+html[data-theme=light] .panel,html[data-theme=light] .feature{box-shadow:0 10px 30px -18px #b4641e55}
+/* Онбординг: шторка снизу на телефоне, окно по центру на экране побольше */
+.onbWrap{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.onbDim{position:absolute;inset:0;background:#000b;backdrop-filter:blur(3px);animation:onbFade .3s both}
+.onbSheet{position:relative;width:min(460px,100%);background:var(--panel);color:var(--text);border:1px solid var(--accent);border-bottom:0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:onbUp .4s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 -12px 60px #ff6a0040;border-radius:22px 22px 0 0}
+@media(min-width:700px){.onbWrap{align-items:center}.onbSheet{border:1px solid var(--accent);border-radius:18px}}
+.onbSkip{position:absolute;right:16px;top:14px;background:none;color:var(--muted);font-size:13px;text-decoration:underline}
+.onbBody{text-align:center;padding:16px 4px 6px;animation:onbIn .4s both}.onbBody h3{margin:10px 0 8px;font-size:21px}.onbBody p{color:var(--muted);line-height:1.55;margin:0}
+.onbIcon{font-size:48px;filter:drop-shadow(0 0 16px #ffb347aa);animation:lampFlick 5s infinite}
+.onbDots{display:flex;gap:6px;justify-content:center;margin:18px 0}.onbDots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.3s}.onbDots i.on{width:24px;border-radius:6px;background:var(--accent)}
+.onbBtns{display:flex;gap:10px}.onbBtns button{flex:1;min-height:50px}
+@keyframes onbUp{from{transform:translateY(100%)}to{transform:none}}@keyframes onbFade{from{opacity:0}to{opacity:1}}@keyframes onbIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* Новый год */
+.nySnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.nyGarland{position:fixed;top:0;left:0;pointer-events:none;z-index:95}.nyTwinkle{animation:nyTw 1.6s ease-in-out infinite}
+@keyframes nyTw{0%,100%{opacity:1}50%{opacity:.5}}
+.ny-on .sectionHead{position:relative}
+.ny-on .sectionHead::after{content:"";position:absolute;right:0;top:-18px;width:120px;height:54px;transform-origin:50% 0;animation:nySwing 4s ease-in-out infinite;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='54' viewBox='0 0 120 54'%3E%3Cpath d='M0 2Q60 18 120 2' stroke='%23887766' fill='none'/%3E%3Cline x1='30' y1='9' x2='30' y2='19' stroke='%23998877'/%3E%3Ccircle cx='30' cy='27' r='8' fill='%23e11d48'/%3E%3Cline x1='60' y1='12' x2='60' y2='23' stroke='%23998877'/%3E%3Ccircle cx='60' cy='31' r='9' fill='%23ffc233'/%3E%3Cline x1='90' y1='9' x2='90' y2='19' stroke='%23998877'/%3E%3Ccircle cx='90' cy='27' r='8' fill='%232ecc71'/%3E%3C/svg%3E") no-repeat right top}
+@keyframes nySwing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.nySwitch{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 18px 0 8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:800}
+.nySwitch span{width:44px;height:24px;background:var(--line);position:relative;transition:.25s}.nySwitch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;transition:.25s}
+.nySwitch.on span{background:var(--accent)}.nySwitch.on span::after{left:23px}
+@media (prefers-reduced-motion:reduce){.brand,.logo,.onbIcon,.nyTwinkle,.ny-on .sectionHead::after{animation:none!important}}
+
+/* Персонаж на баннере: у каждого слайда своя поза (public/mascot/pose-N.png) */
+.heroMascot{position:absolute;right:3%;bottom:0;height:min(78%,420px);width:auto;max-width:42%;object-fit:contain;opacity:0;transform:translateX(50px) scale(.96);transform-origin:50% 100%;filter:drop-shadow(0 14px 22px #000a);transition:opacity .6s .15s,transform .7s .15s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-drag:none}
+.heroMascot.on{opacity:1;transform:none;animation:mascotBob 3.6s ease-in-out .9s infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:700px){.heroMascot{height:150px;max-width:34%;bottom:10px;right:4%}}
+/* текст баннера всегда светлый, в том числе в светлой теме (фон баннера тёмный) */
+html[data-theme=light] .hero,html[data-theme=light] .hero :is(h1,h2,p,span,b,small,code,.eyebrow){color:#fff!important}
+html[data-theme=light] .hero em,html[data-theme=light] .hero h1 em{color:var(--accent)!important}
+html[data-theme=light] .hero .primary{color:#0a0a0a!important}
+html[data-theme=light] .heroDots button{background:#ffffff55!important}html[data-theme=light] .heroDots button.on{background:var(--accent)!important}
+html[data-theme=light] .heroSlide,html[data-theme=light] .heroSlide *{text-shadow:0 2px 12px #000a}
+@media (prefers-reduced-motion:reduce){.heroMascot.on{animation:none}}
+/* Баннер с маскотом */
+.mascotStage{position:relative;display:grid;place-items:end center;min-height:340px;margin:0 auto;width:100%}
+.mascotGlow{position:absolute;left:50%;bottom:0;width:min(420px,90%);height:80%;transform:translateX(-50%);background:radial-gradient(circle at 50% 62%,#ff6a006b,#ff6a0000 62%);filter:blur(6px);animation:mascotPulse 3.6s ease-in-out infinite;pointer-events:none}
+.mascotImg{grid-area:1/1;position:relative;z-index:2;max-height:340px;max-width:min(360px,86%);width:auto;height:auto;object-fit:contain;opacity:0;transform:translateY(26px) scale(.9) rotate(-3deg);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 14px 22px #000a);pointer-events:none;user-select:none}
+.mascotImg.on{opacity:1;transform:none;animation:mascotBob 3.2s ease-in-out .6s infinite}
+.mascotDots{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:3}
+.mascotDots button{width:8px;height:8px;padding:0;border-radius:50%;background:#ffffff55;transition:.3s}.mascotDots .on{width:24px;border-radius:6px;background:var(--accent)}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes mascotPulse{0%,100%{opacity:.7}50%{opacity:1}}
+/* Светлая тема: баннер остаётся тёмным, текст в нём — светлым */
+html[data-theme=light] .hero,html[data-theme=light] .hero *{--text:#fff}
+html[data-theme=light] .hero h1,html[data-theme=light] .hero p,html[data-theme=light] .hero .eyebrow,html[data-theme=light] .hero .heroActions .outline{color:#fff!important}
+html[data-theme=light] .hero h1 em,html[data-theme=light] .hero .eyebrow{color:var(--accent)!important}
+html[data-theme=light] .hero .heroActions .primary{color:#0a0a0a!important}
+@media (prefers-reduced-motion:reduce){.mascotImg,.mascotGlow{animation:none!important}}
+/* ===== правки: лампа, ветки, маскот, светлая тема ===== */
+.pageAnim{position:relative}
+.pageAnim::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:420px;background:radial-gradient(ellipse 60% 100% at 50% 0,#ffb34740,#ff6a001a 45%,transparent 75%);pointer-events:none;z-index:0;animation:lampBreath 7s ease-in-out infinite}
+@keyframes lampBreath{0%,100%{opacity:.85}50%{opacity:1}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.panel,.feature,.statusCard{box-shadow:0 14px 44px -16px #ff6a0055,0 0 0 1px #ffb34718,inset 0 1px 0 #ffb34726}
+.tourBtn{position:fixed;left:16px;bottom:68px;z-index:60;width:44px;height:44px;background:var(--panel);color:var(--accent);border:2px solid var(--accent);font-weight:900;font-size:20px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.nyGarland{top:0;height:22px;opacity:.95}
+/* баннеры с маскотом */
+.heroSlide.art{position:relative;min-height:300px}
+.mascot{position:absolute;right:2%;top:4%;bottom:0;display:flex;align-items:flex-end}
+.mascot svg{height:100%;width:auto;filter:drop-shadow(0 12px 22px #000a);animation:mascotBob 3.2s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.heroBg6{background:radial-gradient(circle at 70% 60%,#ff9a3c88,transparent 55%),linear-gradient(135deg,#2a1204,#6b2a08)}
+.heroBg7{background:radial-gradient(circle at 70% 60%,#22d3c577,transparent 55%),linear-gradient(135deg,#031a1c,#0b4650)}
+.heroBg8{background:radial-gradient(circle at 70% 60%,#a78bfa77,transparent 55%),linear-gradient(135deg,#150b30,#3b1f78)}
+.heroBg9{background:radial-gradient(circle at 70% 60%,#ff4d6d77,transparent 55%),linear-gradient(135deg,#240509,#6b1224)}
+/* светлая тема: текст баннера остаётся светлым на тёмной картинке */
+html[data-theme=light] .hero h1,html[data-theme=light] .hero p,html[data-theme=light] .hero .eyebrow,html[data-theme=light] .heroSlide h1,html[data-theme=light] .heroSlide p{color:#fff!important}
+html[data-theme=light] .hero .outline{color:#ffd9a8!important;border-color:#ffd9a8!important}
+html[data-theme=light] .hero .primary{color:#0a0a0a!important}
+html[data-theme=light] .heroDots button{background:#ffffff66!important}html[data-theme=light] .heroDots button.on{background:#ff6a00!important}
+/* сцены баннеров: маскот-стикер внутри SVG-сцены */
+.heroScene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heroScene .heroMasc{filter:drop-shadow(0 12px 18px #000a);animation:mascotBob 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.heroScene .heroMasc{animation:none}}
+/* анимированные стикеры-маскоты на баннерах: у каждого слайда свой (components/HeroSlider.tsx) */
+.heroBg{overflow:hidden}
+.heroSticker{position:absolute;right:5%;bottom:8px;height:min(82%,520px);width:auto;aspect-ratio:1;object-fit:contain;z-index:2;pointer-events:none;user-select:none;filter:drop-shadow(0 14px 22px #000a);transform:translateY(24px) scale(.94);opacity:0;transition:opacity .6s .15s,transform .7s .15s cubic-bezier(.2,.9,.3,1.2)}
+.heroBg.on .heroSticker{opacity:1;transform:none}
+@media(max-width:850px){.heroSticker{height:min(36%,240px);right:3%;bottom:12px}}
+@media (prefers-reduced-motion:reduce){.heroSticker{transition:opacity .3s}}
