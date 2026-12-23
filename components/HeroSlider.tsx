@@ -25,6 +25,13 @@ export default function HeroSlider({go,user}:{go:(t:string)=>void;user:any}){
  const to=(k:number)=>setI((k+SL.length)%SL.length);
  // стикер держим только у текущего, предыдущего и следующего слайда — остальные не грузятся и не играют
  const near=(k:number)=>{const d=Math.abs(k-i);return Math.min(d,SL.length-d)<=1};
+
+ // объёмный стикер: наклон за курсором/пальцем, а без движения — плавное покачивание
+ useEffect(()=>{if(!host)return;const h=host as HTMLElement;let raf=0,px=0,py=0,until=0;
+  const mv=(e:PointerEvent)=>{const b=h.getBoundingClientRect();px=Math.max(-1,Math.min(1,((e.clientX-b.left)/b.width-.5)*2));py=Math.max(-1,Math.min(1,((e.clientY-b.top)/b.height-.5)*2));until=performance.now()+2500};
+  addEventListener('pointermove',mv);const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const loop=(t:number)=>{const live=t<until,ry=live?px*26:Math.sin(t/1400)*18,rx=live?-py*10:Math.sin(t/1900)*3;h.style.setProperty('--ry',ry.toFixed(1)+'deg');h.style.setProperty('--rx',rx.toFixed(1)+'deg');raf=requestAnimationFrame(loop)};
+  if(!still)raf=requestAnimationFrame(loop);return()=>{cancelAnimationFrame(raf);removeEventListener('pointermove',mv)}},[host]);
  return <div ref={root} className="heroSlider" onMouseEnter={()=>setHold(true)} onMouseLeave={()=>setHold(false)}
   onTouchStart={e=>{x.current=e.touches[0].clientX;setHold(true)}} onTouchEnd={e=>{const d=e.changedTouches[0].clientX-x.current;if(Math.abs(d)>40)to(i+(d<0?1:-1));setHold(false)}}>
   <div className="heroSlides">{SL.map((s,k)=><div key={k} className={'heroSlide'+(k===i?' on':'')} aria-hidden={k!==i}>
