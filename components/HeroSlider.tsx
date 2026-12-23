@@ -1,8 +1,7 @@
 'use client';
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import SceneArt from './HeroScenes';
-import Mascot3D from './Mascot3D';
+import McScene from './McScene';
 // st = номер стикера из public/mascot/stickers (NN.webm + NN.webp), alt = подпись на стикере
 type S={bg:number;st:string;alt:string;tag:string;title:React.ReactNode;text:string;b1:[string,string];b2?:[string,string]};
 const IP='hypego.org:19132';
@@ -32,7 +31,7 @@ export default function HeroSlider({go,user}:{go:(t:string)=>void;user:any}){
    <div className="eyebrow"><span className="pulse"/> {s.tag}</div><h1>{s.title}</h1><p>{s.text}</p>
    <div className="heroActions"><button className="primary big" tabIndex={k===i?0:-1} onClick={()=>go(s.b1[1])}>{s.b1[0]} <b>↗</b></button>{s.b2&&<button className="outline big" tabIndex={k===i?0:-1} onClick={()=>go(s.b2![1])}>{s.b2[0]}</button>}</div></div>)}</div>
   <div className="heroCtl"><div className="heroDots">{SL.map((_,k)=><button type="button" key={k} className={k===i?'on':''} onClick={()=>to(k)} aria-label={'Слайд '+(k+1)}/>)}</div></div>
-  {host&&createPortal(<><div className="mc3d" aria-hidden="true"><Mascot3D/></div><div className="heroBgs" aria-hidden="true">{SL.map((s,k)=><i key={k} className={'heroBg heroBg'+s.bg+(k===i?' on':'')}><SceneArt id={s.bg}/>{near(k)&&<Sticker n={s.st} alt={s.alt}/>}</i>)}</div></>,host)}</div>}
+  {host&&createPortal(<div className="heroBgs" aria-hidden="true">{SL.map((s,k)=><i key={k} className={'heroBg heroBg'+s.bg+(k===i?' on':'')}><McScene id={s.bg}/>{near(k)&&<Sticker n={s.st} alt={s.alt}/>}</i>)}</div>,host)}</div>}
 // Safari не показывает прозрачность у VP9-webm, поэтому для него — лёгкая анимированная WebP-копия
 function Sticker({n,alt}:{n:string;alt:string}){
  const [safari,setSafari]=useState(false);
