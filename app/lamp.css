@@ -98,11 +98,9 @@ main,.top,.hero,.pageAnim{box-sizing:border-box;max-width:100%}
 @keyframes stk3d{0%,100%{transform:perspective(800px) rotateY(-16deg) rotateX(2deg) translateY(0)}50%{transform:perspective(800px) rotateY(16deg) rotateX(-1deg) translateY(-9px)}}
 @media(prefers-reduced-motion:reduce){.heroSticker{animation:none!important}}
 
-/* ===== v6: надписи под стикерами возвращены, стикер объёмнее ===== */
-.heroSticker{clip-path:none!important;bottom:10px!important;
- transform:perspective(700px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))!important;transform-origin:50% 90%;transition:transform .12s linear;
- animation:stkFloat 4.5s ease-in-out infinite!important;
- filter:drop-shadow(1px 1px 0 #e6e1d9) drop-shadow(2px 2px 0 #cfc9bf) drop-shadow(3px 3px 0 #b3ada3) drop-shadow(4px 5px 0 #968f85) drop-shadow(5px 7px 0 #7a746b) drop-shadow(6px 9px 0 #5e5851) drop-shadow(14px 22px 18px #000b) drop-shadow(0 0 16px #ff6a0055)!important}
-@keyframes stkFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@media(max-width:850px){.heroSticker{filter:drop-shadow(1px 1px 0 #d9d4cc) drop-shadow(2px 3px 0 #b3ada3) drop-shadow(3px 5px 0 #8d877f) drop-shadow(8px 14px 12px #000b)!important}}
-@media(prefers-reduced-motion:reduce){.heroSticker{animation:none!important;transform:none!important}}
+/* ===== v7: обычные стикеры без объёма и анимации + меньше нагрузки на телефон ===== */
+.heroSticker{filter:none!important;animation:none!important;transform:none!important;transition:none!important;clip-path:none!important;bottom:10px!important}
+.pageAnim::before{animation:none!important}
+.brand,.logo,.onbIcon{animation:none!important}
+body::after{display:none!important}
+.top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
