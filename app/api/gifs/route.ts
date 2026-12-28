@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
   const offset = Math.min(Math.max(Number(req.nextUrl.searchParams.get('offset')) || 0, 0), 200);
   const u = new URL(`https://api.giphy.com/v1/${type}/${q ? 'search' : 'trending'}`);
   u.searchParams.set('api_key', key);
-  u.searchParams.set('limit', '24');
+  u.searchParams.set('limit', '18');
   u.searchParams.set('offset', String(offset));
   u.searchParams.set('rating', 'pg-13');
   u.searchParams.set('lang', 'ru');
@@ -28,7 +28,8 @@ export async function GET(req: NextRequest) {
     const items = (j.data || []).map((d: any) => ({
       id: d.id,
       title: d.title || '',
-      preview: clean(d.images?.fixed_width_small?.url || d.images?.fixed_width?.url),
+      preview: clean(d.images?.fixed_width?.webp || d.images?.fixed_width?.url),
+      still: clean(d.images?.fixed_width_still?.url),
       url: clean(d.images?.fixed_height?.url || d.images?.original?.url),
     })).filter((x: any) => x.preview && x.url);
     return NextResponse.json({ items });

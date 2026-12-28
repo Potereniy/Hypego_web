@@ -26,27 +26,47 @@ export function EmojiGifTools({
   const [showGifs, setShowGifs] = useState(false);
   const [kind, setKind] = useState<'gifs' | 'stickers'>('gifs');
   const [q, setQ] = useState('');
-  const [items, setItems] = useState<{ id: string; title: string; preview: string; url: string }[]>([]);
+  const [page, setPage] = useState(0);
+  const [anim, setAnim] = useState(false);
+  const [items, setItems] = useState<{ id: string; title: string; preview: string; still: string; url: string }[]>([]);
   const [gifLoading, setGifLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
   const [gifState, setGifState] = useState<'' | 'off' | 'auth' | 'err'>('');
+
+  // анимированные превью по умолчанию только там, где есть мышь: на телефоне они тормозят и «рвутся»
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem('hgGifAnim');
+      setAnim(v === null ? window.matchMedia('(hover: hover)').matches : v === '1');
+    } catch {}
+  }, []);
 
   useEffect(() => {
     if (!showGifs) return;
     let alive = true;
     setGifLoading(true);
     const t = setTimeout(() => {
-      fetch(`/api/gifs?type=${kind}&q=${encodeURIComponent(q.trim())}`)
+      fetch(`/api/gifs?type=${kind}&q=${encodeURIComponent(q.trim())}&offset=${page * 18}`)
         .then(async r => ({ s: r.status, j: await r.json().catch(() => ({})) }))
         .then(({ s, j }) => {
           if (!alive) return;
           setGifState(s === 503 ? 'off' : s === 401 ? 'auth' : s >= 400 ? 'err' : '');
-          setItems(Array.isArray(j.items) ? j.items : []);
+          const got = Array.isArray(j.items) ? j.items : [];
+          setItems(prev => (page === 0 ? got : [...prev, ...got]));
+          setHasMore(got.length >= 18);
         })
-        .catch(() => { if (alive) { setGifState('err'); setItems([]); } })
+        .catch(() => { if (alive) { setGifState('err'); if (page === 0) setItems([]); setHasMore(false); } })
         .finally(() => { if (alive) setGifLoading(false); });
-    }, q ? 400 : 0);
+    }, q && page === 0 ? 400 : 0);
     return () => { alive = false; clearTimeout(t); };
-  }, [showGifs, kind, q]);
+  }, [showGifs, kind, q, page]);
+
+  function switchKind(k: 'gifs' | 'stickers') { setKind(k); setPage(0); setItems([]); }
+  function toggleAnim() {
+    const v = !anim;
+    setAnim(v);
+    try { localStorage.setItem('hgGifAnim', v ? '1' : '0'); } catch {}
+  }
 
   function pickGif(url: string) {
     if (!isAllowedGifUrl(url)) return;
@@ -128,23 +148,33 @@ export function EmojiGifTools({
 
       {showGifs && (
         <div className="gifPanel">
-          <div className="gifTabs">
-            <button type="button" className={kind === 'gifs' ? 'on' : ''} onClick={() => setKind('gifs')}>GIF</button>
-            <button type="button" className={kind === 'stickers' ? 'on' : ''} onClick={() => setKind('stickers')}>Стикеры</button>
+          <div className="gifHead">
+            <div className="gifTabs">
+              <button type="button" className={kind === 'gifs' ? 'on' : ''} onClick={() => switchKind('gifs')}>GIF</button>
+              <button type="button" className={kind === 'stickers' ? 'on' : ''} onClick={() => switchKind('stickers')}>Стикеры</button>
+            </div>
+            <button type="button" className={'gifAnimToggle' + (anim ? ' on' : '')} onClick={toggleAnim} aria-pressed={anim} title="Анимация в превью">
+              {anim ? '⏸ Анимация' : '▶ Анимация'}
+            </button>
           </div>
-          <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Поиск: привет, ура, gg…" aria-label="Поиск GIF" />
+          <input type="search" value={q} onChange={e => { setQ(e.target.value); setPage(0); }} placeholder="Поиск: привет, ура, gg…" aria-label="Поиск GIF" />
           {gifState === 'off' && <p className="gifNote">Поиск пока не подключён: добавьте GIPHY_API_KEY в настройках сервера. Пока можно вставить ссылку ниже.</p>}
           {gifState === 'auth' && <p className="gifNote">Войдите в аккаунт, чтобы искать GIF.</p>}
           {gifState === 'err' && <p className="gifNote">Не удалось загрузить GIF, попробуйте позже.</p>}
           {gifLoading && !items.length && !gifState && <p className="gifNote">Загружаем…</p>}
           {!gifLoading && !gifState && !items.length && <p className="gifNote">Ничего не нашлось.</p>}
           {items.length > 0 && (
-            <div className="gifGrid">
+            <div className={'gifGrid ' + kind}>
               {items.map(it => (
-                <button type="button" key={it.id} onClick={() => pickGif(it.url)} title={it.title} aria-label={it.title || 'GIF'}>
-                  <img src={it.preview} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                <button type="button" key={it.id} className="gifCell" onClick={() => pickGif(it.url)} title={it.title} aria-label={it.title || 'GIF'}>
+                  <img src={anim ? it.preview : (it.still || it.preview)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                 </button>
               ))}
+              {hasMore && (
+                <button type="button" className="gifMore" disabled={gifLoading} onClick={() => setPage(p => p + 1)}>
+                  {gifLoading ? 'Загружаем…' : 'Показать ещё'}
+                </button>
+              )}
             </div>
           )}
           <p className="gifNote">Powered by <a href="https://giphy.com" target="_blank" rel="noopener noreferrer">GIPHY</a></p>

@@ -134,19 +134,24 @@ main>footer{margin-top:auto}
 .publicProfileBanner{background-color:#14100c!important}
 .publicProfileGame .publicProfileMeta strong{font-size:14px;color:#fff3e4}
 
-/* ===== v6: выбор GIF и стикеров (GIPHY) ===== */
-.gifPanel{border:1px solid #ff7a0038;border-radius:12px;background:#120e0a;padding:10px;display:grid;gap:9px}
-.gifTabs{display:flex;gap:6px;flex-wrap:wrap}
-.gifTabs button{padding:7px 12px;border:1px solid #ff7a0030;border-radius:999px;background:transparent;color:#e9d9c6;font-size:12px}
-.gifTabs button.on{background:linear-gradient(110deg,#ff7a00,#ffad42);color:#1b1109;border-color:transparent;font-weight:700}
-.gifPanel input[type=search]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ff7a0030;border-radius:9px;background:#0b0907;color:inherit}
-.gifGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:260px;overflow:auto;overscroll-behavior:contain}
-.gifGrid button{padding:0;border:1px solid #ffffff10;border-radius:8px;background:#ffffff08;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}
-.gifGrid button:hover{border-color:#ff7a00a0}
-.gifGrid img{width:100%;height:100%;object-fit:cover;display:block}
+/* ===== v8: выбор GIF и стикеров (GIPHY) — ровная сетка, ничего не слипается ===== */
+.gifPanel{border:1px solid #ff7a0038;border-radius:14px;background:#120e0a;padding:12px;display:grid;gap:10px;min-width:0}
+.gifHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gifTabs{display:flex;gap:6px}
+.gifTabs button,.gifAnimToggle{padding:7px 13px;border:1px solid #ff7a0030;border-radius:999px;background:transparent;color:#e9d9c6;font-size:12px;line-height:1.2;width:auto;min-height:0}
+.gifTabs button.on,.gifAnimToggle.on{background:linear-gradient(110deg,#ff7a00,#ffad42);color:#1b1109;border-color:transparent;font-weight:700}
+.gifPanel input[type=search]{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ff7a0030;border-radius:10px;background:#0b0907;color:inherit}
+.gifGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:min(44vh,330px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:2px;-webkit-overflow-scrolling:touch}
+.gifCell{position:relative;display:block;width:100%;height:0;padding:0 0 100%;margin:0;min-height:0;border:1px solid #ffffff14;border-radius:10px;background:#1a130d;overflow:hidden;contain:layout paint}
+.gifGrid.stickers .gifCell{background:repeating-conic-gradient(#1c150f 0% 25%,#15100b 0% 50%) 0 0/16px 16px}
+.gifCell:hover,.gifCell:focus-visible{border-color:#ff7a00b0;outline:none}
+.gifCell img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;display:block;object-fit:cover}
+.gifGrid.stickers .gifCell img{object-fit:contain;padding:6px;box-sizing:border-box}
+.gifMore{grid-column:1/-1;padding:10px;border:1px dashed #ff7a0050;border-radius:10px;background:transparent;color:#ffd9a8;font-size:13px;width:100%}
 .gifNote{margin:0;font-size:11px;color:#a89782}
 .gifNote a{color:#ffad5c}
-@media(max-width:600px){.gifGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.gifGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
+@media(max-width:380px){.gifGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== v7: список игроков и друзей — единый тёплый вид ===== */
 .playerListRow{background:linear-gradient(145deg,#1b1510,#100c09)!important;border:1px solid #ff7a0026!important}
