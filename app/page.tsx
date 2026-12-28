@@ -297,6 +297,7 @@ useEffect(()=>{window.scrollTo({top:0,behavior:'smooth'})},[tab]);
 const [friendsOpen,setFriendsOpen]=useState(false);
 const [friendData,setFriendData]=useState<any>({friends:[],incoming:[],outgoing:[]});
 const [dmTarget,setDmTarget]=useState<string>('');
+useEffect(()=>{const h=(e:any)=>{if(e?.detail){setTab(String(e.detail));setOpenNav('');window.scrollTo({top:0,behavior:'smooth'})}};window.addEventListener('hg-goto',h);return()=>window.removeEventListener('hg-goto',h)},[]);
 const [friendQuery,setFriendQuery]=useState('');
 const [friendResults,setFriendResults]=useState<any[]>([]);
 const [friendLoading,setFriendLoading]=useState(false);

@@ -196,3 +196,10 @@ main>footer{margin-top:auto}
  .headerHpBalance{display:none!important}
  .brandWord{font-size:21px!important}
 }
+
+/* ===== v10: помощник — кнопки действий и подсказки ===== */
+.aiActs,.aiChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.aiAct{padding:8px 13px;border:0;border-radius:999px;background:linear-gradient(110deg,#ff7a00,#ffad42);color:#1b1109;font-size:12px;font-weight:800}
+.aiChip{padding:7px 12px;border:1px solid #ff7a0044;border-radius:999px;background:#ff7a0010;color:#ffd9a8;font-size:12px}
+.aiChip:hover{background:#ff7a0026}
+.aiMsg.b{max-width:94%}
