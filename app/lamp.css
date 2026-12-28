@@ -104,3 +104,12 @@ main,.top,.hero,.pageAnim{box-sizing:border-box;max-width:100%}
 .brand,.logo,.onbIcon{animation:none!important}
 body::after{display:none!important}
 .top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* ===== v5: меню/затемнение не обрезаются «прямоугольником» страницы; футер прижат вниз ===== */
+/* причина: анимация pageIn с fill-mode both оставляет transform на .pageAnim, и position:fixed
+   у меню аккаунта считается от блока страницы, а не от экрана → обрезка по его краям */
+.pageAnim,.pageAnim>section,.pageAnim>div{animation-fill-mode:backwards!important}
+.pageAnim>.drawerLayer{position:fixed!important;inset:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;height:auto!important}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main>.pageAnim{flex:1 0 auto;width:100%}
+main>footer{margin-top:auto}
