@@ -169,3 +169,30 @@ main>footer{margin-top:auto}
  .friendActions{flex:1 0 100%;order:4}
  .friendActions button{flex:1}
 }
+
+/* ===== v9: мобильная версия — шапка, выпадающие меню, плавающие кнопки ===== */
+@media(max-width:850px){
+ .top{padding:10px 12px!important;gap:8px 10px!important;min-height:0!important}
+ .top>*{min-width:0}
+ .top .right{margin-left:auto;gap:8px;flex:0 1 auto}
+ .headerBalance{padding:0 10px!important}
+ .headerBalance small{font-size:8px!important;letter-spacing:1px!important}
+ .headerBalance strong{font-size:12px!important}
+ /* меню раскрывается панелью на всю ширину шапки, а не уезжает за левый край */
+ .top nav.siteNav{position:static!important;order:3;flex:1 0 100%;gap:4px!important;row-gap:6px!important;overflow:visible!important}
+ .siteNav .navGroup{position:static!important}
+ .top nav button{padding:8px 12px!important;font-size:13px!important}
+ .siteNav .navDropdown{position:absolute!important;left:10px!important;right:10px!important;top:100%!important;margin-top:6px;width:auto!important;min-width:0!important;max-width:none!important;max-height:68vh;overflow-y:auto;z-index:90}
+ .siteNav .navDropdown button{white-space:normal!important;padding:13px 14px!important;font-size:14px!important;width:100%}
+ /* плавающие кнопки: меньше и не закрывают контент */
+ .tourBtn,.themeBtn{width:38px!important;height:38px!important;font-size:16px!important;left:10px!important}
+ .tourBtn{bottom:58px!important}
+ .themeBtn{bottom:12px!important}
+ .aiFab{height:42px!important;padding:0 16px!important;font-size:12px!important;right:12px!important;bottom:12px!important}
+ .aiBox{left:10px!important;right:10px!important;width:auto!important;bottom:64px!important;height:min(70vh,520px)!important}
+ main>footer{padding-bottom:72px!important}
+}
+@media(max-width:480px){
+ .headerHpBalance{display:none!important}
+ .brandWord{font-size:21px!important}
+}
