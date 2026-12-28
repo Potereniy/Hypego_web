@@ -18,6 +18,7 @@ import MusicPlayer from "./player/[username]/MusicPlayer";
 import TraineeApplications from './trainee-applications';
 import GlobalChat from '../components/GlobalChat';
 import { EmojiGifTools } from '../components/EmojiGifTools';
+import GameProfileForm from '../components/GameProfileForm';
 import MessageBody from '../components/MessageBody';
 type User={
   is_project_owner?:boolean;
@@ -563,6 +564,7 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
 {tab==='profile-settings'&&user&&<section className="section profileSettingsPage">
 <div className="settingsPageHeading"><div><div className="eyebrow">HYPEGO ACCOUNT / SETTINGS</div><h2>Настройки <em>профиля</em></h2><p className="muted">Настрой внешний вид своей страницы игрока.</p></div><button type="button" className="outline" onClick={()=>setTab('profile')}>← Назад в профиль</button></div>
 <div className="profileSettingsGrid">
+<GameProfileForm/>
 <form className="panel form profileSettingsCard" onSubmit={saveProfile}><div className="profileCardHeading"><div><div className="eyebrow">PERSONAL DATA</div><h3>Личная информация</h3></div><span className="profileCardIcon">◈</span></div>
 <label>Отображаемое имя<input value={display} onChange={e=>setDisplay(e.target.value)} maxLength={40} placeholder={user.username}/></label>
 <label>О себе<textarea value={bio} onChange={e=>setBio(e.target.value)} maxLength={500} placeholder="Расскажи немного о себе..."/></label>

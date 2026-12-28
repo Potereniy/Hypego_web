@@ -19,6 +19,7 @@ export default function PlayerProfilePage() {
   const username = decodeURIComponent(String(params.username || ""));
 
   const [player, setPlayer] = useState<any>(null);
+  const [game, setGame] = useState<any>(null);
   const [viewer, setViewer] = useState<any>(null);
   const [posts, setPosts] = useState<WallPost[]>([]);
   const [draft, setDraft] = useState("");
@@ -123,6 +124,14 @@ export default function PlayerProfilePage() {
     return () => {
       active = false;
     };
+  }, [username]);
+
+  useEffect(() => {
+    setGame(null);
+    fetch("/api/game-profile?username=" + encodeURIComponent(username))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setGame(j && !j.error ? j : null))
+      .catch(() => setGame(null));
   }, [username]);
 
   const loadWall = useCallback(async () => {
@@ -235,7 +244,7 @@ export default function PlayerProfilePage() {
 
           <div className="publicProfileName">
             <span className="eyebrow">PLAYER PROFILE</span>
-            <h1 className={`nickname-effect-${player.nickname_effect||"none"}`} style={{ color: player.nickname_color || "#c4b5fd" }}>
+            <h1 className={`nickname-effect-${player.nickname_effect||"none"}`} style={{ color: player.nickname_color || "#ffb25a" }}>
               {displayName}
             </h1>
             <p>@{player.username}</p>
@@ -271,7 +280,8 @@ export default function PlayerProfilePage() {
       <MusicPlayer username={username} />
 
       <div className="publicProfileGrid">
-        <section className="publicProfileCard publicProfileAbout">
+<div className="ppCol ppColL">
+        <section className="publicProfileCard publicProfileAbout ppA">
           <div className="publicProfileSectionTitle">
             <div>
               <span className="eyebrow">ABOUT PLAYER</span>
@@ -285,7 +295,7 @@ export default function PlayerProfilePage() {
 
           <div className="publicProfileMeta">
             <span>ИГРОК</span>
-            <strong className={`nickname-effect-${player.nickname_effect||"none"}`} style={{ color: player.nickname_color || "#c4b5fd" }}>
+            <strong className={`nickname-effect-${player.nickname_effect||"none"}`} style={{ color: player.nickname_color || "#ffb25a" }}>
               {displayName}
             </strong>
           </div>
@@ -296,86 +306,30 @@ export default function PlayerProfilePage() {
               : "Не указана"}</strong>
           </div>
         </section>
-
-        {/* PUBLIC_PROFILE_ROLES_PRIVILEGES */}
-        <section className="publicProfileCard">
+        <section className="publicProfileCard publicProfileGame ppC">
           <div className="publicProfileSectionTitle">
             <div>
-              <span className="eyebrow">HYPEGO STATUS</span>
-              <h2>Должности и привилегии</h2>
+              <span className="eyebrow">GAME PROFILE</span>
+              <h2>Игровой профиль</h2>
             </div>
-            <span className="publicProfileIcon">✧</span>
+            <span className="publicProfileIcon">⛏</span>
           </div>
-
           <div className="publicProfileMeta">
-            <span>ГРУППА</span>
-            <strong>
-              {player.roles?.some((r: any) => r.id === "owner")
-                ? "Владелец проекта"
-                : player.roles?.some((r: any) => ["deputy", "management"].includes(r.id))
-                  ? "Руководство"
-                  : player.roles?.some((r: any) => ["curator", "tech_admin", "support", "moderator", "trainee"].includes(r.id))
-                    ? "Персонал"
-                    : "Игрок"}
-            </strong>
+            <span>ИМЯ</span>
+            <strong>{displayName}</strong>
           </div>
-
           <div className="publicProfileMeta">
-            <span>ДОЛЖНОСТИ НА САЙТЕ</span>
-            <strong>
-              {player.roles?.length
-                ? player.roles.map((r: any) => r.title).join(", ")
-                : "Нет специальных должностей"}
-            </strong>
+            <span>НИК НА СЕРВЕРЕ</span>
+            <strong>{game?.minecraft_nick || player.privileges?.[0]?.minecraft_username || player.username}</strong>
           </div>
-
           <div className="publicProfileMeta">
-            <span>ПРИВИЛЕГИИ MINECRAFT</span>
-            <strong>
-              {player.privileges?.length
-                ? player.privileges.map((p: any, i: number) => (
-                    <span key={`${p.server_name}-${p.product_name}-${i}`} style={{ display: "block", marginTop: 6 }}>
-                      {p.product_name} — {p.server_name}
-                      
-                    </span>
-                  ))
-                : "Активных игровых привилегий нет"}
-            </strong>
+            <span>АККАУНТ НА САЙТЕ</span>
+            <strong>@{player.username}</strong>
           </div>
         </section>
 
-        <section className="publicProfileCard">
-          <div className="publicProfileSectionTitle">
-            <div>
-              <span className="eyebrow">CONTACTS</span>
-              <h2>Ссылки</h2>
-            </div>
-            <span className="publicProfileIcon">↗</span>
-          </div>
 
-          <div className="publicProfileLinks">
-            {player.vk_url && (
-              <a href={player.vk_url} target="_blank" rel="noopener noreferrer">
-                <span>ВКонтакте</span><b>↗</b>
-              </a>
-            )}
-            {player.telegram_username && (
-              <a
-                href={"https://t.me/" + encodeURIComponent(String(player.telegram_username).replace(/^@/, ""))}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Telegram · @{String(player.telegram_username).replace(/^@/, "")}</span>
-                <b>↗</b>
-              </a>
-            )}
-            {!player.vk_url && !player.telegram_username && (
-              <p className="publicProfileMuted">Игрок пока не добавил ссылки.</p>
-            )}
-          </div>
-        </section>
-
-        <section className="publicProfileCard publicProfileWall">
+        <section className="publicProfileCard publicProfileWall ppE">
           <div className="publicProfileSectionTitle">
             <div>
               <span className="eyebrow">COMMUNITY</span>
@@ -435,7 +389,7 @@ export default function PlayerProfilePage() {
                 </div>
                 <div className="publicProfilePostContent">
                   <div className="publicProfilePostHeader">
-                    <strong style={{ color: post.nickname_color || "#c4b5fd" }}>
+                    <strong style={{ color: post.nickname_color || "#ffb25a" }}>
                       {post.display_name || post.username}
                     </strong>
                     <span>
@@ -453,6 +407,100 @@ export default function PlayerProfilePage() {
             ))}
           </div>
         </section>
+</div>
+<div className="ppCol ppColR">
+
+        {/* PUBLIC_PROFILE_ROLES_PRIVILEGES */}
+        <section className="publicProfileCard ppB">
+          <div className="publicProfileSectionTitle">
+            <div>
+              <span className="eyebrow">HYPEGO STATUS</span>
+              <h2>Должности и привилегии</h2>
+            </div>
+            <span className="publicProfileIcon">✧</span>
+          </div>
+
+          <div className="publicProfileMeta">
+            <span>ГРУППА</span>
+            <strong>
+              {player.roles?.some((r: any) => r.id === "owner")
+                ? "Владелец проекта"
+                : player.roles?.some((r: any) => ["deputy", "management"].includes(r.id))
+                  ? "Руководство"
+                  : player.roles?.some((r: any) => ["curator", "tech_admin", "support", "moderator", "trainee"].includes(r.id))
+                    ? "Персонал"
+                    : "Игрок"}
+            </strong>
+          </div>
+
+          <div className="publicProfileMeta">
+            <span>ДОЛЖНОСТИ НА САЙТЕ</span>
+            <strong>
+              {player.roles?.length
+                ? player.roles.map((r: any) => r.title).join(", ")
+                : "Нет специальных должностей"}
+            </strong>
+          </div>
+
+          <div className="publicProfileMeta">
+            <span>ПРИВИЛЕГИИ MINECRAFT</span>
+            <strong>
+              {player.privileges?.length
+                ? player.privileges.map((p: any, i: number) => (
+                    <span key={`${p.server_name}-${p.product_name}-${i}`} style={{ display: "block", marginTop: 6 }}>
+                      {p.product_name} — {p.server_name}
+                      
+                    </span>
+                  ))
+                : "Активных игровых привилегий нет"}
+            </strong>
+          </div>
+        </section>
+
+        <section className="publicProfileCard ppD">
+          <div className="publicProfileSectionTitle">
+            <div>
+              <span className="eyebrow">CONTACTS</span>
+              <h2>Ссылки</h2>
+            </div>
+            <span className="publicProfileIcon">↗</span>
+          </div>
+
+          <div className="publicProfileLinks">
+            {player.vk_url && (
+              <a href={player.vk_url} target="_blank" rel="noopener noreferrer">
+                <span>ВКонтакте</span><b>↗</b>
+              </a>
+            )}
+            {player.telegram_username && (
+              <a
+                href={"https://t.me/" + encodeURIComponent(String(player.telegram_username).replace(/^@/, ""))}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Telegram · @{String(player.telegram_username).replace(/^@/, "")}</span>
+                <b>↗</b>
+              </a>
+            )}
+            {game?.discord && (
+              <div className="ppStatic"><span>Discord · {game.discord}</span><b>◈</b></div>
+            )}
+            {game?.youtube_url && (
+              <a href={game.youtube_url} target="_blank" rel="noopener noreferrer">
+                <span>YouTube</span><b>↗</b>
+              </a>
+            )}
+            {game?.twitch_url && (
+              <a href={game.twitch_url} target="_blank" rel="noopener noreferrer">
+                <span>Twitch</span><b>↗</b>
+              </a>
+            )}
+            {!player.vk_url && !player.telegram_username && !game?.discord && !game?.youtube_url && !game?.twitch_url && (
+              <p className="publicProfileMuted">Игрок пока не добавил ссылки.</p>
+            )}
+          </div>
+        </section>
+</div>
       </div>
     </main>
   );
