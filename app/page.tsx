@@ -296,6 +296,7 @@ useEffect(()=>{if(user&&drawerOpen)loadFriends()},[user,drawerOpen]);
 useEffect(()=>{window.scrollTo({top:0,behavior:'smooth'})},[tab]);
 const [friendsOpen,setFriendsOpen]=useState(false);
 const [friendData,setFriendData]=useState<any>({friends:[],incoming:[],outgoing:[]});
+const [dmTarget,setDmTarget]=useState<string>('');
 const [friendQuery,setFriendQuery]=useState('');
 const [friendResults,setFriendResults]=useState<any[]>([]);
 const [friendLoading,setFriendLoading]=useState(false);
@@ -639,80 +640,76 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
 {tab==='shop'&&user&&(store!=='staff'||canAccessStaffShop)&&<section className="section"><div className="sectionHead"><div><div className="eyebrow">HYPEGO STORE</div><h2>Магазин <em>{store==='staff'?'персонала':'проекта'}</em></h2></div><div className="switch"><button className={store==='main'?'selected':''} onClick={()=>setStore('main')}>Основной</button>{canAccessStaffShop&&<button className={store==='staff'?'selected':''} onClick={()=>setStore('staff')}>Персонал</button>}</div></div><div className="notice subtle">Цены и наличие задаются владельцем в админ-панели. Покупка списывает средства с внутреннего баланса. Автоматическая выдача на сервер требует настроенной интеграции.</div><ShopForm products={products} store={store} username={user?.username||''} priceLabel={productPriceLabel} isCase={isCaseProduct} onNotice={setNotice}/></section>}
 {tab==='billing'&&user&&<section className="panel authPanel"><div className="eyebrow">ACCOUNT BALANCE</div><h2>Пополнение баланса</h2><p className="muted">Доступные валюты интерфейса: KZT, RUB и EUR. Платёжная обработка должна быть подключена к реальному провайдеру.</p><form className="form" onSubmit={async e=>{e.preventDefault();try{await api('billing/topup',{method:'POST',body:JSON.stringify({amount_cents:Math.round(Number(amount)*100),currency})});}catch(err:any){setNotice(err.message)}}}><label>Сумма<input type="number" min="1" max="1000000" step="1" value={amount} onChange={e=>setAmount(e.target.value)}/></label><label>Валюта<select value={currency} onChange={e=>setCurrency(e.target.value)}><option>KZT</option><option>RUB</option><option>EUR</option></select></label><button className="primary big">Перейти к оплате</button></form><p className="tiny">Номер карты, CVV и платёжные данные сайт не принимает и не хранит. Пополнение недоступно, пока администратор не подключит провайдера и проверенный webhook.</p></section>}
 
-{tab==='friends'&&user&&<section className="section">
+{tab==='friends'&&user&&<section className="section friendsPage">
   <div className="sectionHead">
     <div><div className="eyebrow">HYPEGO COMMUNITY</div><h2>Мои <em>друзья</em></h2></div>
     <button className="outline" onClick={loadFriends}>↻ Обновить</button>
   </div>
 
-  <article className="panel"><h3>Мои друзья ({friendData.friends.length})</h3>
-    {friendData.friends.length===0&&<p className="muted">Пока никого. Найдите игрока через поиск ниже.</p>}
-    <div className="featureGrid">{friendData.friends.map((f:any)=><article className="feature" key={f.id}>
-      <AvatarVisual className="accountAvatar" frame={f.avatar_frame||"none"} src={f.avatar_url} fallback={(f.username||"?").slice(0,1).toUpperCase()} />
-      <h3>{f.display_name||f.username}</h3><p>@{f.username}</p>
-      <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button className="primary" type="button" onClick={()=>setTab('messages')}>Написать</button><button className="outline" type="button" onClick={()=>removeFriend(f.id)}>Удалить</button></div>
-    </article>)}</div></article>
-  
-  <article className="panel form">
-    <h3>Найти игрока</h3>
-    <form onSubmit={searchFriends} className="form">
-      <label>Никнейм игрока
-        <input value={friendQuery} onChange={e=>setFriendQuery(e.target.value)} maxLength={24} minLength={2} placeholder="Например, Marfeiy" />
-      </label>
-      <button className="primary" disabled={friendLoading}>{friendLoading?'Ищем…':'Поиск игроков'}</button>
+  <div className="playersToolbar">
+    <form className="searchLine playersSearch" onSubmit={searchFriends}>
+      <input value={friendQuery} onChange={e=>setFriendQuery(e.target.value)} maxLength={24} placeholder="Найти игрока по нику" aria-label="Найти игрока по нику" />
+      <button className="primary" disabled={friendLoading}>{friendLoading?'Ищем…':'Поиск'}</button>
     </form>
-    {friendResults.length>0&&<div className="featureGrid">
-      {friendResults.map((p:any)=><article className="feature" key={p.id}>
-        <AvatarVisual className="accountAvatar" frame={p.avatar_frame||"none"} src={p.avatar_url} fallback={(p.username||"?").slice(0,1).toUpperCase()} />
-        <h3 style={{color:p.nickname_color||'inherit'}}>{p.display_name||p.username}</h3>
-        <p>@{p.username}</p>
-        {p.friendship_status==='accepted'?<span>✓ Уже в друзьях</span>:
-         p.friendship_status==='outgoing'?<span>Заявка отправлена</span>:
-         p.friendship_status==='incoming'?<button className="primary" onClick={()=>respondFriend(p.id,'accept')}>Принять заявку</button>:
-         <button className="primary" onClick={()=>sendFriendRequest(p.id)}>＋ Добавить в друзья</button>}
-      </article>)}
-    </div>}
-    {friendQuery.trim().length>=2&&friendResults.length===0&&!friendLoading&&<p className="muted">Результатов пока нет. Выполни поиск.</p>}
-  </article>
-
-  <div className="featureGrid">
-    <article className="panel">
-      <div className="eyebrow">INCOMING</div><h3>Входящие заявки ({friendData.incoming.length})</h3>
-      {friendData.incoming.length===0?<p className="muted">Новых заявок нет.</p>:friendData.incoming.map((p:any)=><div className="profilePreview" key={p.id}>
-        <AvatarVisual className="accountAvatar" frame={p.avatar_frame||"none"} src={p.avatar_url} fallback={(p.username||"?").slice(0,1).toUpperCase()} />
-        <div><strong>{p.display_name||p.username}</strong><span>@{p.username}</span></div>
-        <button className="primary" onClick={()=>respondFriend(p.id,'accept')}>Принять</button>
-        <button className="outline" onClick={()=>respondFriend(p.id,'reject')}>Отклонить</button>
-      </div>)}
-    </article>
-    <article className="panel">
-      <div className="eyebrow">OUTGOING</div><h3>Исходящие заявки ({friendData.outgoing.length})</h3>
-      {friendData.outgoing.length===0?<p className="muted">Отправленных заявок нет.</p>:friendData.outgoing.map((p:any)=><div className="profilePreview" key={p.id}>
-        <AvatarVisual className="accountAvatar" frame={p.avatar_frame||"none"} src={p.avatar_url} fallback={(p.username||"?").slice(0,1).toUpperCase()} />
-        <div><strong>{p.display_name||p.username}</strong><span>@{p.username}</span></div>
-        <span className="muted">Ожидает ответа</span>
-      </div>)}
-    </article>
   </div>
 
-  <article className="panel">
-    <div className="eyebrow">FRIENDS LIST</div><h3>Мои друзья ({friendData.friends.length})</h3>
-    {friendData.friends.length===0?<p className="muted">Пока нет друзей. Найди игроков и отправь им заявку.</p>:<div className="featureGrid">
-      {friendData.friends.map((p:any)=><article className="feature" key={p.id}>
-        <AvatarVisual className="accountAvatar" frame={p.avatar_frame||"none"} src={p.avatar_url} fallback={(p.username||"?").slice(0,1).toUpperCase()} />
-        <h3 style={{color:p.nickname_color||'inherit'}}>{p.display_name||p.username}</h3>
-        <p>@{p.username}</p>
-        <button className="outline" onClick={()=>removeFriend(p.id)}>Удалить из друзей</button>
-      </article>)}
-    </div>}
-  </article>
+  {(()=>{
+    const row=(p:any,actions:React.ReactNode,tag?:string)=><article
+      className="playerListRow friendRow" key={p.id} role="link" tabIndex={0}
+      onClick={()=>{window.location.href="/player/"+encodeURIComponent(p.username)}}
+      onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();window.location.href="/player/"+encodeURIComponent(p.username)}}}
+    >
+      <AvatarVisual className="avatar smallAvatar" frame={p.avatar_frame||"none"} src={p.avatar_url} fallback={String(p.display_name||p.username||"?").slice(0,1).toUpperCase()} />
+      <div className="playerListIdentity">
+        <strong className={`nickname-effect-${p.nickname_effect||"none"}`} style={{color:p.nickname_color||undefined}}>{p.display_name||p.username}</strong>
+        <span>@{p.username}</span>
+      </div>
+      {tag&&<div className="playerListRole"><span>{tag}</span></div>}
+      {actions&&<div className="friendActions" onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>{actions}</div>}
+    </article>;
+    return <>
+      {friendResults.length>0&&<>
+        <h3 className="friendsGroupTitle">Результаты поиска</h3>
+        <div className="playerList">{friendResults.map((p:any)=>row(p,
+          p.friendship_status==='accepted'?null:
+          p.friendship_status==='outgoing'?null:
+          p.friendship_status==='incoming'?<button type="button" className="primary" onClick={()=>respondFriend(p.id,'accept')}>Принять заявку</button>:
+          <button type="button" className="primary" onClick={()=>sendFriendRequest(p.id)}>＋ Добавить в друзья</button>,
+          p.friendship_status==='accepted'?'✓ Уже в друзьях':p.friendship_status==='outgoing'?'Заявка отправлена':undefined
+        ))}</div>
+      </>}
+      {friendQuery.trim().length>=2&&friendResults.length===0&&!friendLoading&&<p className="muted friendsHint">Нажми «Поиск», чтобы найти игрока.</p>}
+
+      {friendData.incoming.length>0&&<>
+        <h3 className="friendsGroupTitle">Входящие заявки ({friendData.incoming.length})</h3>
+        <div className="playerList">{friendData.incoming.map((p:any)=>row(p,<>
+          <button type="button" className="primary" onClick={()=>respondFriend(p.id,'accept')}>Принять</button>
+          <button type="button" className="outline" onClick={()=>respondFriend(p.id,'reject')}>Отклонить</button>
+        </>,'Хочет дружить'))}</div>
+      </>}
+
+      {friendData.outgoing.length>0&&<>
+        <h3 className="friendsGroupTitle">Исходящие заявки ({friendData.outgoing.length})</h3>
+        <div className="playerList">{friendData.outgoing.map((p:any)=>row(p,null,'Ожидает ответа'))}</div>
+      </>}
+
+      <h3 className="friendsGroupTitle">Мои друзья ({friendData.friends.length})</h3>
+      <div className="playerList">
+        {friendData.friends.length===0&&<div className="panel playerListState">Пока нет друзей. Найди игроков через поиск и отправь им заявку.</div>}
+        {friendData.friends.map((p:any)=>row(p,<>
+          <button type="button" className="primary" onClick={()=>{setDmTarget(p.id);setTab('messages')}}>Написать</button>
+          <button type="button" className="outline" onClick={()=>removeFriend(p.id)}>Удалить из друзей</button>
+        </>,'В друзьях'))}
+      </div>
+    </>;
+  })()}
 </section>}
-{tab==='friend-requests'&&user&&<section className="section"><div className="sectionHead"><div><div className="eyebrow">HYPEGO COMMUNITY</div><h2>Заявки в <em>друзья</em></h2></div><button className="outline" onClick={loadFriends}>↻ Обновить</button></div>
+ {tab==='friend-requests'&&user&&<section className="section"><div className="sectionHead"><div><div className="eyebrow">HYPEGO COMMUNITY</div><h2>Заявки в <em>друзья</em></h2></div><button className="outline" onClick={loadFriends}>↻ Обновить</button></div>
   <article className="panel"><h3>Входящие ({friendData.incoming.length})</h3>{friendData.incoming.length===0&&<p className="muted">Новых заявок нет.</p>}
    {friendData.incoming.map((r:any)=><div className="rowBetween" key={r.id} style={{padding:'10px 0',borderBottom:'1px solid var(--line)'}}><strong>{r.display_name||r.username}</strong><span style={{display:'flex',gap:8}}><button className="primary" type="button" onClick={()=>respondFriend(r.id,'accept')}>Принять</button><button className="outline" type="button" onClick={()=>respondFriend(r.id,'reject')}>Отклонить</button></span></div>)}</article>
   <article className="panel" style={{marginTop:14}}><h3>Отправленные ({friendData.outgoing.length})</h3>{friendData.outgoing.length===0&&<p className="muted">Вы никому не отправляли заявки.</p>}
    {friendData.outgoing.map((r:any)=><p key={r.id}>{r.display_name||r.username} <small className="muted">· ожидает ответа</small></p>)}</article></section>}
-{tab==='messages'&&user&&<section className="section"><div className="sectionHead"><div><div className="eyebrow">HYPEGO COMMUNITY</div><h2>Личные <em>сообщения</em></h2></div></div><FriendMessages friends={friendData.friends} defaultOpen/></section>}
+{tab==='messages'&&user&&<section className="section"><div className="sectionHead"><div><div className="eyebrow">HYPEGO COMMUNITY</div><h2>Личные <em>сообщения</em></h2></div></div><FriendMessages friends={friendData.friends} defaultOpen initialId={dmTarget}/></section>}
 
 {tab==='news'&&<News user={user} canPublish={isPermanentOwner||roles.some(r=>['owner','curator','tech_admin'].includes(r.id))} onNotice={setNotice}/>}{tab==='forum'&&<ForumTab/>}{tab==='clans'&&<ClansTab/>}{tab==='install'&&<InstallTab/>}{tab==='rules'&&<Rules/>}{tab==='support'&&<SupportLinks/>}{tab==='groups'&&<Punishments user={user} roles={roles} onNotice={setNotice}/>}{tab==='players'&&<Players/>}{tab==='trainee'&&<TraineeApplications user={user} roles={roles} onNotice={setNotice}/ >}{tab==='my-applications'&&user&&<TraineeApplications user={user} roles={roles} onNotice={setNotice} mode="mine"/>}{tab==='admin'&&isStaff&&<div style={{maxWidth:1100,margin:'20px auto 0',padding:'0 18px'}}><NewYearAdmin/></div>}{tab==='admin'&&user&&canAccessAdmin&&<><PrivilegeManager onNotice={setNotice}/>{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<Admin roles={roles} isPermanentOwner={isPermanentOwner} onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>r.id==='curator'))&&<RulesEditor onNotice={setNotice}/ >}{(isPermanentOwner||roles.some(r=>['owner','management','curator','tech_admin'].includes(r.id)))&&<ProductEditor onNotice={setNotice}/>}</>}
 {purchaseProduct&&<div className="purchaseLayer">
