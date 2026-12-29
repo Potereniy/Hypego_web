@@ -203,3 +203,40 @@ main>footer{margin-top:auto}
 .aiChip{padding:7px 12px;border:1px solid #ff7a0044;border-radius:999px;background:#ff7a0010;color:#ffd9a8;font-size:12px}
 .aiChip:hover{background:#ff7a0026}
 .aiMsg.b{max-width:94%}
+
+/* ===== v11: страница пополнения (способ оплаты, заказ, условия) ===== */
+.billingPage{max-width:760px}
+.payForm{display:grid;gap:16px}
+.payCard{border:1px solid #ff7a0030;border-radius:18px;background:linear-gradient(145deg,#1b1510,#100c09);padding:20px;box-shadow:0 12px 32px #0004}
+.payTitle{margin:0 0 14px;font-size:17px;color:#fff3e4}
+.payAmountRow{display:flex;gap:10px}
+.payAmountRow input{flex:1;min-width:0;font-size:20px;font-weight:700;padding:13px 14px}
+.payAmountRow select{width:118px;padding:13px 10px}
+.payQuick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.payQuick button{padding:8px 14px;border:1px solid #ff7a0033;border-radius:999px;background:transparent;color:#e9d9c6;font-size:13px}
+.payQuick button.on{background:#ff7a0022;border-color:#ff7a00;color:#fff}
+.payHint{margin:10px 0 0;color:#ff9a7a;font-size:13px}
+.payMethods{display:grid;gap:12px}
+.payMethod{display:flex;align-items:center;gap:16px;width:100%;padding:14px 16px;border:1px solid #ffffff14;border-radius:16px;background:#1a130d;color:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.payMethod:hover{border-color:#ff7a0070}
+.payMethod.on{border-color:#ff8a1f;background:linear-gradient(110deg,#ff7a0024,#ff7a000a);box-shadow:0 0 0 1px #ff8a1f55}
+.payIcon{display:grid;place-items:center;flex:0 0 64px;height:64px;border-radius:16px;background:#0d0a07;border:1px solid #ffffff12}
+.payMethodText{display:grid;gap:3px;flex:1;min-width:0}
+.payMethodText strong{font-size:17px;color:#fff}
+.payMethodText small{font-size:14px;color:#b9a994}
+.payCheck{flex:0 0 24px;color:#ffad5c;font-size:22px;font-weight:800;text-align:center}
+.payTpay{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffdd2d;color:#111;font-weight:900;font-size:22px}
+.paySber{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:linear-gradient(110deg,#21a038,#8bd32d);color:#fff;font-weight:800;font-size:13px}
+.paySber i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#fff;color:#21a038;font-style:normal;font-size:10px}
+.payOrder{margin-top:16px;border:1px solid #ff7a0030;border-radius:16px;background:#150f0a;padding:16px 18px;display:grid;gap:14px}
+.payOrderRow{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.payOrderRow span{color:#a89782;font-size:16px}
+.payOrderRow strong{font-size:17px;text-align:right}
+.payOrderRow.total strong{font-size:28px;color:#fff}
+.payTerms{display:flex;align-items:center;gap:12px;font-size:15px}
+.payTerms input{width:22px;height:22px;flex:0 0 22px;accent-color:#ff7a00}
+.payTerms button{padding:0;border:0;background:none;color:#ffad5c;font:inherit;text-decoration:underline;cursor:pointer}
+.payTermsText{margin:-4px 0 0;padding:14px 18px 14px 34px;border:1px solid #ff7a0028;border-radius:14px;background:#120e0a;color:#cdbda8;font-size:13px;line-height:1.7}
+.payBtn{width:100%}
+.payMsg{margin:0;padding:12px 14px;border-radius:12px;background:#ff7a0014;border:1px solid #ff7a0040;color:#ffd9a8}
+@media(max-width:600px){.payCard{padding:16px}.payMethod{padding:12px}.payIcon{flex-basis:58px;height:58px}.payOrderRow.total strong{font-size:24px}}

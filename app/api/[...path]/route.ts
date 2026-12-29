@@ -563,7 +563,19 @@ if(key==='admin/salary'&&method==='POST'){
   return Response.json({ok:true,order,quantity,unit_amount:unitAmount,total_amount:finalAmount},{status:201});
 }
 if(key==='orders'&&method==='GET'){const u=await requireUser(),rows=await db`SELECT o.id,o.username_target,o.status,o.amount_cents,o.currency,o.created_at,o.paid_at,p.name AS product_name FROM orders o JOIN products p ON p.id=o.product_id WHERE o.user_id=${u.id} ORDER BY o.created_at DESC LIMIT 100`;return Response.json({orders:rows});}
-if(key==='billing/topup'&&method==='POST'){await requireUser();throw new HttpError(503,'Пополнение временно отключено. Платёжный провайдер и источник курса не настроены. Баланс не изменён.');}
+if(key==='billing/topup'&&method==='POST'){
+  const u=await requireUser();
+  let b:any={};try{b=await req.json()}catch{}
+  const amount=Number(b.amount_cents)/100,currency=String(b.currency||'').toUpperCase(),pm=String(b.method||'');
+  if(!['RUB','KZT','EUR'].includes(currency))throw new HttpError(400,'Неизвестная валюта');
+  if(!Number.isFinite(amount)||amount<1||amount>1000000)throw new HttpError(400,'Сумма должна быть от 1 до 1 000 000');
+  const method_=(await import('../../../lib/payment-methods')).PAY_METHODS.find(m=>m.id===pm);
+  if(!method_||!method_.currencies.includes(currency))throw new HttpError(400,'Этот способ оплаты недоступен для выбранной валюты');
+  if(b.accepted_terms!==true)throw new HttpError(400,'Примите условия оплаты');
+  const pay=await (await import('../../../lib/payments')).createPayment({userId:u.id,amount,currency,method:pm});
+  if(!pay)throw new HttpError(503,'Приём платежей пока не подключён. Деньги не списаны, баланс не изменён.');
+  return Response.json({url:pay.url});
+}
  if(key==='admin/orders'&&method==='GET'){await requirePermission('payments.manage');const rows=await db`SELECT o.*,u.username,p.name product_name FROM orders o JOIN users u ON u.id=o.user_id JOIN products p ON p.id=o.product_id ORDER BY o.created_at DESC LIMIT 200`;return Response.json({orders:rows});}
 
  if(key==='punishments'&&method==='GET'){

@@ -19,6 +19,7 @@ import TraineeApplications from './trainee-applications';
 import GlobalChat from '../components/GlobalChat';
 import { EmojiGifTools } from '../components/EmojiGifTools';
 import GameProfileForm from '../components/GameProfileForm';
+import BillingTab from '../components/BillingTab';
 import MessageBody from '../components/MessageBody';
 type User={
   is_project_owner?:boolean;
@@ -639,7 +640,7 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
 </div>
 </section>}
 {tab==='shop'&&user&&(store!=='staff'||canAccessStaffShop)&&<section className="section"><div className="sectionHead"><div><div className="eyebrow">HYPEGO STORE</div><h2>Магазин <em>{store==='staff'?'персонала':'проекта'}</em></h2></div><div className="switch"><button className={store==='main'?'selected':''} onClick={()=>setStore('main')}>Основной</button>{canAccessStaffShop&&<button className={store==='staff'?'selected':''} onClick={()=>setStore('staff')}>Персонал</button>}</div></div><div className="notice subtle">Цены и наличие задаются владельцем в админ-панели. Покупка списывает средства с внутреннего баланса. Автоматическая выдача на сервер требует настроенной интеграции.</div><ShopForm products={products} store={store} username={user?.username||''} priceLabel={productPriceLabel} isCase={isCaseProduct} onNotice={setNotice}/></section>}
-{tab==='billing'&&user&&<section className="panel authPanel"><div className="eyebrow">ACCOUNT BALANCE</div><h2>Пополнение баланса</h2><p className="muted">Доступные валюты интерфейса: KZT, RUB и EUR. Платёжная обработка должна быть подключена к реальному провайдеру.</p><form className="form" onSubmit={async e=>{e.preventDefault();try{await api('billing/topup',{method:'POST',body:JSON.stringify({amount_cents:Math.round(Number(amount)*100),currency})});}catch(err:any){setNotice(err.message)}}}><label>Сумма<input type="number" min="1" max="1000000" step="1" value={amount} onChange={e=>setAmount(e.target.value)}/></label><label>Валюта<select value={currency} onChange={e=>setCurrency(e.target.value)}><option>KZT</option><option>RUB</option><option>EUR</option></select></label><button className="primary big">Перейти к оплате</button></form><p className="tiny">Номер карты, CVV и платёжные данные сайт не принимает и не хранит. Пополнение недоступно, пока администратор не подключит провайдера и проверенный webhook.</p></section>}
+{tab==='billing'&&user&&<BillingTab/>}
 
 {tab==='friends'&&user&&<section className="section friendsPage">
   <div className="sectionHead">
