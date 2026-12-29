@@ -75,7 +75,7 @@ function AvatarVisual({
 
 export default function Home(){const [user,setUser]=useState<User|null>(null),[roles,setRoles]=useState<any[]>([]),[privileges,setPrivileges]=useState<any[]>([]),[products,setProducts]=useState<Product[]>([]),[tab,setTab]=useState('home'),[profileSection,setProfileSection]=useState('overview'),[openNav,setOpenNav]=useState(''),[store,setStore]=useState('main'),[routeReady,setRouteReady]=useState(false),[login,setLogin]=useState(''),[password,setPassword]=useState(''),[email,setEmail]=useState(''),[mode,setMode]=useState('login'),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[purchaseProduct,setPurchaseProduct]=useState<Product|null>(null),[purchaseNickname,setPurchaseNickname]=useState(''),[purchaseQuantity,setPurchaseQuantity]=useState('1'),[display,setDisplay]=useState(''),[bio,setBio]=useState(''),[color,setColor]=useState('#ff6a00'),[nicknameEffect,setNicknameEffect]=useState('none'),[avatarFrame,setAvatarFrame]=useState('none'),[vkUrl,setVkUrl]=useState(''),[telegramUsername,setTelegramUsername]=useState(''),[target,setTarget]=useState(''),[currency,setCurrency]=useState('KZT'),[amount,setAmount]=useState('1000'),[challengeId,setChallengeId]=useState(''),[loginCode,setLoginCode]=useState(''),[forgotMode,setForgotMode]=useState(false),[forgotEmail,setForgotEmail]=useState('');
 
-async function load(){try{const j=await api('me');setUser(j.user);setRoles(j.roles||[]);setPrivileges(j.privileges||[]);setDisplay(j.user.display_name||j.user.username);setBio(j.user.bio||'');setColor(j.user.nickname_color||'#a78bfa');setNicknameEffect(j.user.nickname_effect||'none');setAvatarFrame(j.user.avatar_frame||'none');setVkUrl(j.user.vk_url||'');setTelegramUsername(j.user.telegram_username||'');return j.user as User;}catch{setUser(null);setRoles([]);setPrivileges([]);return null;}}
+async function load(){try{const j=await api('me');setUser(j.user);setRoles(j.roles||[]);setPrivileges(j.privileges||[]);setDisplay(j.user.display_name||j.user.username);setBio(j.user.bio||'');setColor(j.user.nickname_color||'#ffb25a');setNicknameEffect(j.user.nickname_effect||'none');setAvatarFrame(j.user.avatar_frame||'none');setVkUrl(j.user.vk_url||'');setTelegramUsername(j.user.telegram_username||'');return j.user as User;}catch{setUser(null);setRoles([]);setPrivileges([]);return null;}}
 async function loadProducts(s=store){try{const j=await api('products?store='+s);setProducts(j.products||[])}catch(e:any){setNotice(e.message)}}
 const routeKeyRef=useRef('home|overview|main'),skipRoutePushRef=useRef(false);
 useEffect(()=>{
@@ -409,7 +409,7 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
     onClick={()=>{
       setDisplay(user.display_name||user.username);
       setBio(user.bio||'');
-      setColor(user.nickname_color||'#a78bfa');setNicknameEffect(user.nickname_effect||'none');setAvatarFrame(user.avatar_frame||'none');
+      setColor(user.nickname_color||'#ffb25a');setNicknameEffect(user.nickname_effect||'none');setAvatarFrame(user.avatar_frame||'none');
       setVkUrl(user.vk_url||'');
       setTelegramUsername(user.telegram_username||'');
       setTab('profile-settings');
@@ -567,7 +567,6 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
 {tab==='profile-settings'&&user&&<section className="section profileSettingsPage">
 <div className="settingsPageHeading"><div><div className="eyebrow">HYPEGO ACCOUNT / SETTINGS</div><h2>Настройки <em>профиля</em></h2><p className="muted">Настрой внешний вид своей страницы игрока.</p></div><button type="button" className="outline" onClick={()=>setTab('profile')}>← Назад в профиль</button></div>
 <div className="profileSettingsGrid">
-<GameProfileForm/>
 <form className="panel form profileSettingsCard" onSubmit={saveProfile}><div className="profileCardHeading"><div><div className="eyebrow">PERSONAL DATA</div><h3>Личная информация</h3></div><span className="profileCardIcon">◈</span></div>
 <label>Отображаемое имя<input value={display} onChange={e=>setDisplay(e.target.value)} maxLength={40} placeholder={user.username}/></label>
 <label>О себе<textarea value={bio} onChange={e=>setBio(e.target.value)} maxLength={500} placeholder="Расскажи немного о себе..."/></label>
@@ -626,6 +625,7 @@ return <main><header className="top"><a className="brand" href="#" onClick={()=>
 <div className="profilePreview"><AvatarVisual className="accountAvatar" frame={avatarFrame} src={user.avatar_url} fallback={(user.username||"H").slice(0,1).toUpperCase()} /><div><small>ПРЕДПРОСМОТР НИКА</small><strong className={`nickname-effect-${nicknameEffect}`} style={{color}}>{display||user.username}</strong><span>@{user.username}</span></div></div>
 <button className="primary big" disabled={busy}>{busy?'Сохраняем…':'Сохранить изменения'}</button>
 </form>
+<GameProfileForm/>
 <div className="profileSettingsSide">
 <div className="panel form profileSettingsCard"><div className="profileCardHeading"><div><div className="eyebrow">VISUAL IDENTITY</div><h3>Оформление</h3></div><span className="profileCardIcon">✧</span></div>
 <label>Аватарка<input type="file" accept="image/*" onChange={e=>upload('avatar',e.target.files?.[0])}/></label>

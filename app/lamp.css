@@ -240,3 +240,9 @@ main>footer{margin-top:auto}
 .payBtn{width:100%}
 .payMsg{margin:0;padding:12px 14px;border-radius:12px;background:#ff7a0014;border:1px solid #ff7a0040;color:#ffd9a8}
 @media(max-width:600px){.payCard{padding:16px}.payMethod{padding:12px}.payIcon{flex-basis:58px;height:58px}.payOrderRow.total strong{font-size:24px}}
+
+/* ===== v12: настройки профиля — колонки без пустот ===== */
+@media(min-width:851px){
+ .profileSettingsGrid{display:block!important;column-count:2;column-gap:18px}
+ .profileSettingsGrid>*{break-inside:avoid;margin:0 0 18px!important;width:100%;box-sizing:border-box}
+}
