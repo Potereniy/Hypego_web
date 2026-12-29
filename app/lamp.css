@@ -246,3 +246,30 @@ main>footer{margin-top:auto}
  .profileSettingsGrid{display:block!important;column-count:2;column-gap:18px}
  .profileSettingsGrid>*{break-inside:avoid;margin:0 0 18px!important;width:100%;box-sizing:border-box}
 }
+
+/* ===== v13: админ — баланс игрока ===== */
+.adminBal{max-width:1100px;margin:20px auto 0;display:grid;gap:12px}
+.adminBalList{display:grid;gap:8px}
+.adminBalRow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid #ff7a0028;border-radius:12px;background:#1a130d;color:inherit;text-align:left}
+.adminBalRow:hover{border-color:#ff7a00a0}
+.adminBalRow span{color:#a89782;font-size:13px;flex:1}
+.adminBalRow b{color:#ffb25a}
+.adminBalHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.adminBalHead span{color:#a89782}
+.adminBalCur{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid #ff7a0030;border-radius:14px;background:#150f0a}
+.adminBalCur span{color:#a89782}
+.adminBalCur strong{font-size:26px;color:#fff}
+.adminBalModes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.adminBalModes button{display:grid;gap:3px;padding:12px;border:1px solid #ffffff14;border-radius:12px;background:#1a130d;color:inherit;text-align:left}
+.adminBalModes button.on{border-color:#ff8a1f;background:#ff7a0020}
+.adminBalModes small{color:#a89782;font-size:12px}
+.adminBalPreview{padding:12px 14px;border-radius:12px;background:#ff7a0014;border:1px solid #ff7a0040;color:#ffd9a8}
+.adminBalPreview.bad{background:#ff4d4d18;border-color:#ff4d4d55;color:#ff9a9a}
+.adminBalConfirm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid #ff7a0050;border-radius:12px;background:#1b1109}
+.adminBalConfirm span{flex:1 1 220px}
+.adminBalH{margin:10px 0 0;font-size:15px}
+.adminBalHistory{display:grid;gap:8px}
+.adminBalHist{padding:12px 14px;border:1px solid #ffffff12;border-radius:12px;background:#140f0b}
+.adminBalHist small{display:block;color:#a89782;margin-top:2px}
+.adminBalHist p{margin:8px 0 0;color:#e3d6c6;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.adminBalModes{grid-template-columns:1fr}}
