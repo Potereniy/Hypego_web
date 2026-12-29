@@ -1,0 +1,539 @@
+/* автогенерация: перекраска оранжевой темы в тёмно-синюю с золотом */
+html[data-skin="shop"]{--accent:#fca927!important;--accent2:#fdcb6d!important}
+html[data-skin="shop"] .brandMark{background:linear-gradient(135deg,#fca927,#fdcb6d)!important}
+html[data-skin="shop"] .top nav button:hover,html[data-skin="shop"] .outline:hover{border-color:#517eb8!important;background:#fca92714!important}
+html[data-skin="shop"] .primary{background:linear-gradient(110deg,#fca927,#fca927)!important;box-shadow:0 6px 24px #fca92733!important}
+html[data-skin="shop"] .heroArt:before{background:radial-gradient(circle,#fca92733,transparent 68%)!important}
+html[data-skin="shop"] .ring{border:1px solid #517eb84c!important}
+html[data-skin="shop"] .ring2{border-color:#7599c73e!important}
+html[data-skin="shop"] .cube{color:#fdd99b!important;text-shadow:0 0 30px #fca927!important;border:1px solid #7599c7b3!important;background:linear-gradient(145deg,#fca92728,#fdcb6d14)!important;box-shadow:inset 0 0 60px #fca92720,0 0 100px #fca92722!important}
+html[data-skin="shop"] .notice{border:1px solid #517eb888!important;background:#fca92712!important;color:#fdd99b!important}
+html[data-skin="shop"] .avatar{border:3px solid #7599c7!important}
+html[data-skin="shop"] .balance{background:#fca9270c!important;border:1px solid #517eb866!important}
+html[data-skin="shop"] .switch button.selected{background:#fca927!important}
+html[data-skin="shop"] .productIcon{background:#fca92718!important;border:1px solid #517eb880!important}
+html[data-skin="shop"] .playerFilterButton.active{background:#fca92712!important}
+html[data-skin="shop"] .playerFilterMenu{box-shadow:0 18px 50px #03040799!important}
+html[data-skin="shop"] .playerFilterMenu button:hover,html[data-skin="shop"] .playerFilterMenu button.selected{background:#fca92712!important;border-color:#517eb854!important}
+html[data-skin="shop"] .playerListRow:hover,html[data-skin="shop"] .playerListRow:focus{border-color:#517eb8b3!important}
+html[data-skin="shop"] .userRow.active{background:#fca92712!important}
+html[data-skin="shop"] .accountAvatar,html[data-skin="shop"] .drawerAvatar{background:linear-gradient(135deg,#fca927,#fdcb6d)!important}
+html[data-skin="shop"] .profileDrawer{border-left:1px solid #517eb888!important;box-shadow:-20px 0 80px #03040788!important}
+html[data-skin="shop"] .drawerBalance{background:linear-gradient(135deg,#fca92712,#fdcb6d08)!important;border:1px solid #517eb854!important}
+html[data-skin="shop"] .drawerLinks>button:hover{background:#fca92712!important;border-color:#517eb854!important}
+html[data-skin="shop"] .serverStatusCard{border:1px solid rgba(81,126,184,0.61)!important;background:linear-gradient(135deg, rgba(16,24,38,.97), rgba(10,15,24,.98))!important;box-shadow:0 18px 60px rgba(3,4,7,.3), inset 0 1px 0 rgba(252,176,39,.06)!important}
+html[data-skin="shop"] .serverStatusIcon{background:linear-gradient(135deg,#fcb427,#fca727)!important}
+html[data-skin="shop"] .statusChecking,html[data-skin="shop"] .statusUnknown{color:#fdc968!important;background:rgba(252,176,39,.09)!important}
+html[data-skin="shop"] .serverPlayerList span{border:1px solid rgba(81,126,184,0.32)!important;background:rgba(252,169,39,.07)!important}
+html[data-skin="shop"] .profileBannerModern{background-image:radial-gradient(ellipse at 80% 20%,#fca92733,transparent 48%),linear-gradient(120deg,#17152b,#101522)!important;box-shadow:0 18px 55px #03040733!important}
+html[data-skin="shop"] .profileBannerModern .avatar{border:2px solid #7599c7!important;box-shadow:0 0 35px #fca92744!important;background:linear-gradient(135deg,#fca927,#24203b)!important}
+html[data-skin="shop"] .profileEditButton{border:1px solid #517eb888!important}
+html[data-skin="shop"] .profileEditButton:hover{background:#fca92722!important;border-color:#517eb8!important}
+html[data-skin="shop"] .profileBadges span,html[data-skin="shop"] .profileRoleList>span{background:#fca92712!important;border:1px solid #517eb888!important}
+html[data-skin="shop"] .profileContentGrid>.panel,html[data-skin="shop"] .profileSettingsCard{border-color:#517eb833!important;box-shadow:0 12px 32px #03040722!important}
+html[data-skin="shop"] .profileCardIcon{border:1px solid #517eb854!important;background:#fca92712!important}
+html[data-skin="shop"] .profilePreview{border:1px solid #517eb854!important}
+html[data-skin="shop"] .profileSettingsTip{border:1px solid #7599c73c!important;background:#fdcb6d08!important}
+html[data-skin="shop"] .publicProfileBanner{border:1px solid #517eb854!important;background-image:radial-gradient(ellipse at 85% 15%,#fca92733,transparent 45%),linear-gradient(120deg,#1b1831,#101522)!important;box-shadow:0 20px 60px #03040733!important}
+html[data-skin="shop"] .publicProfileAvatar{border:2px solid #7599c7!important;background:linear-gradient(135deg,#fca927,#24203b)!important;box-shadow:0 0 35px #fca92744!important}
+html[data-skin="shop"] .publicProfileCard{border:1px solid #517eb836!important;box-shadow:0 12px 32px #03040722!important}
+html[data-skin="shop"] .publicProfileIcon,html[data-skin="shop"] .publicProfilePostCount{border:1px solid #517eb854!important;background:#fca92712!important;color:#fdd99b!important}
+html[data-skin="shop"] .publicProfileLinks a:hover{border-color:#517eb8cc!important;background:#fca9270c!important}
+html[data-skin="shop"] .publicProfileLoginHint{border:1px solid #517eb84c!important;background:#fca9270c!important}
+html[data-skin="shop"] .publicProfileEmptyWall>span{color:#fca927!important}
+html[data-skin="shop"] .publicProfilePostAvatar{border:1px solid #517eb880!important}
+html[data-skin="shop"] .resetNotice{color:#fdd99b!important}
+html[data-skin="shop"] .headerHpBalance strong{color:#fdd99b!important}
+html[data-skin="shop"] .profileMusic{border:1px solid #517eb854!important;background:radial-gradient(ellipse at 5% 0%,#fca92722,transparent 42%),linear-gradient(145deg,#171a2b,#0d111c)!important;box-shadow:0 16px 45px #03040733!important}
+html[data-skin="shop"] .profileMusicEyebrow{color:#fca927!important}
+html[data-skin="shop"] .profileVinyl{background:repeating-radial-gradient(circle,#23314a 0 2px,#0f1726 3px 5px,#263550 6px 7px)!important;box-shadow:0 0 0 7px #0a0c13,0 0 0 8px #fca92770,0 12px 35px #03040788!important}
+html[data-skin="shop"] .profileVinylGrooves{border:4px solid #0f1726!important;background:linear-gradient(135deg,#fca927,#4c1d95)!important}
+html[data-skin="shop"] .profileMusicControls button{color:#fdd99b!important}
+html[data-skin="shop"] .profileMusicControls .profileMusicPlay{background:#fca927!important;box-shadow:0 0 22px #fca92744!important}
+html[data-skin="shop"] .profileMusic input[type=range]{accent-color:#fca927!important}
+html[data-skin="shop"] .profileMusicTrack.active{border-color:#517eb8bb!important;background:#fca92713!important}
+html[data-skin="shop"] .profileMusicTrackNumber{color:#fca927!important}
+html[data-skin="shop"] .profileMusicTrackAction{color:#fca927!important}
+html[data-skin="shop"] .profileMusicManagerItem>span{color:#fca927!important}
+html[data-skin="shop"] .profileMusicEmbed{border:1px solid #517eb854!important}
+html[data-skin="shop"] .profileMusicExternal{border:1px solid #517eb854!important}
+html[data-skin="shop"] .profileMusicExternal a,html[data-skin="shop"] .profileMusicError a{color:#fdd99b!important}
+html[data-skin="shop"] .profileMusic{border:1px solid #517eb86e!important;background:radial-gradient(ellipse at 15% 10%, #fca92726, transparent 45%),
+    linear-gradient(145deg, #171a2b, #090c14 80%)!important;box-shadow:0 18px 55px #03040755!important}
+html[data-skin="shop"] .profileVinyl{background:repeating-radial-gradient(
+      circle,
+      #25344e 0 2px,
+      #111929 3px 5px,
+      #1e2b40 6px 7px
+    )!important;box-shadow:0 0 0 7px #080a10,
+    0 0 0 8px #fca92770,
+    0 0 35px #fca92725,
+    0 15px 35px #03040788!important}
+html[data-skin="shop"] .profileVinylGrooves{border:4px solid #0f1726!important;box-shadow:0 0 0 2px #fdd99b55!important}
+html[data-skin="shop"] .profileMusicControls button:hover{background:#fca92720!important}
+html[data-skin="shop"] .profileMusicControls .profileMusicPlay{background:#fdd99b!important;box-shadow:0 0 25px #fca92755!important}
+html[data-skin="shop"] .profileMusic input[type="range"]{accent-color:#fdd99b!important}
+html[data-skin="shop"] .profileMusicTrack:hover,html[data-skin="shop"] .profileMusicTrack.active{border-color:#517eb8d4!important;background:#fca92712!important}
+html[data-skin="shop"] .profileMusicYouTubeCard{border:1px solid #517eb854!important}
+html[data-skin="shop"] .profileMusicYouTubeIcon{background:#fca92718!important;color:#fdd99b!important}
+html[data-skin="shop"] .profileMusicYouTubeCard a{color:#fdd99b!important}
+html[data-skin="shop"] .profileTabs{border:1px solid #517eb84c!important;box-shadow:0 8px 26px #03040733!important}
+html[data-skin="shop"] .profileTabs button:hover{border-color:#517eb854!important;background:#fca92712!important}
+html[data-skin="shop"] .profileTabs button.selected{border-color:#517eb8a1!important;background:linear-gradient(135deg, #fca9272b, #fca92714)!important;box-shadow:inset 0 0 18px #fca9270b!important}
+html[data-skin="shop"] .nickname-effect-gradient{background:linear-gradient(90deg, #fdd99b, #fdcb6d, #f0abfc)!important}
+html[data-skin="shop"]{--bg:#06090e!important;--panel:#0a0f18!important;--panel2:#0e1522!important;--line:#202e45!important;--accent:#fcad27!important;--accent2:#fcc054!important}
+html[data-skin="shop"] .brandWord{filter:drop-shadow(0 0 12px #fcad2740)!important}
+html[data-skin="shop"] .brandHype{color:#fcad27!important}
+html[data-skin="shop"] .top{background:#06090ee8!important;border-bottom-color:#517eb84c!important}
+html[data-skin="shop"] .top nav button:hover,html[data-skin="shop"] .outline:hover{border-color:#517eb8!important;background:#fcad2714!important}
+html[data-skin="shop"] .primary{background:linear-gradient(110deg, #fcb027, #fca627)!important;color:#06090e!important;box-shadow:0 6px 28px #fca92738!important}
+html[data-skin="shop"] .hero{border-bottom:1px solid #517eb859!important;background:linear-gradient(
+      90deg,
+      rgba(3,4,7,.94) 0%,
+      rgba(3,4,7,.76) 32%,
+      rgba(3,4,7,.42) 65%,
+      rgba(3,4,7,.72) 100%
+    ),
+    url('/hypego-home-bg.jpg')!important}
+html[data-skin="shop"] .hero::before{background:linear-gradient(180deg, #03040766 0%, transparent 35%, #030407b8 100%),
+    radial-gradient(circle at 70% 45%, #fca9271c, transparent 42%)!important}
+html[data-skin="shop"] .hero .eyebrow{color:#fcc054!important}
+html[data-skin="shop"] .hero h1{text-shadow:0 8px 35px #030407aa!important}
+html[data-skin="shop"] .hero h1 em,html[data-skin="shop"] h2 em{color:#fcad27!important}
+html[data-skin="shop"] .hero p{text-shadow:0 2px 10px #030407!important}
+html[data-skin="shop"] .serverAddress{background:#070b12e8!important;border-color:#517eb866!important;box-shadow:0 10px 35px #03040766!important}
+html[data-skin="shop"] .serverAddress button:hover{background:#fcad2720!important;color:#fcc054!important}
+html[data-skin="shop"] .stats{background:#070b12!important;border-bottom-color:#517eb840!important}
+html[data-skin="shop"] .stats div{border-right-color:#202e45!important}
+html[data-skin="shop"] .stats strong{color:#fcad27!important}
+html[data-skin="shop"] .feature,html[data-skin="shop"] .product,html[data-skin="shop"] .panel,html[data-skin="shop"] .rule,html[data-skin="shop"] .player{background:linear-gradient(145deg, #0e1522, #080c13)!important;border-color:#202e45!important}
+html[data-skin="shop"] .feature:hover,html[data-skin="shop"] .product:hover,html[data-skin="shop"] .player:hover{border-color:#517eb8a3!important;box-shadow:0 12px 35px #03040766,
+    0 0 25px #fcad270d!important}
+html[data-skin="shop"] .feature > span,html[data-skin="shop"] .productIcon{color:#fcad27!important}
+html[data-skin="shop"] .feature button,html[data-skin="shop"] .textButton{color:#fcc054!important}
+html[data-skin="shop"] .form input:focus,html[data-skin="shop"] .form textarea:focus,html[data-skin="shop"] .form select:focus,html[data-skin="shop"] .searchLine input:focus{border-color:#517eb8!important}
+html[data-skin="shop"] .notice{border-color:#517eb888!important;background:#fcad2712!important;color:#fdda9b!important}
+html[data-skin="shop"] .pulse,html[data-skin="shop"] .serverDot{background:#fcad27!important;box-shadow:0 0 12px #fcad27!important}
+html[data-skin="shop"] .socialLinks a{border:1px solid #517eb888!important;background:#fca9270c!important}
+html[data-skin="shop"] .socialLinks a:hover{background:#fca92720!important;border-color:#517eb8!important}
+html[data-skin="shop"] .siteNav .navDropdown{border:1px solid #517eb899!important;box-shadow:0 18px 42px #030407bb!important}
+html[data-skin="shop"] .siteNav .navDropdown button:hover{background:#fcad2718!important;border-color:#517eb888!important}
+html[data-skin="shop"] .profileTabs button.selected{border-color:#517eb8!important;background:#fcad2718!important}
+html[data-skin="shop"] .supportTicket.active{background:#fca92712!important}
+html[data-skin="shop"] .supportMessage.mine{background:#fca92712!important;border-color:#517eb888!important}
+html[data-skin="shop"] .purchaseDrawer{box-shadow:-18px 0 60px rgba(3,4,7,.28)!important}
+html[data-skin="shop"] .purchaseProduct{background:rgba(252,169,39,.06)!important}
+html[data-skin="shop"] .globalChatAvatar{border:1px solid #517eb888!important;background:#fca92718!important;color:#fdd99b!important}
+html[data-skin="shop"] .socialLinks a{border-color:#517eb888!important;color:#fdd590!important;background:#fcad270d!important}
+html[data-skin="shop"] .socialLinks a:hover{background:#fcad2722!important;border-color:#517eb8!important}
+html[data-skin="shop"] .profileMusic{border-color:#517eb86e!important;background:radial-gradient(ellipse at 15% 10%,#fcad271c,transparent 45%),
+    linear-gradient(145deg,#111a2a,#0d1420)!important;color:#f0f2f3!important}
+html[data-skin="shop"] .profileMusicEyebrow,html[data-skin="shop"] .profileMusicCount,html[data-skin="shop"] .profileMusicManagerItem>span{color:#fdc568!important}
+html[data-skin="shop"] .profileVinyl{box-shadow:0 0 0 7px #0a0c13,
+    0 0 0 8px #fcad2770,
+    0 12px 35px #03040788,
+    0 0 30px #fcad2715!important}
+html[data-skin="shop"] .profileVinylGrooves{background:linear-gradient(135deg,#fdc568,#d98503)!important;box-shadow:0 0 0 2px #fdd59055!important}
+html[data-skin="shop"] .profileMusicControls button{color:#eaecef!important}
+html[data-skin="shop"] .profileMusicControls button:hover{border-color:#517eb8cc!important;background:#fcad271c!important}
+html[data-skin="shop"] .profileMusicControls .profileMusicPlay{background:#fcad27!important;color:#0e1522!important;box-shadow:0 0 22px #fcad2738!important}
+html[data-skin="shop"] .profileMusicControls .profileMusicPlay:hover{background:#fcbf54!important;box-shadow:0 0 25px #fcad2755!important}
+html[data-skin="shop"] .profileMusic input[type="range"]{accent-color:#fcad27!important}
+html[data-skin="shop"] .profileMusicTrack{color:#ebecee!important}
+html[data-skin="shop"] .profileMusicTrack:hover,html[data-skin="shop"] .profileMusicTrack.active{border-color:#517eb8d4!important;background:#fcad2714!important}
+html[data-skin="shop"] .profileMusicTrackNumber,html[data-skin="shop"] .profileMusicTrackAction{color:#fdc568!important}
+html[data-skin="shop"] .profileMusicEmbed,html[data-skin="shop"] .profileMusicExternal{border-color:#517eb86e!important}
+html[data-skin="shop"] .profileMusicExternal a,html[data-skin="shop"] .profileMusicError a{color:#fdd082!important}
+html[data-skin="shop"] .profileMusicYouTubeCard{border-color:#517eb86e!important}
+html[data-skin="shop"] .profileMusicYouTubeIcon{background:#fcad2718!important}
+html[data-skin="shop"] .profileMusic button:focus-visible,html[data-skin="shop"] .socialLinks a:focus-visible{outline:2px solid #7599c7!important}
+html[data-skin="shop"] .profileWallForm{border:1px solid #517eb859!important;background:linear-gradient(145deg, #111a2a, #0e1522)!important}
+html[data-skin="shop"] .profileWallForm textarea{border:1px solid #25344f!important;background:#0b121c!important;color:#f0f2f3!important}
+html[data-skin="shop"] .profileWallForm textarea:focus{border-color:#517eb8!important;box-shadow:0 0 0 3px #fcad271c!important}
+html[data-skin="shop"] .profileWallForm button,html[data-skin="shop"] .profileWallForm .primary{background:linear-gradient(110deg, #fcad27, #fdc25b)!important;color:#0d1421!important}
+html[data-skin="shop"] .profileWallPosts{background:linear-gradient(145deg, #0f1624, #0e1522)!important}
+html[data-skin="shop"] .profileWallPost:hover{background:#fcad2708!important}
+html[data-skin="shop"] .profileWallPostAvatar,html[data-skin="shop"] .publicProfilePostAvatar{border:1px solid #517eb8a3!important;background:linear-gradient(145deg, #1c283c, #0e1623)!important;color:#fdd082!important;box-shadow:0 0 18px #fcad270c!important}
+html[data-skin="shop"] .profileWallPostContent{color:#e2e4e6!important}
+html[data-skin="shop"] .profileWallPostContent p{color:#d7d9dc!important}
+html[data-skin="shop"] .profileWallPostContent small{color:#94979c!important}
+html[data-skin="shop"] .profileWallPost a{color:#fdd082!important}
+html[data-skin="shop"] .profileWallPost button:hover{color:#fdc25b!important}
+html[data-skin="shop"] .publicProfileEmptyWall{border-color:#517eb866!important;background:#fcad2706!important}
+html[data-skin="shop"] .publicProfileEmptyWall > span{color:#fcb741!important;text-shadow:0 0 22px #fcad2735!important}
+html[data-skin="shop"] .publicProfileEmptyWall strong{color:#eceef1!important}
+html[data-skin="shop"] .publicProfileEmptyWall p{color:#929499!important}
+html[data-skin="shop"] .rule{border:1px solid #517eb849!important;background:radial-gradient(ellipse at 0% 0%, #fcad270d, transparent 58%),
+linear-gradient(145deg, #121b2b, #0e1623)!important;box-shadow:0 10px 28px #03040733!important}
+html[data-skin="shop"] .rule:hover{border-color:#517eb8bb!important;background:radial-gradient(ellipse at 0% 0%, #fcad2718, transparent 58%),
+linear-gradient(145deg, #131c2d, #0e1623)!important}
+html[data-skin="shop"] .rule h3{color:#fdd082!important}
+html[data-skin="shop"] .rule p{color:#a9acb0!important}
+html[data-skin="shop"] .profileWallForm button:focus-visible,html[data-skin="shop"] .profileWallForm textarea:focus-visible,html[data-skin="shop"] .profileWallPost button:focus-visible{outline:2px solid #7599c7!important}
+html[data-skin="shop"]{--hypego-orange:#fcad27!important;--hypego-orange-light:#fdd082!important}
+html[data-skin="shop"] .publicProfilePostForm textarea:focus{box-shadow:0 0 0 3px #fcad271c!important}
+html[data-skin="shop"] .publicProfilePostForm button.primary{box-shadow:0 5px 18px #fcad271c!important}
+html[data-skin="shop"] .publicProfileNotice{border:1px solid #517eb859!important;background:#fcad270c!important}
+html[data-skin="shop"] .publicProfilePostAvatar{box-shadow:0 0 18px #fcad270c!important}
+html[data-skin="shop"] .publicProfileEmptyWall > span{text-shadow:0 0 22px #fcad2735!important}
+html[data-skin="shop"] .rule{box-shadow:0 10px 28px #03040733!important}
+html[data-skin="shop"] .rule > button > span:first-child > span{border:1px solid #517eb859!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form label{color:#d2d5da!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form input:focus,html[data-skin="shop"] .section:has(> h2 em) .panel.form textarea:focus{box-shadow:0 0 0 3px #fcad271c!important}
+html[data-skin="shop"] .publicProfilePostForm button:focus-visible,html[data-skin="shop"] .publicProfilePostForm textarea:focus-visible,html[data-skin="shop"] .rule button:focus-visible{outline:2px solid #7599c7!important}
+html[data-skin="shop"]{--accent:#fcac27!important;--accent2:#fdcb6d!important}
+html[data-skin="shop"] .globalChatMessageModeration button{border:1px solid #517eb888!important;background:#0f1725!important;color:#fdd99b!important}
+html[data-skin="shop"] .globalChatMessageModeration button:first-child{border-color:#7599c77b!important;background:#fcaf480d!important}
+html[data-skin="shop"] .globalChatMessageModeration button:last-child{border-color:#517eb888!important;background:#fcac2712!important;color:#fdcb6d!important}
+html[data-skin="shop"] .globalChatMessageModeration button:hover:not(:disabled){background:#fcac2722!important;border-color:#517eb8!important}
+html[data-skin="shop"] .globalChatModerationBar{border:1px solid #517eb888!important;background:linear-gradient(110deg, #fcac2714, #0f1624 75%)!important;box-shadow:inset 3px 0 0 #fcac27!important}
+html[data-skin="shop"] .globalChatModerationBar > span{color:#fdcb6d!important}
+html[data-skin="shop"] .globalChatModerationBar button{border:1px solid #517eb8a3!important;background:#0f1725!important;color:#fdda9b!important}
+html[data-skin="shop"] .globalChatModerationBar button:hover:not(:disabled){background:#fcac2722!important;border-color:#517eb8!important}
+html[data-skin="shop"] .traineeApplicationFilters button{border:1px solid #24334c!important;background:#0f1624!important}
+html[data-skin="shop"] .traineeApplicationFilters button:hover,html[data-skin="shop"] .traineeApplicationFilters button.active{border-color:#517eb8!important;background:#fcac2718!important;color:#fdcb6d!important}
+html[data-skin="shop"] .traineeApplicationRow{border:1px solid #202d43!important;background:#0f1624!important}
+html[data-skin="shop"] .traineeApplicationRow:hover{border-color:#517eb8a3!important;background:linear-gradient(100deg, #fcac2712, #0f1624 65%)!important}
+html[data-skin="shop"] .traineeApplicationAvatar{border:1px solid #517eb888!important;background:linear-gradient(145deg, #131c2d, #0f1624)!important;color:#fdcb6d!important}
+html[data-skin="shop"] .traineeApplicationIdentity small{color:#fdcb6d!important}
+html[data-skin="shop"] .traineeApplicationStatus{border:1px solid #283855!important;background:#161f2f!important}
+html[data-skin="shop"] .traineeApplicationStatus.status-pending{border-color:#517eb888!important;background:#fcac2712!important;color:#fdcb6d!important}
+html[data-skin="shop"] .traineeApplicationRow:hover .traineeApplicationArrow{color:#fcac27!important}
+html[data-skin="shop"] .traineeApplicationOverlay{background:#030407aa!important}
+html[data-skin="shop"] .traineeApplicationModal{border:1px solid #517eb888!important;box-shadow:0 24px 80px #03040788!important}
+html[data-skin="shop"] .traineeApplicationProfile small{color:#fdcb6d!important}
+html[data-skin="shop"] .traineeApplicationModalStatus{border-top:1px solid #202d43!important}
+html[data-skin="shop"] .traineeApplicationDetails > div{border:1px solid #202d43!important;background:#0d1421!important}
+html[data-skin="shop"] .traineeApplicationDetails span{color:#fdcb6d!important}
+html[data-skin="shop"] .traineeChat{border-top:1px solid #23314a!important}
+html[data-skin="shop"] .traineeChatMessages{border:1px solid #23314a!important;background:#0b111a!important}
+html[data-skin="shop"] .traineeChatMessage{border:1px solid #283955!important;background:#121b2b!important}
+html[data-skin="shop"] .traineeChatMessage.mine{border-color:#517eb888!important;background:#fcac2712!important}
+html[data-skin="shop"] .traineeChatMessageHeader strong{color:#fdcb6d!important}
+html[data-skin="shop"] .traineeDecisionActions{border-top:1px solid #23314a!important}
+html[data-skin="shop"] .emojiGifUrlRow input{border:1px solid var(--line, #25344f)!important;background:#0b121c!important}
+html[data-skin="shop"] .emojiGifGrid{border:1px solid #517eb859!important;background:#0f1725!important}
+html[data-skin="shop"] .emojiGifGrid button:hover{background:#fcad2725!important}
+html[data-skin="shop"] .avatar[class*="avatar-frame-"]::before,html[data-skin="shop"] .accountAvatar[class*="avatar-frame-"]::before{border:2px solid var(--armor, #517eb8)!important;box-shadow:0 0 5px var(--armor, #fca927),
+    0 0 13px color-mix(in srgb, var(--armor, #fca927) 60%, transparent),
+    inset 0 0 7px color-mix(in srgb, var(--armor, #fca927) 35%, transparent)!important}
+html[data-skin="shop"] .avatar-frame-anime_kitsune,html[data-skin="shop"] .accountAvatar.avatar-frame-anime_kitsune{--armor:#fdc568!important}
+html[data-skin="shop"] .avatar-frame-mlbb_dragon,html[data-skin="shop"] .accountAvatar.avatar-frame-mlbb_dragon{--armor:#fcba58!important}
+html[data-skin="shop"] .avatar-frame-mlbb_celestial,html[data-skin="shop"] .accountAvatar.avatar-frame-mlbb_celestial{--armor:#fddf9b!important}
+html[data-skin="shop"] .avatar-frame-metro_ranger,html[data-skin="shop"] .accountAvatar.avatar-frame-metro_ranger{--armor:#d0ba8e!important}
+html[data-skin="shop"] .avatar-frame-cs2_tactical,html[data-skin="shop"] .accountAvatar.avatar-frame-cs2_tactical{--armor:#e1cb9e!important}
+html[data-skin="shop"] .avatar-frame-anime_demon_king::after,html[data-skin="shop"] .accountAvatar.avatar-frame-anime_demon_king::after,html[data-skin="shop"] .avatar-frame-anime_cyber_ronin::after,html[data-skin="shop"] .accountAvatar.avatar-frame-anime_cyber_ronin::after,html[data-skin="shop"] .avatar-frame-mlbb_abyss::after,html[data-skin="shop"] .accountAvatar.avatar-frame-mlbb_abyss::after,html[data-skin="shop"] .avatar-frame-mlbb_shadow_assassin::after,html[data-skin="shop"] .accountAvatar.avatar-frame-mlbb_shadow_assassin::after,html[data-skin="shop"] .avatar-frame-crysis_nanosuit::after,html[data-skin="shop"] .accountAvatar.avatar-frame-crysis_nanosuit::after,html[data-skin="shop"] .avatar-frame-metro_ranger::after,html[data-skin="shop"] .accountAvatar.avatar-frame-metro_ranger::after,html[data-skin="shop"] .avatar-frame-stalker_monolith::after,html[data-skin="shop"] .accountAvatar.avatar-frame-stalker_monolith::after,html[data-skin="shop"] .avatar-frame-minecraft_warden::after,html[data-skin="shop"] .accountAvatar.avatar-frame-minecraft_warden::after,html[data-skin="shop"] .avatar-frame-cs2_tactical::after,html[data-skin="shop"] .accountAvatar.avatar-frame-cs2_tactical::after,html[data-skin="shop"] .avatar-frame-cs2_ace::after,html[data-skin="shop"] .accountAvatar.avatar-frame-cs2_ace::after{border:1px solid var(--armor, #517eb8)!important;background:linear-gradient(145deg, #424957, #11141c 45%, #2e4061)!important;box-shadow:0 0 7px var(--armor, #fca927),
+    inset 0 2px 3px #ffffff45,
+    inset 0 -4px 5px #030407aa!important}
+html[data-skin="shop"] .avatar-frame-anime_shadow_hood,html[data-skin="shop"] .accountAvatar.avatar-frame-anime_shadow_hood{--shadow-metal:#2d3f5f!important}
+html[data-skin="shop"] .avatar-frame-anime_shadow_hood::before,html[data-skin="shop"] .accountAvatar.avatar-frame-anime_shadow_hood::before{background:linear-gradient(
+      145deg,
+      #08080d 0%,
+      #1f2c42 23%,
+      #090912 47%,
+      #30213e 67%,
+      #09080e 100%
+    )!important}
+html[data-skin="shop"] .avatar-frame-anime_shadow_hood .shadow-mask{background:radial-gradient(
+      ellipse at 50% 18%,
+      #c084fc55 0%,
+      #7e22ce18 30%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #2b3d5c 0%,
+      #121b2b 45%,
+      #08070c 100%
+    )!important;box-shadow:0 0 6px #c084fc,
+    0 0 14px #7e22ce,
+    inset 0 2px 3px #ffffff30,
+    inset 0 -7px 10px #030407dd!important}
+html[data-skin="shop"] .themed-mask{--mask-color:#fca927!important;background:linear-gradient(155deg, #55505f 0%, #182334 42%, #090910 100%)!important;box-shadow:0 0 7px var(--mask-color),
+    0 0 16px color-mix(in srgb, var(--mask-color) 55%, transparent),
+    inset 0 2px 3px #ffffff35,
+    inset 0 -5px 8px #030407dd!important}
+html[data-skin="shop"] .themed-mask-metro_ranger{--mask-color:#d0ba8e!important;background:repeating-linear-gradient(90deg, transparent 0 7px, #9298a122 7px 9px),
+    linear-gradient(180deg, #364d73, #101928 75%)!important}
+html[data-skin="shop"] .themed-mask-metro_ranger::after{background:repeating-linear-gradient(90deg, #0e1522 0 3px, #aaa 3px 4px)!important}
+html[data-skin="shop"] .themed-mask-stalker_monolith{background:linear-gradient(135deg, #374e75, #0b121c 55%, #223149)!important}
+html[data-skin="shop"] .themed-mask-cs2_tactical{--mask-color:#e1cb9e!important;background:linear-gradient(180deg, #484c51, #1a2537 52%, #0c121e)!important}
+html[data-skin="shop"] .themed-mask-cs2_tactical::after{border:1px solid #969fac!important}
+html[data-skin="shop"] .themed-mask{background:linear-gradient(112deg,
+      transparent 0%,
+      #ffffff05 24%,
+      #ffffff55 30%,
+      transparent 38%),
+    linear-gradient(160deg,
+      #d9e0ed 0%,
+      #535b6d 12%,
+      #182232 34%,
+      #08090e 64%,
+      color-mix(in srgb, var(--mask-color) 40%, #09090f) 100%)!important;box-shadow:0 2px 0 #ffffff35,
+    0 5px 9px #030407bd,
+    0 0 8px var(--mask-color),
+    0 0 20px color-mix(in srgb, var(--mask-color) 50%, transparent),
+    inset 0 2px 3px #ffffff85,
+    inset 0 -5px 7px #030407ed,
+    inset 2px 0 3px #ffffff25,
+    inset -2px 0 3px #030407a0!important}
+html[data-skin="shop"] .themed-mask-metro_ranger{--mask-color:#fdd181!important;background:linear-gradient(160deg, #b1bbc8, #484c51 20%, #121b2b 56%, #2a3b58)!important;border-color:#7599c7!important;box-shadow:0 0 9px #fdd18165, inset 0 0 10px #030407c9!important}
+html[data-skin="shop"] .themed-mask-cs2_tactical{--mask-color:#fddc95!important;background:repeating-linear-gradient(135deg, #ffffff0b 0 3px, transparent 3px 7px),
+    linear-gradient(145deg, #c5c8c9, #4b5158 20%, #151e2d 65%, #2d3f5f)!important}
+html[data-skin="shop"] .avatar-frame-anime_shadow_hood .avatar-permanent-decoration{background:radial-gradient(
+      ellipse at 50% 25%,
+      rgba(105, 65, 190, .18) 0 22%,
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #263652 0%,
+      #12111c 25%,
+      #2e4061 48%,
+      #0a0910 70%,
+      #242136 100%
+    )!important;box-shadow:0 0 0 2px rgba(4, 3, 10, .95),
+    0 0 18px rgba(123, 72, 255, .24),
+    inset 10px 8px 18px rgba(255,255,255,.06),
+    inset -12px -14px 20px rgba(3,4,7,.7)!important}
+html[data-skin="shop"] .avatar-frame-anime_shadow_hood .avatar-transient-effect{box-shadow:0 0 12px rgba(139, 82, 255, .42),
+    inset 0 0 12px rgba(3,4,7,.85)!important}
+html[data-skin="shop"]{--bg:#090e16!important;--bg2:#0c121d!important;--panel:#101826!important;--panel2:#161e2e!important;--line:#223048!important;--muted:#909296!important;--accent:#fca927!important;--accent2:#fdcb6d!important}
+html[data-skin="shop"] .primary{color:#090e16!important}
+html[data-skin="shop"] .primary:hover{color:#090e16!important}
+html[data-skin="shop"] .outline:hover{color:#090e16!important}
+html[data-skin="shop"] .top nav button:hover{color:#090e16!important}
+html[data-skin="shop"] .brandMark{color:#090e16!important}
+html[data-skin="shop"] .themeBtn{color:#090e16!important}
+html[data-skin="shop"] .aiFab{color:#090e16!important}
+html[data-skin="shop"] .aiHead{color:#090e16!important}
+html[data-skin="shop"] .aiMsg.u{color:#090e16!important}
+html[data-skin="shop"] .aiForm button{color:#090e16!important}
+html[data-skin="shop"] .dmChat i{color:#090e16!important}
+html[data-skin="shop"] .dmMsg.out{color:#090e16!important}
+html[data-skin="shop"] .notifCount{color:#090e16!important}
+html[data-skin="shop"] .supportTicket.active{background:#fca92718!important}
+html[data-skin="shop"] .drawerBadge{color:#090e16!important}
+html[data-skin="shop"] .choiceIcon{color:#090e16!important}
+html[data-skin="shop"] .dynBtn:hover{color:#090e16!important}
+html[data-skin="shop"] .issueForm input:focus,html[data-skin="shop"] .issueForm select:focus{box-shadow:0 0 0 3px #fca92733!important}
+html[data-skin="shop"] .drawerAccIn button:hover{color:#090e16!important}
+html[data-skin="shop"] .drawerAccIn button:hover .appSt{color:#090e16!important}
+html[data-skin="shop"] .heroCtl>button:hover{color:#090e16!important}
+html[data-skin="shop"] .heroBg0{background:linear-gradient(90deg,#0a0f18f2 0 38%,#0a0f1866),radial-gradient(circle at 78% 60%,#fca92766,transparent 55%),repeating-linear-gradient(135deg,#fca92712 0 16px,transparent 16px 32px),#0c121e!important}
+html[data-skin="shop"] .heroBg2{background:linear-gradient(90deg,#0a0f18f2 0 42%,#0a0f1866),radial-gradient(circle at 80% 55%,#fdcb6d66,transparent 50%),repeating-linear-gradient(135deg,#fca92714 0 14px,transparent 14px 28px),#0c121e!important}
+html[data-skin="shop"] .heroMascot{filter:drop-shadow(0 14px 22px #030407bb)!important}
+html[data-skin="shop"] body{background-image:radial-gradient(ellipse 80% 45% at 50% -8%,#fca92726,transparent 70%),radial-gradient(ellipse 60% 40% at 100% 100%,#fdcb6d14,transparent 70%)!important}
+html[data-skin="shop"] .top{box-shadow:0 8px 40px -10px #fca9272e!important}
+html[data-skin="shop"] .brand,html[data-skin="shop"] .logo{text-shadow:0 0 18px #fca92766,0 0 4px #fca92799!important}
+html[data-skin="shop"] .panel,html[data-skin="shop"] .feature,html[data-skin="shop"] .statusCard{box-shadow:0 12px 40px -18px #fca92733,inset 0 1px 0 #fdcb6d10!important}
+html[data-skin="shop"] .panel:hover,html[data-skin="shop"] .feature:hover{box-shadow:0 16px 50px -16px #fca9274d,inset 0 1px 0 #fdcb6d22!important}
+html[data-skin="shop"] .primary{box-shadow:0 6px 24px -8px #fca92799!important}
+html[data-skin="shop"] .onbDim{background:#030407bb!important}
+html[data-skin="shop"] .onbSheet{box-shadow:0 -12px 60px #fca92740!important}
+html[data-skin="shop"] .onbIcon{filter:drop-shadow(0 0 16px #fdcb6daa)!important}
+html[data-skin="shop"] .heroMascot{filter:drop-shadow(0 14px 22px #030407aa)!important}
+html[data-skin="shop"] .mascotGlow{background:radial-gradient(circle at 50% 62%,#fca9276b,#fca92700 62%)!important}
+html[data-skin="shop"] .mascotImg{filter:drop-shadow(0 14px 22px #030407aa)!important}
+html[data-skin="shop"] .pageAnim::before{background:radial-gradient(ellipse 60% 100% at 50% 0,#fdcb6d40,#fca9271a 45%,transparent 75%)!important}
+html[data-skin="shop"] .panel,html[data-skin="shop"] .feature,html[data-skin="shop"] .statusCard{box-shadow:0 14px 44px -16px #fca92755,0 0 0 1px #fdcb6d18,inset 0 1px 0 #fdcb6d26!important}
+html[data-skin="shop"] .mascot svg{filter:drop-shadow(0 12px 22px #030407aa)!important}
+html[data-skin="shop"] .heroBg6{background:radial-gradient(circle at 70% 60%,#fdc36288,transparent 55%),linear-gradient(135deg,#121b2b,#2c3e5e)!important}
+html[data-skin="shop"] .heroScene .heroMasc{filter:drop-shadow(0 12px 18px #030407aa)!important}
+html[data-skin="shop"] .heroSticker{filter:drop-shadow(0 14px 22px #030407aa)!important}
+html[data-skin="shop"] .heroSlide h1,html[data-skin="shop"] .heroSlide p,html[data-skin="shop"] .heroSlide .eyebrow{text-shadow:0 2px 14px #030407cc!important}
+html[data-skin="shop"]{--lamp-line:#202d43!important;--lamp-card:#0f1726!important;--lamp-card2:#0c121e!important}
+html[data-skin="shop"] input,html[data-skin="shop"] select,html[data-skin="shop"] textarea{color:#fdda9b!important}
+html[data-skin="shop"] .heroBgs::after{background:linear-gradient(90deg,#070b12d9 0%,#070b1299 42%,transparent 78%)!important}
+@media(max-width:850px){html[data-skin="shop"] .heroBgs::after{background:linear-gradient(180deg,#070b12b3 0%,#070b1266 55%,transparent 100%)!important}}
+html[data-skin="shop"] .sectionHead h2,html[data-skin="shop"] .heroSlide h1{text-shadow:0 2px 24px #fca92733!important}
+html[data-skin="shop"] .clanBadge{background:linear-gradient(135deg,#fcbf54,#fca927)!important;color:#0c131e!important}
+html[data-skin="shop"] .clanStats div{background:#fca9270d!important}
+html[data-skin="shop"] .clanStats b{color:#fdcb6d!important}
+html[data-skin="shop"] .rankTag{background:#fca92726!important;color:#fdcb6d!important;border:1px solid #517eb8a3!important}
+html[data-skin="shop"] .rankTag.leader{background:#fdce6026!important;color:#fdce60!important;border-color:#7599c7be!important}
+html[data-skin="shop"]{background:#080d14!important}
+html[data-skin="shop"] .heroBgs::before{background:repeating-linear-gradient(90deg,#03040724 0 2px,transparent 2px 24px),linear-gradient(#7ccd4a 0 9px,#4f9a2c 9px 13px,#a77f3a 13px 100%)!important;box-shadow:0 -6px 22px #03040766!important}
+html[data-skin="shop"] .publicProfileCard{box-shadow:0 12px 32px #03040744,inset 0 1px 0 #fdd08010!important}
+html[data-skin="shop"] .publicProfileGame .publicProfileMeta strong{color:#fddb9b!important}
+html[data-skin="shop"] .gifPanel{border:1px solid #517eb859!important;background:#0c121d!important}
+html[data-skin="shop"] .gifTabs button,html[data-skin="shop"] .gifAnimToggle{border:1px solid #517eb84c!important;color:#e3d3b5!important}
+html[data-skin="shop"] .gifTabs button.on,html[data-skin="shop"] .gifAnimToggle.on{background:linear-gradient(110deg,#fcad27,#fdc968)!important;color:#0e1623!important}
+html[data-skin="shop"] .gifPanel input[type=search]{border:1px solid #517eb84c!important;background:#090d15!important}
+html[data-skin="shop"] .gifCell{background:#0f1726!important}
+html[data-skin="shop"] .gifGrid.stickers .gifCell{background:repeating-conic-gradient(#111929 0% 25%,#0d1420 0% 50%) 0 0/16px 16px!important}
+html[data-skin="shop"] .gifCell:hover,html[data-skin="shop"] .gifCell:focus-visible{border-color:#517eb8ff!important}
+html[data-skin="shop"] .gifMore{border:1px dashed #517eb880!important;color:#fddb9b!important}
+html[data-skin="shop"] .gifNote{color:#8b939e!important}
+html[data-skin="shop"] .gifNote a{color:#fdd082!important}
+html[data-skin="shop"] .friendsGroupTitle{color:#fddb9b!important}
+html[data-skin="shop"] .aiAct{background:linear-gradient(110deg,#fcad27,#fdc968)!important;color:#0e1623!important}
+html[data-skin="shop"] .aiChip{border:1px solid #517eb86c!important;background:#fcad2710!important;color:#fddb9b!important}
+html[data-skin="shop"] .aiChip:hover{background:#fcad2726!important}
+html[data-skin="shop"] .payCard{border:1px solid #517eb84c!important;background:linear-gradient(145deg,#111929,#0b111a)!important;box-shadow:0 12px 32px #03040744!important}
+html[data-skin="shop"] .payTitle{color:#fddb9b!important}
+html[data-skin="shop"] .payQuick button{border:1px solid #517eb851!important;color:#e3d3b5!important}
+html[data-skin="shop"] .payQuick button.on{background:#fcad2722!important;border-color:#517eb8!important}
+html[data-skin="shop"] .payHint{color:#fdd39b!important}
+html[data-skin="shop"] .payMethod{background:#0f1726!important}
+html[data-skin="shop"] .payMethod:hover{border-color:#517eb8b3!important}
+html[data-skin="shop"] .payMethod.on{border-color:#678ec1!important;background:linear-gradient(110deg,#fcad2724,#fcad270a)!important;box-shadow:0 0 0 1px #fcb84655!important}
+html[data-skin="shop"] .payIcon{background:#090e16!important}
+html[data-skin="shop"] .payMethodText small{color:#9da5b0!important}
+html[data-skin="shop"] .payCheck{color:#fdd082!important}
+html[data-skin="shop"] .payTpay{background:#fccd53!important;color:#0e1522!important}
+html[data-skin="shop"] .payOrder{border:1px solid #517eb84c!important;background:#0d131f!important}
+html[data-skin="shop"] .payOrderRow span{color:#8b939e!important}
+html[data-skin="shop"] .payTerms input{accent-color:#fcad27!important}
+html[data-skin="shop"] .payTerms button{color:#fdd082!important}
+html[data-skin="shop"] .payTermsText{border:1px solid #517eb840!important;background:#0c121d!important;color:#b1b9c4!important}
+html[data-skin="shop"] .payMsg{background:#fcad2714!important;border:1px solid #517eb866!important;color:#fddb9b!important}
+html[data-skin="shop"] .adminBalRow{border:1px solid #517eb840!important;background:#0f1726!important}
+html[data-skin="shop"] .adminBalRow:hover{border-color:#517eb8ff!important}
+html[data-skin="shop"] .adminBalRow span{color:#8b939e!important}
+html[data-skin="shop"] .adminBalRow b{color:#fdd080!important}
+html[data-skin="shop"] .adminBalHead span{color:#8b939e!important}
+html[data-skin="shop"] .adminBalCur{border:1px solid #517eb84c!important;background:#0d131f!important}
+html[data-skin="shop"] .adminBalCur span{color:#8b939e!important}
+html[data-skin="shop"] .adminBalModes button{background:#0f1726!important}
+html[data-skin="shop"] .adminBalModes button.on{border-color:#678ec1!important;background:#fcad2720!important}
+html[data-skin="shop"] .adminBalModes small{color:#8b939e!important}
+html[data-skin="shop"] .adminBalPreview{background:#fcad2714!important;border:1px solid #517eb866!important;color:#fddb9b!important}
+html[data-skin="shop"] .adminBalConfirm{border:1px solid #517eb880!important;background:#0e1623!important}
+html[data-skin="shop"] .adminBalHist{background:#0d131f!important}
+html[data-skin="shop"] .adminBalHist small{color:#8b939e!important}
+html[data-skin="shop"] .adminBalHist p{color:#cdd3dc!important}
+html[data-skin="shop"] .topDonors{border:1px solid #517eb84c!important;background:linear-gradient(145deg,#111929,#0b111a)!important;box-shadow:0 12px 32px #03040744!important}
+html[data-skin="shop"] .donorRow{background:#0f1726!important}
+html[data-skin="shop"] .donorRow:hover{border-color:#517eb8ff!important}
+html[data-skin="shop"] .donorRow.place1{border-color:#7599c7a3!important;background:linear-gradient(110deg,#fdd1731c,#0f1726)!important}
+html[data-skin="shop"] .donorRow.place3{border-color:#7599c7a3!important}
+html[data-skin="shop"] .donorPlace{color:#8b939e!important}
+html[data-skin="shop"] .donorName small{color:#fdd080!important}
+html[data-skin="shop"] .tickerTrack{mask-image:linear-gradient(90deg,transparent,#030407 4%,#030407 96%,transparent)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#030407 4%,#030407 96%,transparent)!important}
+html[data-skin="shop"] .tickerItem{border:1px solid #517eb840!important;background:linear-gradient(145deg,#111929,#0b121c)!important}
+html[data-skin="shop"] .tickerItem:hover{border-color:#517eb8ff!important}
+html[data-skin="shop"] .tickerText>span{color:#b1b9c4!important}
+html[data-skin="shop"] .tickerText b{color:#fddb9b!important}
+html[data-skin="shop"] .tickerText small{color:#727a86!important}
+html[data-skin="shop"] .avatar-frame-purple{border-color:#517eb8!important;box-shadow:0 0 0 2px #fca92766, 0 0 22px #fca92788!important}
+html[data-skin="shop"] .avatar-frame-neon{border-color:#7599c7!important;box-shadow:0 0 0 2px #fdcb6d66, 0 0 24px #22d3eeaa!important}
+html[data-skin="shop"] .avatar-frame-fire{border-color:#7599c7!important;box-shadow:0 0 0 2px #faaf3944, 0 0 24px #ef4444aa!important}
+html[data-skin="shop"] .avatar-frame-electric{border-color:#5d86bd!important}
+html[data-skin="shop"] .avatar-frame-gold{border:2px solid #5d86bd!important;box-shadow:0 0 0 2px #fbc23844!important}
+html[data-skin="shop"] .avatar-frame-cosmic{border:2px solid #517eb8!important}
+html[data-skin="shop"] .avatar-frame-gold{border:2px solid #5d86bd!important;box-shadow:0 0 0 2px #fbc23844!important}
+html[data-skin="shop"] .avatar-frame-cosmic{border:2px solid #517eb8!important}
+html[data-skin="shop"] .publicProfileWall{border-color:#517eb859!important;background:radial-gradient(ellipse at 0 0, #fcad270d, transparent 55%),
+    linear-gradient(145deg, #101928, #0d1420)!important}
+html[data-skin="shop"] .publicProfileWall .publicProfileSectionTitle h2{color:#eceef2!important}
+html[data-skin="shop"] .publicProfileWall .publicProfileSectionTitle .eyebrow{color:#fcb741!important}
+html[data-skin="shop"] .publicProfilePostCount{border:1px solid #517eb86e!important;background:#fcad2714!important;color:#fdd082!important}
+html[data-skin="shop"] .publicProfilePostForm{border:1px solid #517eb859!important;background:linear-gradient(145deg, #121b2b, #0e1623)!important}
+html[data-skin="shop"] .publicProfilePostForm textarea{border:1px solid #273854!important;background:#0b121c!important;color:#f0f2f3!important}
+html[data-skin="shop"] .publicProfilePostForm textarea:focus{border-color:#517eb8!important}
+html[data-skin="shop"] .publicProfileFormBottom > span{color:#8e9196!important}
+html[data-skin="shop"] .publicProfilePostForm button.primary{background:linear-gradient(110deg, #fcad27, #fdc968)!important;color:#0d1421!important}
+html[data-skin="shop"] .publicProfileLoginHint{border:1px solid #517eb84c!important;background:#fcad2708!important}
+html[data-skin="shop"] .publicProfileLoginHint > span{color:#fdc25b!important}
+html[data-skin="shop"] .publicProfileLoginHint a,html[data-skin="shop"] .publicProfilePost a{color:#fdd082!important}
+html[data-skin="shop"] .publicProfileNotice{color:#fdd99b!important}
+html[data-skin="shop"] .publicProfileMuted{color:#919498!important}
+html[data-skin="shop"] .publicProfilePosts{background:linear-gradient(145deg, #0f1726, #0e1522)!important}
+html[data-skin="shop"] .publicProfilePost:hover{background:#fcad2708!important}
+html[data-skin="shop"] .publicProfilePostAvatar{border:1px solid #517eb8a3!important;background:linear-gradient(145deg, #1c283c, #0e1623)!important;color:#fdd082!important}
+html[data-skin="shop"] .publicProfilePostContent{color:#e2e4e6!important}
+html[data-skin="shop"] .publicProfilePostContent p{color:#d7d9dc!important}
+html[data-skin="shop"] .publicProfilePostContent small{color:#94979c!important}
+html[data-skin="shop"] .publicProfilePostHeader{color:#eceef2!important}
+html[data-skin="shop"] .publicProfilePost button:hover{color:#fdc25b!important}
+html[data-skin="shop"] .publicProfileEmptyWall{border:1px dashed #517eb866!important;background:#fcad2707!important}
+html[data-skin="shop"] .publicProfileEmptyWall > span{color:#fcb741!important}
+html[data-skin="shop"] .publicProfileEmptyWall strong{color:#eceef1!important}
+html[data-skin="shop"] .publicProfileEmptyWall p{color:#929499!important}
+html[data-skin="shop"] .rule{border:1px solid #517eb859!important;background:radial-gradient(ellipse at 0 0, #fcad270d, transparent 58%),
+    linear-gradient(145deg, #121b2b, #0e1623)!important}
+html[data-skin="shop"] .rule:hover{border-color:#517eb8bb!important}
+html[data-skin="shop"] .rule > button{color:#eceef2!important}
+html[data-skin="shop"] .rule > button[aria-expanded="true"]{background:#fcad2715!important}
+html[data-skin="shop"] .rule > button strong{color:#eceef2!important}
+html[data-skin="shop"] .rule > button > span:first-child > span{background:#fcad2717!important;color:#fdd082!important}
+html[data-skin="shop"] .rule > button > span:last-child{color:#fdc25b!important}
+html[data-skin="shop"] .rule > div[aria-hidden="false"] > div > div{color:#bcc0c5!important}
+html[data-skin="shop"] .rule h3{color:#fdd082!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form{border:1px solid #517eb84c!important;background:linear-gradient(145deg, #101928, #0e1623)!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form h3{color:#fdd082!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form input,html[data-skin="shop"] .section:has(> h2 em) .panel.form textarea{border:1px solid #273854!important;background:#0b121c!important;color:#f0f2f3!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form input:focus,html[data-skin="shop"] .section:has(> h2 em) .panel.form textarea:focus{border-color:#517eb8!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form .searchLine .primary{background:linear-gradient(110deg, #fcad27, #fdc968)!important;color:#0d1421!important}
+html[data-skin="shop"] .section:has(> h2 em) .panel.form .searchLine .outline{border:1px solid #517eb899!important;background:#fcad270c!important;color:#fdd082!important}
+html[data-skin="shop"] .primary{background:linear-gradient(110deg, #fcb027, #fca727)!important;border-color:#517eb8!important}
+html[data-skin="shop"] .profileBannerModern{background-color:#0f1624!important;background-image:radial-gradient(ellipse at 80% 20%, #fcac2722, transparent 48%)!important}
+html[data-skin="shop"] .profileBannerModern .avatar{border-color:#517eb8!important;box-shadow:0 0 25px #fcac2733!important;background:linear-gradient(135deg, #fcb027, #1a2436)!important}
+html[data-skin="shop"] .profileEditButton{border-color:#517eb8a3!important;color:#fdc968!important;background:#fcac2710!important}
+html[data-skin="shop"] .profileEditButton:hover{background:#fcac2722!important;border-color:#517eb8!important}
+html[data-skin="shop"] .profileBadges span,html[data-skin="shop"] .profileRoleList > span{background:#fcac2712!important;border-color:#517eb888!important;color:#fdd99b!important}
+html[data-skin="shop"] .profileContentGrid > .panel,html[data-skin="shop"] .profileSettingsCard{background:linear-gradient(145deg, #121b2b, #0d131f)!important;border-color:#517eb83b!important}
+html[data-skin="shop"] .profileCardIcon{border-color:#517eb86c!important;background:#fcac2714!important;color:#fcc055!important}
+html[data-skin="shop"] .profilePreview{border-color:#517eb86c!important;background:#0e1522!important}
+html[data-skin="shop"] .publicProfileBanner{border-color:#517eb86c!important;background-color:#0f1624!important;background-image:radial-gradient(ellipse at 85% 15%, #fcac2722, transparent 45%),
+    linear-gradient(120deg, #121b2c, #0e1623)!important}
+html[data-skin="shop"] .publicProfileAvatar{border-color:#7397c6!important;background:linear-gradient(135deg, #fcb027, #1a2436)!important;box-shadow:0 0 25px #fcac2733!important}
+html[data-skin="shop"] .publicProfileCard{border-color:#517eb83b!important}
+html[data-skin="shop"] .notifItem.bad{border-left-color:#517eb8!important;background:#fca02714!important}
+html[data-skin="shop"] .supportUnread{color:#090e16!important}
+
+html[data-skin="shop"] body{background:radial-gradient(900px 620px at 100% 0%,#fca92730,transparent 62%),
+  radial-gradient(800px 600px at 0% 100%,#fdcb6d20,transparent 60%),
+  linear-gradient(180deg,#0d131f,#080d14)!important}
+html[data-skin="shop"] .top{background:#0b111ad9!important;box-shadow:0 10px 40px -18px #fca92740!important}
+html[data-skin="shop"] .top nav button:hover,html[data-skin="shop"] .top nav button.on,html[data-skin="shop"] .top nav a:hover{background:#fca92726!important;border-color:#517eb8a3!important;color:#fddb9b!important}
+html[data-skin="shop"] .panel,html[data-skin="shop"] .feature,html[data-skin="shop"] .product,html[data-skin="shop"] .rule,html[data-skin="shop"] .player,html[data-skin="shop"] .statusCard,html[data-skin="shop"] .choiceCard,html[data-skin="shop"] .acc2,html[data-skin="shop"] .acc,html[data-skin="shop"] .card,html[data-skin="shop"] .serverAddress,html[data-skin="shop"] .chatBox,html[data-skin="shop"] .globalChat,html[data-skin="shop"] .navDropdown,html[data-skin="shop"] .drawer,html[data-skin="shop"] .issueDesc,html[data-skin="shop"] .supportTicket{box-shadow:0 14px 34px -18px #030407,inset 0 1px 0 #ffffff0d!important}
+html[data-skin="shop"] .panel:hover,html[data-skin="shop"] .feature:hover,html[data-skin="shop"] .product:hover,html[data-skin="shop"] .choiceCard:hover{border-color:#517eb8f4!important;box-shadow:0 18px 40px -16px #fca92755,inset 0 1px 0 #ffffff12!important}
+html[data-skin="shop"] .primary,html[data-skin="shop"] .aiFab,html[data-skin="shop"] .themeBtn{background:linear-gradient(135deg,#fcbf54,#fca927)!important;color:#0c131e!important;box-shadow:0 10px 26px -10px #fca927cc,inset 0 1px 0 #ffffff55!important}
+html[data-skin="shop"] .outline{background:#fca92712!important;border:1px solid #517eb8f4!important;color:#fdcb6d!important}
+html[data-skin="shop"] .outline:hover{background:#fca927!important;color:#0c131e!important}
+html[data-skin="shop"] .tourBtn{background:#0f1726!important;border:1.5px solid #517eb8!important}
+html[data-skin="shop"] input,html[data-skin="shop"] select,html[data-skin="shop"] textarea{background:#0b111a!important}
+html[data-skin="shop"] input:focus,html[data-skin="shop"] select:focus,html[data-skin="shop"] textarea:focus{border-color:#517eb8!important;box-shadow:0 0 0 3px #fca92730!important}
+html[data-skin="shop"] .hero{box-shadow:0 24px 60px -24px #fca92755!important}
+html[data-skin="shop"] .heroSticker{filter:drop-shadow(1.5px 2px 0 #cfd2d6) drop-shadow(3px 4px 0 #adb0b4) drop-shadow(5px 7px 0 #8d877f) drop-shadow(10px 18px 16px #030407aa)!important}
+html[data-skin="shop"] .publicProfileCard{background:linear-gradient(145deg,#111929,#0b111a)!important;border:1px solid #517eb84c!important}
+html[data-skin="shop"] .publicProfileCard .eyebrow,html[data-skin="shop"] .publicProfileSectionTitle .eyebrow{color:#fdc362!important}
+html[data-skin="shop"] .publicProfileIcon{border:1px solid #517eb866!important;background:#fcad2712!important;color:#fdd082!important}
+html[data-skin="shop"] .publicProfileMeta{border-top:1px solid #517eb826!important}
+html[data-skin="shop"] .publicProfileLinks a,html[data-skin="shop"] .ppStatic{background:#0f1726!important;border:1px solid #517eb840!important;color:#e5d3b3!important}
+html[data-skin="shop"] .publicProfileLinks a:hover{border-color:#517eb8ff!important;background:#fcad2714!important}
+html[data-skin="shop"] .ppStatic b,html[data-skin="shop"] .publicProfileLinks a b{color:#fdd082!important}
+html[data-skin="shop"] .publicProfileBadges span{background:#0e162399!important;border:1px solid #517eb84c!important;color:#edd6ab!important}
+html[data-skin="shop"] .publicProfileBanner{background-color:#0d1420!important}
+html[data-skin="shop"] .playerListRow{background:linear-gradient(145deg,#111929,#0b111a)!important;border:1px solid #517eb83c!important}
+html[data-skin="shop"] .playerListRow:hover,html[data-skin="shop"] .playerListRow:focus{background:linear-gradient(145deg,#161f2f,#0e1522)!important;border-color:#517eb8cc!important}
+html[data-skin="shop"] .playerListRole>span{background:#fcad2712!important;border:1px solid #517eb851!important;color:#fddb9b!important}
+
+/* ===== Ручная доводка: форма и типографика как в Hypego Shop ===== */
+html[data-skin="shop"]{color-scheme:dark;--accent:#f7b955!important;--accent2:#ffd98a!important}
+html[data-skin="shop"] body{background:radial-gradient(900px 560px at 82% -10%,#1d3f6dcc,transparent 62%),radial-gradient(720px 500px at -5% 14%,#142a4bd9,transparent 60%),#08101d!important;font-family:Roboto,"Segoe UI",system-ui,sans-serif!important;color:#e9eefb}
+html[data-skin="shop"] body::before{filter:hue-rotate(180deg) saturate(.6)!important;opacity:.5!important}
+html[data-skin="shop"] .themeBtn{display:none!important}
+html[data-skin="shop"] .top{background:#0a1424f2!important;border-bottom:1px solid #1d2d48!important}
+html[data-skin="shop"] h1,html[data-skin="shop"] h2,html[data-skin="shop"] h3{font-family:Roboto,"Segoe UI",system-ui,sans-serif!important;letter-spacing:-.01em}
+html[data-skin="shop"] h1 em,html[data-skin="shop"] h2 em,html[data-skin="shop"] h3 em{font-style:normal!important;background:linear-gradient(90deg,#ffe3a1,#ffab66)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+html[data-skin="shop"] .eyebrow{color:#79b6ff!important;letter-spacing:.18em!important;font-weight:700}
+html[data-skin="shop"] .eyebrow .pulse{background:#6fb1ff!important;border-radius:2px!important;transform:rotate(45deg);box-shadow:0 0 10px #6fb1ff88!important}
+html[data-skin="shop"] .primary{background:linear-gradient(180deg,#ffdc92,#f6a64c)!important;color:#2a1a07!important;border:0!important;border-radius:16px!important;box-shadow:0 4px 0 #b9741e,0 14px 28px #0008!important;font-weight:800!important;text-shadow:none!important}
+html[data-skin="shop"] .primary:hover{filter:brightness(1.05)}
+html[data-skin="shop"] .primary:active{transform:translateY(2px);box-shadow:0 2px 0 #b9741e,0 8px 18px #0008!important}
+html[data-skin="shop"] .primary:disabled{filter:grayscale(.5) brightness(.8);box-shadow:0 4px 0 #6d4a1a!important}
+html[data-skin="shop"] .outline,html[data-skin="shop"] button.outline{background:#0e192d!important;border:1px solid #263c60!important;color:#eef3ff!important;border-radius:16px!important}
+html[data-skin="shop"] .outline:hover{border-color:#4d79b6!important;background:#12213a!important}
+html[data-skin="shop"] .panel,html[data-skin="shop"] .feature,html[data-skin="shop"] .product,html[data-skin="shop"] .publicProfileCard,html[data-skin="shop"] .topDonors,html[data-skin="shop"] .payCard,html[data-skin="shop"] .gifPanel,html[data-skin="shop"] .heroStatus,html[data-skin="shop"] .statusCard{background:linear-gradient(160deg,#15233b,#0e1829)!important;border:1px solid #243a5c!important;border-radius:22px!important;box-shadow:0 14px 34px #0006,inset 0 1px 0 #ffffff0d!important}
+html[data-skin="shop"] .playerListRow,html[data-skin="shop"] .donorRow,html[data-skin="shop"] .tickerItem,html[data-skin="shop"] .payMethod,html[data-skin="shop"] .adminBalRow,html[data-skin="shop"] .adminBalHist{background:linear-gradient(160deg,#142238,#0f1a2c)!important;border:1px solid #233855!important;border-radius:16px!important}
+html[data-skin="shop"] .playerListRow:hover,html[data-skin="shop"] .donorRow:hover,html[data-skin="shop"] .tickerItem:hover,html[data-skin="shop"] .payMethod:hover,html[data-skin="shop"] .adminBalRow:hover{border-color:#4d79b6!important;background:linear-gradient(160deg,#18294a,#112038)!important}
+html[data-skin="shop"] .payMethod.on{border-color:#8ec1ff!important;background:linear-gradient(160deg,#1c3558,#142744)!important;box-shadow:0 0 0 1px #8ec1ff55!important}
+html[data-skin="shop"] .payCheck{color:#bfe0ff!important}
+html[data-skin="shop"] input,html[data-skin="shop"] select,html[data-skin="shop"] textarea{background:#0a1425!important;border:1px solid #243a5c!important;color:#eef3ff!important;border-radius:14px!important}
+html[data-skin="shop"] input:focus,html[data-skin="shop"] select:focus,html[data-skin="shop"] textarea:focus{border-color:#5e92d6!important;box-shadow:0 0 0 3px #3f74c133!important;outline:none}
+html[data-skin="shop"] .muted,html[data-skin="shop"] .tiny,html[data-skin="shop"] small{color:#8d9bb4}
+html[data-skin="shop"] .donorPlace{color:#8d9bb4!important}
+html[data-skin="shop"] .donorRow.place1{border-color:#f7b95588!important;background:linear-gradient(110deg,#f7b95526,#101c30)!important}
