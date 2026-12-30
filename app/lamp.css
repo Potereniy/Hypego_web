@@ -322,3 +322,63 @@ main>footer{margin-top:auto}
 .tickerText>span{color:#cdbda8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tickerText b{color:#ffd9a8}
 .tickerText small{color:#8f7d69;font-size:11px}
+
+/* ===== v15: кланы — настройки, теги, действия над участниками ===== */
+.clanTag{margin-right:8px;color:#ffb25a;font-weight:800}
+.clanDesc{margin:8px 0 0;color:#cdbda8;font-size:14px;overflow-wrap:anywhere;max-width:640px}
+.clanSettings{margin:14px 0;max-width:640px;display:grid;gap:12px}
+.clanRowActions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.clanRowActions button{padding:6px 12px;font-size:12px}
+.clanRowActions .danger{border-color:#ff4d4d66!important;color:#ff9a9a!important}
+
+/* ===== v15: стажировка — выбор направления ===== */
+.traineeDirection{display:grid;gap:8px}
+.traineeDirectionLabel{font-size:13px;color:#a89782}
+.traineeDirectionOption{display:grid;gap:3px;padding:13px 14px;border:1px solid #ffffff14;border-radius:14px;background:#1a130d;color:inherit;text-align:left;cursor:pointer}
+.traineeDirectionOption small{color:#a89782;font-size:12px}
+.traineeDirectionOption.on{border-color:#ff8a1f;background:linear-gradient(110deg,#ff7a0024,#ff7a000a);box-shadow:0 0 0 1px #ff8a1f55}
+
+/* ===== v15: обращения в техподдержку ===== */
+.tktBox{margin-top:30px;padding-top:24px;border-top:1px solid #ffffff12}
+.tktTop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.tktTop p{margin:4px 0 0;max-width:560px}
+.tktFilters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tktFilters button{padding:7px 14px;border:1px solid #ff7a0030;border-radius:999px;background:transparent;color:#e9d9c6;font-size:13px}
+.tktFilters button.on{background:linear-gradient(110deg,#ff7a00,#ffad42);color:#1b1109;border-color:transparent;font-weight:700}
+.tktRow{flex-wrap:wrap}
+.tktStatus{flex:0 0 auto;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #ffffff1f;color:#e9d9c6}
+.tktStatus.s-open{background:#4da3ff22;border-color:#4da3ff66;color:#9fd0ff}
+.tktStatus.s-in_progress{background:#ff7a0022;border-color:#ff7a0066;color:#ffcf99}
+.tktStatus.s-closed{background:#ffffff0d;color:#a89782}
+.tktUnread{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ff4d4d;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.tktHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:16px 0 10px}
+.tktHead h3{margin:2px 0 4px}
+.tktStaffBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;padding:12px;border:1px solid #ff7a0030;border-radius:14px;background:#140f0b}
+.tktTransfer{display:flex;gap:6px;flex:1 1 280px;min-width:0}
+.tktTransfer select{flex:1;min-width:0}
+.tktThread{display:grid;gap:10px;max-height:min(60vh,520px);overflow-y:auto;padding:4px 2px 8px}
+.tktMsg{max-width:86%;padding:11px 14px;border:1px solid #ffffff12;border-radius:14px 14px 14px 4px;background:#1a130d}
+.tktMsg.mine{justify-self:end;border-radius:14px 14px 4px 14px;background:linear-gradient(110deg,#ff7a0026,#ff7a0010);border-color:#ff7a0040}
+.tktMsg small{color:#a89782}
+.tktMsg p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tktAtts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tktMedia{max-width:220px;max-height:180px;border-radius:10px;border:1px solid #ffffff1a;display:block;background:#000}
+.tktReply,.tktNew{display:grid;gap:10px;margin-top:12px}
+.tktFiles{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tktChip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 11px;border:1px solid #ff7a0033;border-radius:999px;background:#1a130d;font-size:12px}
+.tktChip button{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#ffffff14;color:inherit;line-height:1}
+.tktErr{flex:1 0 100%;margin:0;color:#ff9a9a;font-size:12px}
+@media(max-width:600px){.tktMsg{max-width:96%}.tktMedia{max-width:100%}}
+
+/* ===== v15: кнопки темы и тура в верхнем меню ===== */
+.hdrIcon{flex:0 0 auto;width:36px;height:36px;padding:0;border:1px solid #ff7a0040;border-radius:50%;background:#ff7a0012;color:#ffcf99;font-size:15px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer}
+.hdrIcon:hover{background:#ff7a0026;border-color:#ff7a00a0}
+.top .right{align-items:center}
+@media(max-width:480px){.hdrIcon{width:32px;height:32px;font-size:14px}}
+
+/* ===== v15: адрес сервера в баннере читается в любой теме ===== */
+html[data-theme] .serverAddress{background:rgba(10,14,22,.74)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35)!important;max-width:100%}
+html[data-theme] .serverAddress small{color:rgba(255,255,255,.72)!important}
+html[data-theme] .serverAddress strong{color:#fff!important;font-size:15px;letter-spacing:.2px;overflow-wrap:anywhere}
+html[data-theme] .serverAddress button{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important}
+html[data-theme] .serverAddress button:hover{background:rgba(255,255,255,.26)!important}

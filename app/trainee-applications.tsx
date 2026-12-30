@@ -29,7 +29,7 @@ const statusText: Record<string, string> = {
 };
 
 export default function TraineeApplications({ user, roles, onNotice, mode = 'all' }: Props) {
-  const curator = roles.some(r => r.id === 'curator');
+  const curator = roles.some(r => ['curator', 'tech_admin'].includes(r.id));
 
   const [publicList, setPublicList] = useState<any[]>([]);
   const [mine, setMine] = useState<any[]>([]);
@@ -37,6 +37,7 @@ export default function TraineeApplications({ user, roles, onNotice, mode = 'all
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
 
+  const [direction, setDirection] = useState<'moderation' | 'support'>('moderation');
   const [minecraft, setMinecraft] = useState('');
   const [age, setAge] = useState('18');
   const [experience, setExperience] = useState('');
@@ -149,6 +150,7 @@ export default function TraineeApplications({ user, roles, onNotice, mode = 'all
       await request('trainee-applications', {
         method: 'POST',
         body: JSON.stringify({
+          direction,
           minecraft_username: minecraft,
           age: Number(age),
           experience,
@@ -160,6 +162,7 @@ export default function TraineeApplications({ user, roles, onNotice, mode = 'all
       });
 
       onNotice('Заявка отправлена на рассмотрение.');
+      setDirection('moderation');
       setMinecraft('');
       setAge('18');
       setExperience('');
@@ -252,7 +255,7 @@ export default function TraineeApplications({ user, roles, onNotice, mode = 'all
       <div className="eyebrow">HYPEGO NETWORK</div>
       {mode === 'mine' ? <h2>Мои <em>заявки</em></h2> : <h2>Стажировка <em>в команде</em></h2>}
       <p className="muted">
-        {mode === 'mine' ? 'Твои заявки на стажировку. Открой заявку, чтобы посмотреть переписку и решение.' : 'Подай заявку на вступление в команду проекта. Решение принимает куратор.'}
+        {mode === 'mine' ? 'Твои заявки на стажировку. Открой заявку, чтобы посмотреть переписку и решение.' : 'Подай заявку на стажировку в модерацию или в техническую поддержку. Заявки по модерации рассматривает куратор, по поддержке: куратор и тех. админ.'}
       </p>
 
       {mode !== 'mine' && user && !mine.some(a => a.status === 'pending') && (
@@ -329,7 +332,7 @@ export default function TraineeApplications({ user, roles, onNotice, mode = 'all
                       {a.display_name || a.account_username || a.minecraft_username}
                     </strong>
                     <span>@{a.account_username || a.minecraft_username}</span>
-                    <small>Заявка на стажировку</small>
+                    <small>Стажировка: {a.direction === 'support' ? 'техническая поддержка' : 'модерация'}</small>
                   </div>
                   <div className={'traineeApplicationStatus status-' + a.status}>
                     {statusText[a.status] || a.status}
@@ -369,6 +372,17 @@ export default function TraineeApplications({ user, roles, onNotice, mode = 'all
             </div>
 
             <form className="form" onSubmit={submit}>
+              <div className="traineeDirection" role="radiogroup" aria-label="Направление стажировки">
+                <span className="traineeDirectionLabel">Куда хочешь на стажировку?</span>
+                {([
+                  ['moderation', '🛡 Модерация', 'Следить за порядком на сервере и в чате'],
+                  ['support', '🎧 Техническая поддержка', 'Отвечать игрокам на обращения и решать проблемы'],
+                ] as const).map(([value, title, hint]) => (
+                  <button type="button" role="radio" aria-checked={direction === value} key={value} className={'traineeDirectionOption' + (direction === value ? ' on' : '')} onClick={() => setDirection(value)}>
+                    <strong>{title}</strong><small>{hint}</small>
+                  </button>
+                ))}
+              </div>
               <label>Ник Minecraft
                 <input value={minecraft} onChange={e => setMinecraft(e.target.value)} required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" />
               </label>

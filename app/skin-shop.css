@@ -416,6 +416,25 @@ html[data-skin="shop"] .tickerItem:hover{border-color:#517eb8ff!important}
 html[data-skin="shop"] .tickerText>span{color:#b1b9c4!important}
 html[data-skin="shop"] .tickerText b{color:#fddb9b!important}
 html[data-skin="shop"] .tickerText small{color:#727a86!important}
+html[data-skin="shop"] .clanTag{color:#fdd080!important}
+html[data-skin="shop"] .clanDesc{color:#b1b9c4!important}
+html[data-skin="shop"] .traineeDirectionLabel{color:#8b939e!important}
+html[data-skin="shop"] .traineeDirectionOption{background:#0f1726!important}
+html[data-skin="shop"] .traineeDirectionOption small{color:#8b939e!important}
+html[data-skin="shop"] .traineeDirectionOption.on{border-color:#678ec1!important;background:linear-gradient(110deg,#fcad2724,#fcad270a)!important;box-shadow:0 0 0 1px #fcb84655!important}
+html[data-skin="shop"] .tktFilters button{border:1px solid #517eb84c!important;color:#e3d3b5!important}
+html[data-skin="shop"] .tktFilters button.on{background:linear-gradient(110deg,#fcad27,#fdc968)!important;color:#0e1623!important}
+html[data-skin="shop"] .tktStatus{color:#e3d3b5!important}
+html[data-skin="shop"] .tktStatus.s-in_progress{background:#fcad2722!important;border-color:#517eb8a3!important;color:#fdda9b!important}
+html[data-skin="shop"] .tktStatus.s-closed{color:#8b939e!important}
+html[data-skin="shop"] .tktStaffBar{border:1px solid #517eb84c!important;background:#0d131f!important}
+html[data-skin="shop"] .tktMsg{background:#0f1726!important}
+html[data-skin="shop"] .tktMsg.mine{background:linear-gradient(110deg,#fcad2726,#fcad2710)!important;border-color:#517eb866!important}
+html[data-skin="shop"] .tktMsg small{color:#8b939e!important}
+html[data-skin="shop"] .tktMedia{background:#030407!important}
+html[data-skin="shop"] .tktChip{border:1px solid #517eb851!important;background:#0f1726!important}
+html[data-skin="shop"] .hdrIcon{border:1px solid #517eb866!important;background:#fcad2712!important;color:#fdda9b!important}
+html[data-skin="shop"] .hdrIcon:hover{background:#fcad2726!important;border-color:#517eb8ff!important}
 html[data-skin="shop"] .avatar-frame-purple{border-color:#517eb8!important;box-shadow:0 0 0 2px #fca92766, 0 0 22px #fca92788!important}
 html[data-skin="shop"] .avatar-frame-neon{border-color:#7599c7!important;box-shadow:0 0 0 2px #fdcb6d66, 0 0 24px #22d3eeaa!important}
 html[data-skin="shop"] .avatar-frame-fire{border-color:#7599c7!important;box-shadow:0 0 0 2px #faaf3944, 0 0 24px #ef4444aa!important}
@@ -510,6 +529,7 @@ html[data-skin="shop"] .publicProfileBanner{background-color:#0d1420!important}
 html[data-skin="shop"] .playerListRow{background:linear-gradient(145deg,#111929,#0b111a)!important;border:1px solid #517eb83c!important}
 html[data-skin="shop"] .playerListRow:hover,html[data-skin="shop"] .playerListRow:focus{background:linear-gradient(145deg,#161f2f,#0e1522)!important;border-color:#517eb8cc!important}
 html[data-skin="shop"] .playerListRole>span{background:#fcad2712!important;border:1px solid #517eb851!important;color:#fddb9b!important}
+html[data-skin="shop"][data-theme] .serverAddress{box-shadow:0 8px 24px rgba(3,4,7,.35)!important}
 
 /* ===== Ручная доводка: форма и типографика как в Hypego Shop ===== */
 html[data-skin="shop"]{color-scheme:dark;--accent:#f7b955!important;--accent2:#ffd98a!important}
@@ -537,3 +557,7 @@ html[data-skin="shop"] input:focus,html[data-skin="shop"] select:focus,html[data
 html[data-skin="shop"] .muted,html[data-skin="shop"] .tiny,html[data-skin="shop"] small{color:#8d9bb4}
 html[data-skin="shop"] .donorPlace{color:#8d9bb4!important}
 html[data-skin="shop"] .donorRow.place1{border-color:#f7b95588!important;background:linear-gradient(110deg,#f7b95526,#101c30)!important}
+
+/* кнопка темы скрыта: в теме «Hypego Shop» светлого варианта нет */
+html[data-skin="shop"] .themeToggle{display:none!important}
+html[data-skin="shop"] .hdrIcon{background:#0e192d!important;border:1px solid #263c60!important;color:#cfe3ff!important}

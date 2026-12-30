@@ -28,6 +28,7 @@ function SkinApply(){
   const apply=(on:boolean)=>{const d=document.documentElement;try{
    if(on){d.dataset.skin='shop';d.dataset.theme='dark';localStorage.setItem('hg_skin','shop')}
    else{delete d.dataset.skin;localStorage.removeItem('hg_skin');d.dataset.theme=localStorage.getItem('hg_theme')||'dark'}
+   window.dispatchEvent(new Event('hg-theme'))
   }catch{}};
   const load=()=>fetch('/api/settings').then(r=>r.json()).then(j=>apply(!!j.skin)).catch(()=>{});
   load();window.addEventListener('hg-settings',load);return()=>window.removeEventListener('hg-settings',load);
@@ -38,10 +39,10 @@ export default function SiteWidgets(){
  const [theme,setTheme]=useState('dark'),[open,setOpen]=useState(false),[busy,setBusy]=useState(false);
  const [log,setLog]=useState<M[]>([asMsg(greeting())]);
  const end=useRef<HTMLDivElement>(null),inp=useRef<HTMLInputElement>(null);
- useEffect(()=>{const t=localStorage.getItem('hg_theme')||'dark';setTheme(t);document.documentElement.dataset.theme=document.documentElement.dataset.skin==='shop'?'dark':t},[]);
+ useEffect(()=>{const t=localStorage.getItem('hg_theme')||'dark';setTheme(t);document.documentElement.dataset.theme=document.documentElement.dataset.skin==='shop'?'dark':t;window.dispatchEvent(new Event('hg-theme'))},[]);
  useEffect(()=>{end.current?.scrollIntoView()},[log,open]);
  useEffect(()=>{if(open)loadKb()},[open]);
- const toggle=()=>{const t=theme==='dark'?'light':'dark';setTheme(t);localStorage.setItem('hg_theme',t);document.documentElement.dataset.theme=t};
+ 
  function go(tab:string){
   setOpen(false);
   if(location.pathname==='/')window.dispatchEvent(new CustomEvent('hg-goto',{detail:tab}));
@@ -64,8 +65,6 @@ export default function SiteWidgets(){
  function send(e:React.FormEvent){e.preventDefault();const q=(inp.current?.value||'').trim();if(inp.current)inp.current.value='';ask(q)}
  return <>
   <NewYear/><Onboarding/><SkinApply/>
-  <button className="tourBtn" onClick={()=>window.dispatchEvent(new Event('hg-onboarding'))} title="Тур по сайту" aria-label="Тур по сайту">?</button>
-  <button className="themeBtn" onClick={toggle} title="Сменить тему">{theme==='dark'?'☀':'☾'}</button>
   {open&&<div className="aiBox"><div className="aiHead"><span>ПОМОЩНИК HYPEGO</span><button type="button" onClick={()=>{window.dispatchEvent(new Event('hg-onboarding'));setOpen(false)}} style={{background:'none',color:'inherit',fontSize:12,textDecoration:'underline'}}>Тур по сайту</button><button onClick={()=>setOpen(false)} style={{background:'none',color:'inherit',fontSize:18}}>✕</button></div>
    <div className="aiLog">{log.map((m,i)=><div key={i} className={'aiMsg '+(m.role==='user'?'u':'b')}>
      <div style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{m.content}</div>

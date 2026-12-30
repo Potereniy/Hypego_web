@@ -34,8 +34,28 @@ function encodeTicketAttachments(attachments:{url:string;name:string;type:string
  return attachments.length?'\n\n[[HYPEGO_ATTACHMENTS:'+JSON.stringify(attachments)+']]':'';
 }
 
+
+// Резервная система тикетов и направление стажировки: всё создаётся само, ручная миграция не нужна.
+let supportSchemaReady=false;
+async function ensureSupportSchema(db:any){
+ if(supportSchemaReady)return;
+ try{
+  await db`ALTER TABLE tickets ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT 'other'`;
+  await db`ALTER TABLE tickets ADD COLUMN IF NOT EXISTS assigned_to UUID REFERENCES users(id) ON DELETE SET NULL`;
+  await db`ALTER TABLE tickets ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`;
+  await db`ALTER TABLE tickets ADD COLUMN IF NOT EXISTS closed_at TIMESTAMPTZ`;
+  await db`ALTER TABLE tickets ALTER COLUMN body TYPE TEXT`;
+  await db`CREATE TABLE IF NOT EXISTS ticket_messages(id UUID PRIMARY KEY DEFAULT gen_random_uuid(),ticket_id UUID NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,sender_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,body TEXT NOT NULL CHECK(length(trim(body))>0),created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),read_at TIMESTAMPTZ)`;
+  await db`ALTER TABLE ticket_messages ALTER COLUMN body TYPE TEXT`;
+  await db`CREATE INDEX IF NOT EXISTS ticket_messages_thread_idx ON ticket_messages(ticket_id,created_at ASC)`;
+  await db`INSERT INTO roles(id,title,rank,is_project_owner) SELECT 'support_trainee','Стажёр ТП',35,FALSE WHERE NOT EXISTS(SELECT 1 FROM roles WHERE id='support_trainee') AND NOT EXISTS(SELECT 1 FROM roles WHERE rank=35)`;
+  await db`ALTER TABLE trainee_applications ADD COLUMN IF NOT EXISTS direction TEXT NOT NULL DEFAULT 'moderation'`;
+  supportSchemaReady=true;
+ }catch(e){ /* повторим при следующем запросе */ }
+}
 async function route(req:NextRequest,{params}:{params:Promise<{path:string[]}>}) {
  const {path}=await params, key=path.join('/'), method=req.method, db=sql();
+ if(key.startsWith('ticket')||key.startsWith('trainee-applications')||key.startsWith('admin/trainee-applications'))await ensureSupportSchema(db);
  if(key==='health'&&method==='GET') return Response.json({ok:true,service:'Hypego',database:'configured'});
 
 
@@ -1079,7 +1099,7 @@ if(key==='tickets'&&method==='POST'){
 
 if(key==='tickets'&&method==='GET'){
  const u=await requireUser();
- const rr=await db`SELECT EXISTS(SELECT 1 FROM users x WHERE x.id=${u.id} AND (x.is_project_owner=TRUE OR EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=x.id AND r.id IN ('owner','deputy','management','curator','tech_admin','support')))) AS staff`;
+ const rr=await db`SELECT EXISTS(SELECT 1 FROM users x WHERE x.id=${u.id} AND (x.is_project_owner=TRUE OR EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=x.id AND r.id IN ('owner','deputy','management','curator','tech_admin','support','support_trainee')))) AS staff`;
  const staff=Boolean(rr[0]?.staff);
  const rows=staff
  ?await db`SELECT t.*,u.username,(SELECT COUNT(*)::int FROM ticket_messages m WHERE m.ticket_id=t.id AND m.read_at IS NULL AND m.sender_id<>${u.id}) AS unread_count FROM tickets t JOIN users u ON u.id=t.user_id ORDER BY CASE WHEN t.status='closed' THEN 1 ELSE 0 END,t.updated_at DESC LIMIT 200`
@@ -1089,7 +1109,7 @@ if(key==='tickets'&&method==='GET'){
 
 if(key==='ticket-messages'&&(method==='GET'||method==='POST')){
  const u=await requireUser();
- const rr=await db`SELECT EXISTS(SELECT 1 FROM users x WHERE x.id=${u.id} AND (x.is_project_owner=TRUE OR EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=x.id AND r.id IN ('owner','deputy','management','curator','tech_admin','support')))) AS staff`;
+ const rr=await db`SELECT EXISTS(SELECT 1 FROM users x WHERE x.id=${u.id} AND (x.is_project_owner=TRUE OR EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=x.id AND r.id IN ('owner','deputy','management','curator','tech_admin','support','support_trainee')))) AS staff`;
  const staff=Boolean(rr[0]?.staff);
  const b=method==='POST'?await bodyJson(req):{};
  const ticketId=String(method==='GET'?new URL(req.url).searchParams.get('ticket_id')||'':b.ticket_id||'');
@@ -1118,7 +1138,7 @@ if(key==='tickets'&&method==='PATCH'){
  const u=await requireUser(),b=await bodyJson(req);
  const ticketId=String(b.ticket_id||''),action=String(b.action||'');
  if(!/^[0-9a-f-]{36}$/i.test(ticketId))throw new HttpError(400,'Некорректный номер обращения');
- const rr=await db`SELECT EXISTS(SELECT 1 FROM users x WHERE x.id=${u.id} AND (x.is_project_owner=TRUE OR EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=x.id AND r.id IN ('owner','deputy','management','curator','tech_admin','support')))) AS staff`;
+ const rr=await db`SELECT EXISTS(SELECT 1 FROM users x WHERE x.id=${u.id} AND (x.is_project_owner=TRUE OR EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=x.id AND r.id IN ('owner','deputy','management','curator','tech_admin','support','support_trainee')))) AS staff`;
  if(!rr[0]?.staff)throw new HttpError(403,'Нет доступа к управлению обращениями');
  let rows;
  if(action==='assign'){
@@ -1126,7 +1146,7 @@ if(key==='tickets'&&method==='PATCH'){
  }else if(action==='transfer'){
   const target=String(b.assigned_to||'');
   if(!/^[0-9a-f-]{36}$/i.test(target))throw new HttpError(400,'Укажи ID сотрудника');
-  const ok=await db`SELECT EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=${target} AND r.id IN ('owner','deputy','management','curator','tech_admin','support')) AS allowed`;
+  const ok=await db`SELECT EXISTS(SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=${target} AND r.id IN ('owner','deputy','management','curator','tech_admin','support','support_trainee')) AS allowed`;
   if(!ok[0]?.allowed)throw new HttpError(400,'Получатель не является сотрудником техподдержки');
   rows=await db`UPDATE tickets SET assigned_to=${target},status='in_progress',closed_at=NULL,updated_at=NOW() WHERE id=${ticketId} RETURNING *`;
  }else if(action==='close'){
@@ -1281,20 +1301,13 @@ if(key==='admin/privileges'&&method==='GET'){
      throw new HttpError(400,'Сообщение должно содержать от 1 до 2000 символов');
 
    const apps=await db`
-     SELECT id,user_id,status
-     FROM trainee_applications
-     WHERE id=${id}
-     LIMIT 1
+     SELECT id,user_id,status,direction FROM trainee_applications WHERE id=${id} LIMIT 1
    `;
    if(!apps.length)throw new HttpError(404,'Заявка не найдена');
 
    const isOwner=apps[0].user_id===actor.id;
    const curator=await db`
-     SELECT 1 FROM user_roles
-     WHERE user_id=${actor.id} AND role_id='curator'
-     LIMIT 1
-   `;
-   if(!isOwner&&!curator.length)
+     SELECT 1 FROM user_roles WHERE user_id=${actor.id} AND (role_id='curator' OR (role_id='tech_admin' AND ${apps[0].direction==='support'})) LIMIT 1 `; if(!isOwner&&!curator.length)
      throw new HttpError(403,'Нет доступа к переписке этой заявки');
 
    if(method==='POST'){
@@ -1335,8 +1348,7 @@ if(key==='admin/privileges'&&method==='GET'){
        a.motivation,
        a.additional_info,
        a.created_at,
-       a.reviewed_at,
-       u.username AS account_username,
+       a.reviewed_at, a.direction, u.username AS account_username,
        u.display_name,
        u.avatar_url,
        u.nickname_color
@@ -1349,12 +1361,13 @@ if(key==='admin/privileges'&&method==='GET'){
  }
  if(key==='trainee-applications/mine'&&method==='GET'){
    const actor=await requireUser();
-   const rows=await db`SELECT id,minecraft_username,age,experience,hours_per_day,days_per_week,motivation,additional_info,status,curator_comment,reviewed_at,created_at,updated_at FROM trainee_applications WHERE user_id=${actor.id} ORDER BY created_at DESC LIMIT 50`;
+   const rows=await db`SELECT id,minecraft_username,age,experience,hours_per_day,days_per_week,motivation,additional_info,status,curator_comment,reviewed_at,created_at,updated_at,direction FROM trainee_applications WHERE user_id=${actor.id} ORDER BY created_at DESC LIMIT 50`;
    return Response.json({applications:rows});
  }
  if(key==='trainee-applications'&&method==='POST'){
    const actor=await requireUser(),b=await bodyJson(req);
    const nick=String(b.minecraft_username||'').trim();
+   const direction=['moderation','support'].includes(String(b.direction))?String(b.direction):'moderation';
    const age=Number(b.age),hours=Number(b.hours_per_day),days=Number(b.days_per_week);
    const experience=String(b.experience||'').trim();
    const motivation=String(b.motivation||'').trim();
@@ -1368,23 +1381,18 @@ if(key==='admin/privileges'&&method==='GET'){
    if(additional.length>2000)throw new HttpError(400,'Дополнительная информация слишком длинная');
    const existing=await db`SELECT id FROM trainee_applications WHERE user_id=${actor.id} AND status='pending' LIMIT 1`;
    if(existing.length)throw new HttpError(409,'У тебя уже есть заявка на рассмотрении');
-   const rows=await db`INSERT INTO trainee_applications(user_id,minecraft_username,age,experience,hours_per_day,days_per_week,motivation,additional_info) VALUES(${actor.id},${nick},${age},${experience},${hours},${days},${motivation},${additional||null}) RETURNING id,minecraft_username,status,created_at`;
+   const rows=await db`INSERT INTO trainee_applications(user_id,minecraft_username,age,experience,hours_per_day,days_per_week,motivation,additional_info,direction) VALUES(${actor.id},${nick},${age},${experience},${hours},${days},${motivation},${additional||null},${direction}) RETURNING id,minecraft_username,status,created_at,direction`;
    await audit(actor.id,'trainee_application.create','trainee_application',rows[0].id,{minecraft_username:nick});
    return Response.json({application:rows[0]}, {status:201});
  }
  if(key==='admin/trainee-applications'&&(method==='GET'||method==='PATCH')){
    const actor=await requireUser();
-   const curator=await db`SELECT 1 FROM user_roles WHERE user_id=${actor.id} AND role_id='curator' LIMIT 1`;
-   if(!curator.length)throw new HttpError(403,'Заявки доступны только куратору');
-   if(method==='GET'){
-     const rows=await db`SELECT a.*,u.username AS account_username,u.display_name FROM trainee_applications a JOIN users u ON u.id=a.user_id ORDER BY a.created_at DESC LIMIT 200`;
-     return Response.json({applications:rows});
-   }
+   const rl=await db`SELECT role_id FROM user_roles WHERE user_id=${actor.id} AND role_id IN ('curator','tech_admin')`; const isCurator=rl.some((x:any)=>x.role_id==='curator'),isTech=rl.some((x:any)=>x.role_id==='tech_admin'); if(!isCurator&&!isTech)throw new HttpError(403,'Заявки доступны куратору (модерация) и тех. админу (техподдержка)'); if(method==='GET'){ const rows=isCurator ?await db`SELECT a.*,u.username AS account_username,u.display_name FROM trainee_applications a JOIN users u ON u.id=a.user_id ORDER BY a.created_at DESC LIMIT 200` :await db`SELECT a.*,u.username AS account_username,u.display_name FROM trainee_applications a JOIN users u ON u.id=a.user_id WHERE a.direction='support' ORDER BY a.created_at DESC LIMIT 200`; return Response.json({applications:rows}); }
    const b=await bodyJson(req),id=String(b.id||''),status=String(b.status||''),comment=String(b.curator_comment||'').trim();
    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))throw new HttpError(400,'Некорректный ID заявки');
    if(!['approved','rejected'].includes(status))throw new HttpError(400,'Выбери решение: принять или отклонить');
    if(comment.length>1000)throw new HttpError(400,'Комментарий не должен превышать 1000 символов');
-   const rows=await db`UPDATE trainee_applications SET status=${status},curator_comment=${comment||null},reviewed_by=${actor.id},reviewed_at=NOW(),updated_at=NOW() WHERE id=${id} AND status='pending' RETURNING id,user_id,minecraft_username,status,curator_comment,reviewed_at`;
+   const rows=await db`UPDATE trainee_applications SET status=${status},curator_comment=${comment||null},reviewed_by=${actor.id},reviewed_at=NOW(),updated_at=NOW() WHERE id=${id} AND status='pending' AND (${isCurator} OR direction='support') RETURNING id,user_id,minecraft_username,status,curator_comment,reviewed_at`;
    if(!rows.length)throw new HttpError(409,'Заявка не найдена или уже рассмотрена');
    await audit(actor.id,'trainee_application.review','trainee_application',id,{status});
    return Response.json({application:rows[0]});
