@@ -23,6 +23,11 @@ pre,code,kbd{max-width:100%;overflow-x:auto}
 
 /* ---------- все мобильные и узкие планшеты ---------- */
 @media(max-width:850px){
+ /* шапка: ряд 1 — логотип и баланс/аватар, ряд 2 — меню на всю ширину (перекрывает правила для ПК) */
+ .top{flex-wrap:wrap!important;min-height:0!important;gap:8px 10px!important;align-items:center}
+ .top .brand{flex:0 0 auto}
+ .top .right{margin-left:auto!important}
+ .top nav.siteNav{order:3;flex:1 0 100%!important;display:flex;flex-wrap:wrap;gap:4px 6px!important;justify-content:flex-start}
  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .profileDrawer{width:min(92vw,400px)!important;max-width:100vw}
  .traineeApplicationModal{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
@@ -36,8 +41,7 @@ pre,code,kbd{max-width:100%;overflow-x:auto}
 @media(max-width:600px){
  /* поля 16px: iOS не приближает страницу при вводе */
  input,select,textarea{font-size:16px!important}
- button,.primary,.outline{min-height:40px}
- .hdrIcon{min-height:0}
+ .primary,.outline,.big{min-height:40px}
 
  /* баннер */
  .heroSlide h1{font-size:clamp(26px,8.2vw,42px)!important;line-height:1.08}
