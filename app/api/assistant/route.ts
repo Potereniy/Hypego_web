@@ -14,14 +14,22 @@ export const maxDuration = 30;
  *
  * Переменные окружения (Vercel → Settings → Environment Variables):
  *   GEMINI_API_KEY                   ключ Google AI Studio     (модель: GEMINI_MODEL, по умолчанию gemini-flash-lite-latest)
- *   GROQ_API_KEY                     ключ Groq Console         (модель: GROQ_MODEL, по умолчанию llama-3.3-70b-versatile)
+ *   GROQ_API_KEY                     ключ Groq Console         (модель: GROQ_MODEL, по умолчанию openai/gpt-oss-120b; если модель отключат, подберётся рабочая сама)
  *   CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN              (модель: CLOUDFLARE_MODEL, по умолчанию @cf/meta/llama-3.1-8b-instruct)
  *   AI_PROVIDERS                     порядок, по умолчанию "gemini,groq,cloudflare"
  */
 type Msg = { role: 'user' | 'assistant'; content: string };
 class ProviderError extends Error {
-  constructor(public status: number, public body: string, public retryAfter?: number) { super('provider ' + status); }
+  detail: string;
+  constructor(public status: number, public body: string, public retryAfter?: number) {
+    super('provider ' + status);
+    let d = '';
+    try { const j = JSON.parse(body); d = String(j?.error?.message || j?.errors?.[0]?.message || j?.message || ''); } catch { d = ''; }
+    this.detail = d.replace(/\s+/g, ' ').slice(0, 160);
+  }
 }
+// переменные окружения часто вставляют с пробелами, кавычками или словом Bearer: чистим
+const env = (name: string) => (process.env[name] || '').trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '').trim();
 
 // ---------- база знаний на сервере ----------
 let kbAt = 0;
@@ -69,12 +77,24 @@ async function post(url: string, init: RequestInit, ms = 9000) {
   return r.json() as Promise<any>;
 }
 
-const PROVIDERS: Record<string, { configured: () => boolean; call: (system: string, msgs: Msg[]) => Promise<string> }> = {
+const GROQ_DEFAULT = 'openai/gpt-oss-120b';   // llama-3.3-70b-versatile Groq отключил 16.08.2026
+let groqModel = '';
+async function pickGroqModel(key: string, bad: string): Promise<string> {
+  try {
+    const j = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(6000), cache: 'no-store' }).then(r => (r.ok ? r.json() : null));
+    const ids: string[] = (j?.data || []).map((m: any) => String(m.id)).filter((id: string) => id !== bad && !/whisper|tts|guard|safeguard|orpheus|playai|embed|compound|vision|distil/i.test(id));
+    for (const want of ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']) if (ids.includes(want)) return want;
+    return ids[0] || '';
+  } catch { return ''; }
+}
+
+const PROVIDERS: Record<string, { configured: () => boolean; model: () => string; call: (system: string, msgs: Msg[]) => Promise<string> }> = {
   gemini: {
-    configured: () => !!(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY),
+    configured: () => !!(env('GEMINI_API_KEY') || env('GOOGLE_API_KEY')),
+    model: () => env('GEMINI_MODEL') || 'gemini-flash-lite-latest',
     async call(system, msgs) {
-      const key = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)!;
-      const model = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
+      const key = (env('GEMINI_API_KEY') || env('GOOGLE_API_KEY'))!;
+      const model = env('GEMINI_MODEL') || 'gemini-flash-lite-latest';
       const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
@@ -88,23 +108,38 @@ const PROVIDERS: Record<string, { configured: () => boolean; call: (system: stri
     },
   },
   groq: {
-    configured: () => !!process.env.GROQ_API_KEY,
+    configured: () => !!env('GROQ_API_KEY'),
+    model: () => env('GROQ_MODEL') || groqModel || GROQ_DEFAULT,
     async call(system, msgs) {
-      const j = await post('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.GROQ_API_KEY },
-        body: JSON.stringify({ model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile', temperature: 0.3, max_tokens: 600, messages: [{ role: 'system', content: system }, ...msgs] }),
-      });
-      return String(j.choices?.[0]?.message?.content || '').trim();
+      const key = env('GROQ_API_KEY');
+      const run = async (model: string) => {
+        const body: any = { model, temperature: 0.3, max_tokens: 1200, messages: [{ role: 'system', content: system }, ...msgs] };
+        if (model.startsWith('openai/gpt-oss')) body.reasoning_effort = 'low';   // модели gpt-oss «думают»: низкий режим экономит токены
+        const j = await post('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body),
+        });
+        return String(j.choices?.[0]?.message?.content || '').trim();
+      };
+      const model = env('GROQ_MODEL') || groqModel || GROQ_DEFAULT;
+      try { return await run(model); }
+      catch (e) {
+        // модель выключили (404 model_not_found): спрашиваем у Groq список и берём рабочую
+        if (!(e instanceof ProviderError && (e.status === 404 || /model_not_found|does not exist/i.test(e.body)))) throw e;
+        const found = await pickGroqModel(key, model);
+        if (!found) throw e;
+        groqModel = found;
+        return await run(found);
+      }
     },
   },
   cloudflare: {
-    configured: () => !!(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN),
+    configured: () => !!(env('CLOUDFLARE_ACCOUNT_ID') && env('CLOUDFLARE_API_TOKEN')),
+    model: () => env('CLOUDFLARE_MODEL') || '@cf/meta/llama-3.1-8b-instruct',
     async call(system, msgs) {
-      const model = process.env.CLOUDFLARE_MODEL || '@cf/meta/llama-3.1-8b-instruct';
-      const j = await post(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`, {
+      const model = env('CLOUDFLARE_MODEL') || '@cf/meta/llama-3.1-8b-instruct';
+      const j = await post(`https://api.cloudflare.com/client/v4/accounts/${env('CLOUDFLARE_ACCOUNT_ID')}/ai/run/${model}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.CLOUDFLARE_API_TOKEN },
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env('CLOUDFLARE_API_TOKEN') },
         body: JSON.stringify({ messages: [{ role: 'system', content: system }, ...msgs], max_tokens: 600, temperature: 0.3 }),
       });
       return String(j.result?.response || '').trim();
@@ -194,10 +229,11 @@ export async function GET(req: NextRequest) {
           error = e instanceof ProviderError
             ? (e.status === 429 ? 'лимит исчерпан (429)' : e.status === 401 || e.status === 403 ? 'ключ отклонён (' + e.status + ')' : e.status === 404 ? 'модель не найдена (404)' : 'ошибка ' + e.status)
             : 'нет связи или таймаут';
+          if (e instanceof ProviderError && e.detail) error += ': ' + e.detail;
           coolDown(id, e);
         }
       }
-      providers.push({ id, name: NAMES[id], configured, cooldown: Math.max(0, Math.ceil(((coolUntil.get(id) || 0) - Date.now()) / 1000)), ok, error });
+      providers.push({ id, name: NAMES[id], configured, model: configured ? PROVIDERS[id].model() : '', cooldown: Math.max(0, Math.ceil(((coolUntil.get(id) || 0) - Date.now()) / 1000)), ok, error });
     }
     return NextResponse.json({ providers });
   } catch (e) { return jsonError(e); }
