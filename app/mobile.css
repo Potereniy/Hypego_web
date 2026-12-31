@@ -1,0 +1,93 @@
+/* ===================================================================
+   Мобильная и планшетная версия. Тот же дизайн, что на ПК, но по размеру экрана.
+   Только раскладка и размеры (цвета не трогаем, поэтому все темы работают).
+   Телефоны: до 600 px. Планшеты: 601–1100 px.
+   =================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,video,canvas,iframe{max-width:100%}
+table{max-width:100%}
+pre,code,kbd{max-width:100%;overflow-x:auto}
+/* дочерние элементы сеток и рядов могут сжиматься, иначе длинный текст растягивает страницу */
+[class*="Grid"]>*,[class*="Layout"]>*,[class*="Row"]>*,[class*="Cols"]>*,.panel>*,.section>*{min-width:0}
+
+/* ---------- планшеты: раскладка как на ПК, но плотнее ---------- */
+@media(min-width:601px) and (max-width:1100px){
+ .top{padding-left:18px!important;padding-right:18px!important}
+ .heroContent{padding-left:28px!important;padding-right:28px!important}
+ .productGrid,.featureGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .playerGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .profileSettingsGrid{column-count:2}
+}
+
+/* ---------- все мобильные и узкие планшеты ---------- */
+@media(max-width:850px){
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .profileDrawer{width:min(92vw,400px)!important;max-width:100vw}
+ .traineeApplicationModal{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+ .emojiGifUrlRow{flex-wrap:wrap}
+ .adminGrid>*,.profileLayout>*{min-width:0}
+ .aiFab,.aiBox{margin-bottom:env(safe-area-inset-bottom,0)}
+ .top{padding-left:max(12px,env(safe-area-inset-left,0))!important;padding-right:max(12px,env(safe-area-inset-right,0))!important}
+}
+
+/* ---------- телефоны ---------- */
+@media(max-width:600px){
+ /* поля 16px: iOS не приближает страницу при вводе */
+ input,select,textarea{font-size:16px!important}
+ button,.primary,.outline{min-height:40px}
+ .hdrIcon{min-height:0}
+
+ /* баннер */
+ .heroSlide h1{font-size:clamp(26px,8.2vw,42px)!important;line-height:1.08}
+ .heroSlide p{font-size:15px}
+ .heroActions{display:grid!important;grid-template-columns:1fr;gap:10px}
+ .heroActions>button{width:100%}
+ .serverAddress{width:100%;justify-content:space-between;gap:10px}
+ .serverAddress strong{font-size:14px!important}
+
+ /* заголовки секций и кнопки в них */
+ .sectionHead{flex-wrap:wrap;gap:10px}
+ .section h2{font-size:clamp(24px,7.4vw,32px)}
+
+ /* главная */
+ .topDonors{padding:16px 14px}
+ .tickerItem{min-width:230px}
+
+ /* обращения в поддержку */
+ .tktTop,.tktHead{flex-wrap:wrap}
+ .tktStaffBar>*{flex:1 1 100%}
+ .tktTransfer{flex-wrap:wrap}
+ .tktTransfer select,.tktTransfer button{flex:1 1 100%}
+ .tktNew,.tktReply{gap:12px}
+
+ /* друзья, кланы, оплата, админка */
+ .friendRow .playerListIdentity{flex-basis:100%}
+ .clanRowActions{margin-left:0;width:100%}
+ .clanRowActions button{flex:1}
+ .adminBalConfirm button{flex:1}
+ .payAmountRow{flex-wrap:wrap}
+ .payAmountRow select{width:100%}
+ .payMethodText strong{font-size:16px}
+
+ /* игровой профиль и настройки в одну колонку */
+ .profileSettingsGrid{column-count:1!important}
+ .profileMusicTimeline{gap:8px}
+
+ /* модальные окна почти на весь экран */
+ .traineeApplicationOverlay{padding:8px!important}
+ .traineeApplicationModal{width:100%!important}
+ .traineeDirectionOption{padding:12px}
+}
+
+/* самые узкие экраны */
+@media(max-width:380px){
+ .top .right{gap:6px}
+ .hdrIcon{width:30px;height:30px}
+ .headerBalance small{display:none}
+ .productGrid,.featureGrid{grid-template-columns:1fr!important}
+}
+@media(max-width:420px){
+ .top .right .hdrIcon:nth-of-type(2){display:none}  /* «?» остаётся в меню профиля */
+}

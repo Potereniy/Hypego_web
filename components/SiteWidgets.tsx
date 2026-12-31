@@ -2,9 +2,9 @@
 import {useEffect,useRef,useState} from 'react';
 import NewYear from './NewYear';
 import Onboarding from './Onboarding';
-import {Answer,answer,buildIndex,entryById,formatEntry,FAQ,greeting,liveEntries} from '../lib/localAssistant';
+import {Answer,answer,buildIndex,entryById,formatEntry,FAQ,greeting,isSmallTalk,liveEntries} from '../lib/localAssistant';
 
-type M={role:'user'|'assistant';content:string;actions?:Answer['actions'];chips?:Answer['chips']};
+type M={role:'user'|'assistant';content:string;actions?:Answer['actions'];chips?:Answer['chips'];via?:string};
 const asMsg=(a:Answer):M=>({role:'assistant',content:a.text,actions:a.actions,chips:a.chips});
 
 // База знаний собирается в браузере: FAQ + живые правила, новости и товары с сайта. Ключи и внешние сервисы не нужны.
@@ -53,8 +53,21 @@ export default function SiteWidgets(){
   const next=[...log,{role:'user' as const,content:q}];
   setLog(next);setBusy(true);
   await loadKb();
-  const a=answer(q);
-  setTimeout(()=>{setLog([...next,asMsg(a)]);setBusy(false)},250);
+  const local=answer(q);                       // ответ из базы знаний: работает всегда и даёт кнопки перехода
+  let reply:M=asMsg(local);
+  if(!isSmallTalk(q)){
+   try{
+    // нейросети (Gemini → Groq → Cloudflare). Если лимиты закончились у всех, сервер вернёт mode:'kb'
+    const hist=log.filter(m=>m.content).slice(-4).map(m=>({role:m.role,content:m.content}));
+    const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,history:hist}),signal:AbortSignal.timeout(16000)});
+    const j=await r.json().catch(()=>null);
+    if(j&&j.mode==='ai'&&j.text){
+     const acts=(j.sources||[]).map((x:any)=>({label:x.label,tab:x.tab}));
+     reply={role:'assistant',content:j.text,actions:acts.length?acts.slice(0,2):local.actions,chips:local.chips,via:j.provider};
+    }
+   }catch{}
+  }
+  setLog([...next,reply]);setBusy(false);
  }
  function pickChip(id:string,label:string){
   if(busy)return;
@@ -68,6 +81,7 @@ export default function SiteWidgets(){
   {open&&<div className="aiBox"><div className="aiHead"><span>ПОМОЩНИК HYPEGO</span><button type="button" onClick={()=>{window.dispatchEvent(new Event('hg-onboarding'));setOpen(false)}} style={{background:'none',color:'inherit',fontSize:12,textDecoration:'underline'}}>Тур по сайту</button><button onClick={()=>setOpen(false)} style={{background:'none',color:'inherit',fontSize:18}}>✕</button></div>
    <div className="aiLog">{log.map((m,i)=><div key={i} className={'aiMsg '+(m.role==='user'?'u':'b')}>
      <div style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{m.content}</div>
+     {m.via&&<div className="aiVia">Ответ ИИ · {m.via}</div>}
      {m.actions&&m.actions.length>0&&<div className="aiActs">{m.actions.map(a=><button type="button" key={a.tab+a.label} className="aiAct" onClick={()=>go(a.tab)}>{a.label} ↗</button>)}</div>}
      {m.chips&&m.chips.length>0&&i===log.length-1&&<div className="aiChips">{m.chips.map(c=><button type="button" key={c.id} className="aiChip" onClick={()=>pickChip(c.id,c.label)}>{c.label}</button>)}</div>}
     </div>)}{busy&&<div className="aiMsg b">…</div>}<div ref={end}/></div>

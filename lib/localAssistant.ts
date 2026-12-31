@@ -104,6 +104,16 @@ export function search(query: string, limit = 5): { e: Entry; score: number }[] 
 const HELLO = /^(привет|здравств|хай|добр|салют|hello|hi$|hi )/i;
 const THANKS = /(спасиб|благодар|thx|thanks|класс|супер)/i;
 
+export function isSmallTalk(q: string): boolean {
+  const t = q.trim();
+  return (HELLO.test(t) && t.length < 25) || (THANKS.test(t) && t.length < 30);
+}
+// Достаточно ли релевантна найденная информация, чтобы тратить лимит нейросети
+export function relevant(hits: { score: number }[], query: string): boolean {
+  const nq = tokens(query).length || 1;
+  return !!hits[0] && hits[0].score >= 1.1 + 0.1 * nq;
+}
+
 export function greeting(): Answer {
   return {
     text: 'Привет! Я помощник Hypego. Ищу ответы по правилам, новостям, магазину и инструкциям сайта. Спросите своими словами или выберите тему.',

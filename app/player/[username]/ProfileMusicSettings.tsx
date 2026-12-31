@@ -74,7 +74,7 @@ export default function ProfileMusicSettings({ username }: { username: string })
     if (source === "spotify" && host !== "open.spotify.com" && host !== "spotify.link") {
       throw new Error("Нужна ссылка на Spotify");
     }
-    if (source === "vk" && !["vk.com", "m.vk.com", "vk.ru", "m.vk.ru"].includes(host)) {
+    if (source === "vk" && !["vk.com", "m.vk.com", "vk.ru", "m.vk.ru", "vkvideo.ru", "m.vkvideo.ru"].includes(host)) {
       throw new Error("Нужна ссылка на VK");
     }
     return parsed.href;
@@ -283,7 +283,7 @@ audioUrl = blob.url;
           <label>
             {source === "youtube" ? "Ссылка на видео или плейлист YouTube"
               : source === "spotify" ? "Ссылка на трек, альбом или плейлист Spotify"
-              : source === "vk" ? "Ссылка на песню или плейлист VK"
+              : source === "vk" ? "Ссылка на видео или клип VK (VK Музыка не встраивается)"
               : "Прямая HTTPS-ссылка на аудиофайл"}
             <input
               type="url"
