@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { FAQ, buildIndex, liveEntries, relevant, search } from '../../../lib/localAssistant';
+import { requirePermission, jsonError } from '../../../lib/security';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -171,4 +172,33 @@ export async function POST(req: NextRequest) {
     }
   }
   return NextResponse.json({ mode: 'kb', reason: 'all-failed' });
+}
+
+// Проверка подключения для админки: какие ключи заданы и отвечает ли провайдер. Секретов не возвращает.
+export async function GET(req: NextRequest) {
+  try {
+    await requirePermission('site.settings');
+    const test = req.nextUrl.searchParams.get('test') === '1';
+    const order = (process.env.AI_PROVIDERS || 'gemini,groq,cloudflare').split(',').map(x => x.trim().toLowerCase()).filter(x => PROVIDERS[x]);
+    const providers: any[] = [];
+    for (const id of order) {
+      const configured = PROVIDERS[id].configured();
+      let ok: boolean | undefined, error: string | undefined;
+      if (test && configured) {
+        try {
+          const t = await PROVIDERS[id].call('Отвечай одним словом.', [{ role: 'user', content: 'Скажи: ok' }]);
+          ok = !!t;
+          if (ok) coolUntil.delete(id);
+        } catch (e) {
+          ok = false;
+          error = e instanceof ProviderError
+            ? (e.status === 429 ? 'лимит исчерпан (429)' : e.status === 401 || e.status === 403 ? 'ключ отклонён (' + e.status + ')' : e.status === 404 ? 'модель не найдена (404)' : 'ошибка ' + e.status)
+            : 'нет связи или таймаут';
+          coolDown(id, e);
+        }
+      }
+      providers.push({ id, name: NAMES[id], configured, cooldown: Math.max(0, Math.ceil(((coolUntil.get(id) || 0) - Date.now()) / 1000)), ok, error });
+    }
+    return NextResponse.json({ providers });
+  } catch (e) { return jsonError(e); }
 }

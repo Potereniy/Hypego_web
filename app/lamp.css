@@ -397,3 +397,15 @@ html[data-theme] .serverAddress button:hover{background:rgba(255,255,255,.26)!im
 .profileMusicVideoHost,.profileMusicVideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .profileMusicVideoHost>div,.profileMusicVideoHost iframe{width:100%!important;height:100%!important}
 @media(max-width:560px){.vinylDeck{max-width:220px;margin:0 auto}.profileMusicVideo{max-width:100%}}
+
+/* ===== v17: проверка подключения ИИ в админке ===== */
+.aiProviders{display:grid;gap:8px;margin:4px 0}
+.aiProv{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #ffffff14;border-radius:12px;background:#140f0b}
+.aiProv i{flex:0 0 12px;height:12px;border-radius:50%;background:#6b6b6b}
+.aiProv.ok i{background:#3ddc84;box-shadow:0 0 10px #3ddc8488}
+.aiProv.ready i{background:#4da3ff}
+.aiProv.wait i{background:#ffb02e}
+.aiProv.bad i{background:#ff4d4d}
+.aiProv div{display:grid;gap:2px}
+.aiProv small{color:#a89782}
+.aiProv .aiEnv{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#ffb25a}
