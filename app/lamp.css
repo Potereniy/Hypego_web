@@ -409,3 +409,33 @@ html[data-theme] .serverAddress button:hover{background:rgba(255,255,255,.26)!im
 .aiProv div{display:grid;gap:2px}
 .aiProv small{color:#a89782}
 .aiProv .aiEnv{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#ffb25a}
+
+/* ===== v18: кланы — оформление, роли, девиз ===== */
+.clanBadgeImg{overflow:hidden;border:2px solid transparent;display:grid;place-items:center;flex:0 0 auto}
+.clanBadgeImg img{width:100%;height:100%;object-fit:cover;display:block}
+.clanRow{border-left:4px solid var(--clan,transparent)!important}
+.clanSloganLine{color:#e8cfa8;font-size:13px;font-style:italic;overflow-wrap:anywhere}
+.clanHero{position:relative;margin-top:14px;border:1px solid color-mix(in srgb,var(--clan,#ff7a00) 45%,transparent);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#1b1510,#100c09)}
+.clanBanner{height:150px;background:linear-gradient(120deg,color-mix(in srgb,var(--clan,#ff7a00) 55%,#120d09),#120d09);background-size:cover;background-position:center}
+.clanBanner.has{background-color:#000}
+.clanHeroBody{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;padding:0 20px 20px;margin-top:-42px}
+.clanHeroBody .clanBadge{border:3px solid var(--clan,#ff7a00);background:#1a130d;box-shadow:0 6px 18px #0008}
+.clanHeroText{flex:1;min-width:200px;padding-top:46px}
+.clanHeroText h2{margin:4px 0}
+.clanHeroActions{display:flex;gap:8px;flex-wrap:wrap}
+.clanLook{display:grid;gap:14px}
+.clanLookLabel{display:block;margin-bottom:6px;font-size:13px;color:#a89782}
+.clanLookRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.clanFile{display:inline-block;padding:9px 16px;cursor:pointer;border-radius:12px}
+.clanBannerThumb{width:120px;height:48px;border-radius:10px;border:1px dashed #ff7a0055;background:#140f0b center/cover}
+.clanColorRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.clanColorRow input[type=color]{width:52px;height:38px;padding:2px;border-radius:10px;background:#140f0b;border:1px solid #ff7a0040}
+.rankTag.leader{background:#ffc94d26;color:#ffd77a}
+.rankTag.deputy{background:#ff7a0026;color:#ffb25a}
+.rankTag.manager{background:#4da3ff22;color:#9fd0ff}
+.rankTag.operator{background:#3ddc8422;color:#8df0b8}
+.clanRowActions select{padding:6px 10px;font-size:12px;border-radius:10px;max-width:150px}
+.clanRoles{margin-top:18px;border:1px solid #ffffff12;border-radius:14px;background:#140f0b;padding:12px 16px}
+.clanRoles summary{cursor:pointer;font-weight:700}
+.clanRoles ul{margin:10px 0 2px;padding-left:18px;color:#cdbda8;font-size:14px;line-height:1.7}
+@media(max-width:600px){.clanBanner{height:110px}.clanHeroBody{padding:0 14px 16px}.clanHeroText{padding-top:0}}
